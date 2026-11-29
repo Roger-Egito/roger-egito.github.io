@@ -48,7 +48,7 @@ export const roleLenses = {
     description:
       'Games Roger Egito wrote for and localized: lore, dialogue, narrative design and ' +
       'English localization.',
-    anyOf: ['narrative design', 'narrative writing', 'dialogue writing', 'english localization'],
+    anyOf: ['game writer', 'narrative design', 'narrative writing', 'dialogue writing', 'english localization'],
   },
 } as const satisfies Record<string, RoleLens>;
 
