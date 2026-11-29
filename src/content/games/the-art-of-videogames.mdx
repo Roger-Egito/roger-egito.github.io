@@ -1,5 +1,4 @@
 ---
-order: 1
 title: The Art of Videogames
 img: ./the-art-of-videogames.webp
 video: https://www.youtube.com/embed/jmcXMFhv-Rk?si=hVjol0YHjgkTYJy3
@@ -16,17 +15,9 @@ description: "At the end of my English course I could present on any topic, so I
 private: Due to the various copyrighted content used in the creation of the game, I will not be making the game publicly playable.
 ---
 
-import Media from '../../components/mdx/Media.astro';
-import Work from '../../components/mdx/Work.astro';
-import museum from './the-art-of-videogames/museum.webp';
-import julia from './the-art-of-videogames/julia.webp';
-import nighttime from './the-art-of-videogames/nighttime.webp';
-import colorPuzzle from './the-art-of-videogames/color-puzzle.webp';
-import captain from './the-art-of-videogames/captain.webp';
-
 ### The project
 
-<Media image={museum} alt="A museum room with pictures on the walls, where Carl says: Really liking those movies, huh? next to choices reading Example of good cinematic, Example of good game without cinematic, and Go away" caption="Making the argument inside the game">
+<Media image="the-art-of-videogames/museum.webp" alt="A museum room with pictures on the walls, where Carl says: Really liking those movies, huh? next to choices reading Example of good cinematic, Example of good game without cinematic, and Go away" caption="Making the argument inside the game">
 
 At the end of my English course I could give a presentation on any subject, and I chose video games as art. Instead of slides, I made a game in English that makes the argument itself: a narrative walking simulator where the player learns about games to save Towney from an evil vampire, ending in a puzzle challenge.
 
@@ -40,13 +31,13 @@ Everything except the art and audio assets is mine: all 32 levels, the puzzles a
 
 **A game anyone could finish.** The game had to work for the person playing it in class: my teacher, who wasn't a gamer. That's why it's a walking simulator. Anyone could walk through it, and no challenge could stop the presentation halfway.
 
-<Media image={colorPuzzle} alt="A purple cave with red, blue and yellow orbs marked with question marks, three colored pressure plates, a Reset switch and Selene waiting at the top" caption="The color puzzle before the final fight" side="right">
+<Media image="the-art-of-videogames/color-puzzle.webp" alt="A purple cave with red, blue and yellow orbs marked with question marks, three colored pressure plates, a Reset switch and Selene waiting at the top" caption="The color puzzle before the final fight" side="right">
 
 **Levels and puzzles.** I designed all 32 levels and built the puzzles, including position tracking for red, blue and yellow objects, backed by an in-game hint system.
 
 </Media>
 
-<Media image={nighttime} alt="Towney's casino lit in pink and purple, with the message NIGHTTIME HAS ARRIVED!!!" caption="Night falls on Towney">
+<Media image="the-art-of-videogames/nighttime.webp" alt="Towney's casino lit in pink and purple, with the message NIGHTTIME HAS ARRIVED!!!" caption="Night falls on Towney">
 
 **Staging.** I staged scenes with move routes, map transfers and pictures, and set the mood with weather, dynamic lighting and timed events.
 
@@ -64,13 +55,13 @@ The game's logic is built almost entirely with RPG Maker's event scripting, apar
 
 <Work section="writer">
 
-<Media image={julia} alt="Julia, a witch, in her cluttered house, saying: You should visit Towney, it's south from here" caption="Julia sends the player to Towney" side="right">
+<Media image="the-art-of-videogames/julia.webp" alt="Julia, a witch, in her cluttered house, saying: You should visit Towney, it's south from here" caption="Julia sends the player to Towney" side="right">
 
 **The villain.** Selene is a vampire because she drains the happiness from the villages. She's an immortal being who has corrupted the meaning of games. Her powers turn out to be a curse as well: at the end of the game, Roger becomes the vampire.
 
 </Media>
 
-<Media image={captain} alt="Captain Story in a library, saying: For example, let me tell you a story. A long time ago, in the endless ocean, a young marine boy found an unknown land" caption="Captain Story, one of the side characters">
+<Media image="the-art-of-videogames/captain.webp" alt="Captain Story in a library, saying: For example, let me tell you a story. A long time ago, in the endless ocean, a young marine boy found an unknown land" caption="Captain Story, one of the side characters">
 
 **Characters and dialogue.** I wrote all of the dialogue, 1,145 messages and 48 choices, for the main story and side characters such as Julia and Captain Story.
 

@@ -1,0 +1,289 @@
+/*
+ * A game's long-form write-up: headings, lists with gamepad bullets, links, and the
+ * <Media> and <Work> blocks inside it.
+ *
+ * Kept out of the components and written as plain classes, because two places draw a
+ * write-up: the site (GameDetails.astro imports this file) and the admin panel's editor,
+ * which loads the same rules from /article.css. One stylesheet means the editor shows a
+ * page the way the site will.
+ *
+ * Everything is scoped under .long-form, the write-up's wrapper, so none of it reaches
+ * the rest of the page. It relies on the variables in tokens.css and theme.json, and on
+ * --gamepadMarker (src/lib/gamepad-marker.ts) being set on an ancestor.
+ */
+
+.long-form {
+  text-align: left;
+}
+
+.long-form h2,
+.long-form h3 {
+  margin: var(--space-gap) 0 0.5em;
+  font-family: var(--font-heading), sans-serif;
+  line-height: var(--line-height-heading);
+  text-transform: uppercase;
+}
+
+/* Bullets read at the same size as the paragraphs around them. Without this they fall
+   back to the page's base size, which is smaller than --text-body, and a list
+   mid-article came out visibly finer than the sentence introducing it. */
+.long-form ul,
+.long-form ol {
+  font-size: var(--text-body);
+}
+
+/* A list is pulled in from both edges, so it reads as a block set inside the article
+   rather than more paragraphs. It lands halfway between the full text column and the
+   552px store widget further down, the narrowest block on the page.
+
+   The inset is a share of the column rather than a fixed number, so it holds at every
+   breakpoint. On a phone the column is already narrower than the widget, the
+   calculation comes out wider than 100%, and the list keeps the full width. The padding
+   on top of that is what leaves the gamepads their own column. */
+.long-form ul {
+  max-width: calc((100% + 552px) / 2);
+  margin-inline: auto;
+  padding-left: 2.2em;
+  list-style: none;
+}
+
+/* A numbered list takes the same inset. So does a centered picture or clip, below. */
+.long-form ol {
+  max-width: calc((100% + 552px) / 2);
+  margin-inline: auto;
+}
+
+.long-form ul > li {
+  position: relative;
+}
+
+/* The gamepad standing in for the dot. currentColor through a mask, so it stays the
+   same ink as the line it belongs to. Held slightly back, since the mark is wider than
+   a bullet and would otherwise pull the eye off the text.
+
+   0.68em tall and pulled 1.6em left puts it where the dot would have been, and the top
+   offset centers it on the first line however the text wraps. */
+.long-form ul > li::before {
+  position: absolute;
+  top: calc((1em * var(--line-height)) / 2);
+  left: -1.6em;
+  width: 0.85em;
+  height: 0.68em;
+  transform: translateY(-50%);
+  background-color: currentColor;
+  mask: var(--gamepadMarker) no-repeat center / contain;
+  opacity: 0.75;
+  content: "";
+}
+
+/* Half a line of air on each side of a list, and half a line more between its items
+   than they had, so the block breathes instead of running on like another paragraph.
+   0.5lh is literally half a line of this text. A browser too old to know the unit
+   ignores these two declarations and keeps the tighter spacing, which is a fallback
+   rather than a break. */
+.long-form ul,
+.long-form ol {
+  margin-block: calc(1em + 0.5lh);
+}
+
+.long-form li + li {
+  margin-top: 0.4em;
+  margin-top: calc(0.4em + 0.5lh);
+}
+
+.long-form a {
+  color: var(--color-accent);
+}
+
+/* ── <Media>: a picture or clip beside text, or on its own (Media.astro) ─────────── */
+
+.long-form .media-block {
+  display: grid;
+  gap: var(--space-gap);
+  align-items: center;
+  margin: var(--space-gap) 0;
+  text-align: left;
+}
+
+.long-form .media-block figure {
+  margin: 0;
+}
+
+/* On its own, the media takes the same inset as a list, so it reads as a block set
+   inside the article rather than a full-bleed banner. */
+.long-form .media-block[data-side="center"] figure {
+  width: 100%;
+  max-width: calc((100% + 552px) / 2);
+  margin-inline: auto;
+}
+
+/* Full width, except a portrait phone screenshot beside text, which would tower over
+   it. Its width is capped at whatever keeps it 32rem tall. A clip has no --ratio, so the
+   cap falls away and it takes the full width. The width stays definite so the browser
+   reserves an image's space before it loads. Set on the button rather than the media,
+   so the button is exactly the picture's size and the empty column either side of a
+   portrait shot doesn't open anything. */
+.long-form .media-block .inspect-open {
+  display: block;
+  width: min(100%, 32rem * var(--ratio, 1000));
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: var(--cursor-pointer);
+}
+
+.long-form .media-block img,
+.long-form .media-block video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  transition: filter var(--transition);
+}
+
+.long-form .media-block .inspect-open:hover :is(img, video),
+.long-form .media-block .inspect-open:focus-visible :is(img, video) {
+  filter: brightness(1.12);
+}
+
+.long-form .media-block figcaption {
+  margin-top: 0.5em;
+  color: var(--color-muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* The text's first and last paragraphs would otherwise add their own margins on top of
+   the grid's, pushing the text off center next to the media. */
+.long-form .media-block .text > :first-child {
+  margin-top: 0;
+}
+
+.long-form .media-block .text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .long-form .media-block:not([data-side="center"]) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Swap the visual order without changing the source order, so screen readers still
+     meet the media before the text that talks about it. */
+  .long-form .media-block[data-side="right"] figure {
+    order: 2;
+  }
+}
+
+/* ── <Work>: one side of the job, as a section that opens and closes (Work.astro) ── */
+
+/* A run of sections reads as one list divided by rules. The sections touch, and each
+   header carries the same space above and below its name, so every rule sits halfway
+   between two headers and the last one sits as far under Other Work as the others do
+   under theirs. The run as a whole keeps the write-up's usual gap to what's around it. */
+.long-form .work {
+  --header-space: 1.75rem;
+
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.long-form .work:not(.work + .work) {
+  margin-top: var(--space-gap);
+}
+
+.long-form .work:not(:has(+ .work)) {
+  margin-bottom: var(--space-gap);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* The whole header is the control, and it has to look like one: the row tints under
+   the pointer, and the chevron sits in a key. The browser's own triangle goes.
+
+   Inset a little each side so the tint has room around the name, then pulled back out
+   by the same amount, so the name still lines up with the text below. */
+.long-form .work summary {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-inline: -0.75rem;
+  padding: var(--header-space) 0.75rem;
+  border-radius: var(--radius);
+  list-style: none;
+  cursor: var(--cursor-pointer);
+  transition: background-color var(--transition);
+}
+
+.long-form .work summary:hover,
+.long-form .work summary:focus-visible {
+  background: color-mix(in srgb, var(--color-txt) 6%, transparent);
+}
+
+.long-form .work summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The write-up's h3 rule above gives every heading a section's worth of space above
+   it. Here the summary's padding does that job, so it's taken back off. */
+.long-form .work summary h3 {
+  flex: 1;
+  margin: 0;
+  transition: color var(--transition);
+}
+
+.long-form .work summary:hover h3,
+.long-form .work summary:focus-visible h3 {
+  color: var(--color-accent);
+}
+
+/* A key in the style of the hero's d-pad and the media tabs: outlined at rest, filled
+   while the header is pointed at. content-box, so the padding and border are added
+   around the glyph instead of shrinking it. */
+.long-form .work summary .work-chevron {
+  flex: none;
+  box-sizing: content-box;
+  width: 0.8em;
+  height: 0.8em;
+  padding: 0.55em;
+  border: 2px solid var(--color-txt);
+  border-radius: 8px;
+  fill: currentColor;
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.long-form .work summary:hover .work-chevron,
+.long-form .work summary:focus-visible .work-chevron {
+  background: var(--color-txt);
+  color: var(--color-bg);
+}
+
+/* Pointing up while open, the way the filter menus' chevrons do. */
+.long-form .work[open] summary .work-chevron {
+  transform: rotate(180deg);
+}
+
+/* The header's own bottom padding is the space between the name and the text. The body
+   closes with the same space again before the next rule. */
+.long-form .work-body {
+  padding-bottom: var(--header-space);
+}
+
+.long-form .work-body > :first-child {
+  margin-top: 0;
+}
+
+.long-form .work-body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .long-form .work summary,
+  .long-form .work summary .work-chevron {
+    transition: none;
+  }
+}

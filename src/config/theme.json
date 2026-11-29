@@ -1,0 +1,172 @@
+{
+  "groups": {
+    "page": { "label": "The page" },
+    "cards": { "label": "Cards and panels" },
+    "buttons": { "label": "Buttons and rules" },
+    "disciplines": {
+      "label": "Responsibility tags",
+      "help": "One per discipline, on the tag line at the bottom of a card. The color is what separates the disciplines now that the labels are gone. These come from IBM Carbon's dark theme, a set built for near-black backgrounds. Measured against the chip's own tinted fill, each one reads at 6.1:1 to 6.5:1, well past the 4.5:1 the accessibility guidelines ask for at this text size, and short of the 10:1 and up a fully bright color would hit, which glares against this much black."
+    },
+    "stores": {
+      "label": "Storefronts",
+      "help": "Each store's button, in that store's own color, so the button is recognizable before the label is read. These are the brands' own values, or the lighter end of their palette where the brand color is too dark to carry black text on a dark card. The label sits on top in near-black, which reads at 5.9:1 on the itch red and around 9:1 on the other two."
+    },
+    "states": { "label": "States" },
+    "overlays": {
+      "label": "Shadows and overlays",
+      "help": "The rgb(0 0 0 / 0.5) ones are see-through blacks. The last number is how solid it is, from 0 (invisible) to 1 (fully opaque)."
+    }
+  },
+  "colors": {
+    "bg": {
+      "group": "page",
+      "label": "Page background",
+      "value": "#151515",
+      "help": "Behind everything. Also the color of the browser's own bar on a phone."
+    },
+    "txt": {
+      "group": "page",
+      "label": "Text",
+      "value": "#dddddd",
+      "help": "Body text, headings, and most icons."
+    },
+    "muted": {
+      "group": "page",
+      "label": "Quiet text",
+      "value": "#969696",
+      "help": "Quieter text: dates, captions, labels above the tags."
+    },
+    "raised": {
+      "group": "cards",
+      "label": "Card body",
+      "value": "#1d1d1d",
+      "help": "A portfolio card's body. Slightly lighter than the page so it reads as a panel."
+    },
+    "raisedDark": {
+      "group": "cards",
+      "label": "Card top",
+      "value": "#191919",
+      "help": "The top of a card, the part you click to open the game: art, name, blurb, roles. A shade darker than the card body, so the clickable part reads as one block apart from the buttons and details under it."
+    },
+    "border": {
+      "group": "cards",
+      "label": "Card border",
+      "value": "#333333",
+      "help": "The hairline around a card, and the rules above and below the numbers strip."
+    },
+    "well": {
+      "group": "cards",
+      "label": "Image placeholder",
+      "value": "#101010",
+      "help": "Behind a card's artwork while the image is still loading."
+    },
+    "surface": {
+      "group": "buttons",
+      "label": "Button fill",
+      "value": "#181b1e",
+      "help": "Filled buttons, and the footer bar."
+    },
+    "onSurface": {
+      "group": "buttons",
+      "label": "Button text",
+      "value": "#ffffff",
+      "help": "Text sitting on top of the button fill."
+    },
+    "accent": {
+      "group": "buttons",
+      "label": "Button hover",
+      "value": "#f1f3f4",
+      "help": "The pale fill a button flips to when you point at it."
+    },
+    "rule": {
+      "group": "buttons",
+      "label": "Star rule",
+      "value": "#dddddd",
+      "help": "The decorative star rule under each section heading."
+    },
+    "design": {
+      "group": "disciplines",
+      "label": "Design",
+      "value": "#78a9ff",
+      "help": "Design tags: level design, systems design, narrative design."
+    },
+    "programming": {
+      "group": "disciplines",
+      "label": "Programming",
+      "value": "#42be65",
+      "help": "Programming tags: gameplay, AI, UI, network."
+    },
+    "art": {
+      "group": "disciplines",
+      "label": "Art",
+      "value": "#be95ff",
+      "help": "Art tags: 2D, 3D, art direction."
+    },
+    "audio": {
+      "group": "disciplines",
+      "label": "Audio",
+      "value": "#ff832b",
+      "help": "Audio tags: editing, implementation, sound design."
+    },
+    "production": {
+      "group": "disciplines",
+      "label": "Production",
+      "value": "#08bdba",
+      "help": "Production tags: project management, QA, localization."
+    },
+    "itch": {
+      "group": "stores",
+      "label": "itch.io",
+      "value": "#fa5c5c",
+      "help": "itch.io's red."
+    },
+    "steam": {
+      "group": "stores",
+      "label": "Steam",
+      "value": "#66c0f4",
+      "help": "Steam's light blue, the one from its own dark interface."
+    },
+    "googlePlay": {
+      "group": "stores",
+      "label": "Google Play",
+      "value": "#3ddc84",
+      "help": "Android's green, for the Google Play button."
+    },
+    "error": {
+      "group": "states",
+      "label": "Error",
+      "value": "#e74c3c",
+      "help": "A contact-form field filled in wrongly."
+    },
+    "backdrop": {
+      "group": "overlays",
+      "label": "Dialog backdrop",
+      "value": "rgb(0 0 0 / 0.5)",
+      "help": "Dims the page behind an open dialog."
+    },
+    "backdropDeep": {
+      "group": "overlays",
+      "label": "Question backdrop",
+      "value": "rgb(0 0 0 / 0.6)",
+      "help": "Dims it further behind the \"Close the game?\" question, which sits on top of one."
+    },
+    "inspectBackdrop": {
+      "group": "overlays",
+      "label": "Image viewer backdrop",
+      "value": "rgb(0 0 0 / 0.85)",
+      "help": "Behind an image opened for a closer look. Dark enough that the image is all there is."
+    },
+    "dropShadow": {
+      "group": "overlays",
+      "label": "Dialog shadow",
+      "value": "rgb(0 0 0 / 0.31)",
+      "help": "The drop shadow under a dialog."
+    },
+    "textShadow": {
+      "group": "overlays",
+      "label": "Banner text shadow",
+      "value": "rgb(0 0 0 / 0.6)",
+      "help": "Sits behind the name and titles on the banner, so they stay readable over video."
+    }
+  }
+}

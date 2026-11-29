@@ -1,0 +1,27 @@
+{
+  "title": "Roger Egito",
+  "author": "Roger Egito",
+  "skills": "Game Designer & Unity Developer",
+  "slogan": "Creating games with heart and soul",
+  "description": "Roger Egito is a game designer and Unity developer from Brazil. Case studies of the games he designed, programmed and localized for studios, clients and his own projects.",
+  "bio": "Game designer and Unity developer from Brazil, designing games at Ludomancer Studio and leading a VR project at UFF's Media Lab.",
+  "specialties": [
+    "Game design",
+    "Systems design",
+    "Level design",
+    "Narrative design",
+    "Gameplay programming",
+    "Unity",
+    "C#",
+    "Game localization"
+  ],
+  "location": { "region": "RJ", "country": "Brazil", "countryCode": "BR" },
+  "timezone": "UTC-03:00",
+  "email": "rogeregito@outlook.com",
+  "footerNote": "Everything here I made alone or as part of a team. Work under NDA isn't shown.",
+  "social": [
+    { "icon": "itch-io", "label": "itch.io", "url": "https://egito.itch.io" },
+    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/roger-egito/" },
+    { "icon": "github", "label": "GitHub", "url": "https://github.com/Roger-Egito" }
+  ]
+}

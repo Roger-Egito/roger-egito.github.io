@@ -2,8 +2,8 @@
 // One <dialog> per game. Native <dialog> gives us the focus trap, Esc-to-close,
 // inertness of the page behind and the backdrop for free, which is most of what
 // Bootstrap's modal plugin was doing.
-import { getCollection } from 'astro:content';
 import GameDetails from './GameDetails.astro';
+import { gamesInOrder } from '../lib/games';
 import { gameTitle, plainText } from '../config/site';
 import type { RoleId } from '../config/roles';
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { role } = Astro.props;
-const games = (await getCollection('games')).sort((a, b) => b.data.order - a.data.order);
+const games = await gamesInOrder();
 ---
 
 {/* data-title carries the whole tab title, so opening a dialog reads the same as the

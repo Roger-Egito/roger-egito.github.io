@@ -1,5 +1,4 @@
 ---
-order: 11
 title: Vivenciando o Passado
 img: ./vivenciando-o-passado.webp
 alt: "The Valongo bay in 1830 rebuilt in 3D, with sailboats on the water in front of a row of colonial houses"
@@ -20,20 +19,11 @@ description: "Vivenciando o Passado (Experiencing the Past) is an educational vi
 private: This experience isn't publicly available.
 ---
 
-import Media from '../../components/mdx/Media.astro';
-import Work from '../../components/mdx/Work.astro';
-import coal from './vivenciando-o-passado/coal.webp';
-import poster from './vivenciando-o-passado/sbpc-poster.webp';
-import team from './vivenciando-o-passado/sbpc-team.webp';
-import visitorBadge from './vivenciando-o-passado/sbpc-visitor-badge.webp';
-import visitor from './vivenciando-o-passado/sbpc-visitor.webp';
-import guiding from './vivenciando-o-passado/sbpc-guiding.webp';
-
 ### The project
 
 Vivenciando o Passado is a research project at Universidade Federal Fluminense, under its UNESCO Chair on Global and Social Inequalities. Historians and computing students are building an immersive VR experience for Meta Quest 3 about the Atlantic slave trade and Rio de Janeiro's Valongo complex, where enslaved Africans were landed and sold, as it stood in 1830.
 
-<Media image={poster} alt='The project poster at SBPC 2026, with the heading "Uma Experiência XR" over the lines "Não é um jogo, não é um filme, não é um tour", beside renders of the harbor, a ship and the Valongo shop' caption="The project poster at SBPC 2026" side="right">
+<Media image="vivenciando-o-passado/sbpc-poster.webp" alt='The project poster at SBPC 2026, with the heading "Uma Experiência XR" over the lines "Não é um jogo, não é um filme, não é um tour", beside renders of the harbor, a ship and the Valongo shop' caption="The project poster at SBPC 2026" side="right">
 
 It isn't a game, a film or a tour. The player takes part in scenes from a child's point of view, interacting with characters whose words and surroundings come from historical documentation.
 
@@ -55,7 +45,7 @@ I'm the project lead and one of its developers. My job is to turn the historians
 
 <Work section="developer">
 
-<Media side="right" image={coal} alt='The VR view in the slave shop scene: a girl stands before the player, whose red virtual hands hold a lump of coal, under the text "Pega o carvão da minha mão"' caption="The shop scene: a girl asks the player to take the coal from her hand">
+<Media side="right" image="vivenciando-o-passado/coal.webp" alt='The VR view in the slave shop scene: a girl stands before the player, whose red virtual hands hold a lump of coal, under the text "Pega o carvão da minha mão"' caption="The shop scene: a girl asks the player to take the coal from her hand">
 
 **The first version, 2025.** I set up the basic VR controls, added the characters and idle animations to the slave shop scene, and built the dialogue system. It had trigger zones, speech bubbles that follow the actors, animations during dialogue, and an importer that pulled the historians' lines from Google Sheets. I also added the scene timer.
 
@@ -77,7 +67,7 @@ I backed the rewrite with 13 automated tests, and wrote a README in Portuguese t
 
 <Work section="other">
 
-<Media image={team} alt="Eleven people posing together in front of the Instituto de História booth at SBPC 2026, with Roger third from the left in a white shirt and glasses" caption="At the Instituto de História booth. I'm third from the left.">
+<Media image="vivenciando-o-passado/sbpc-team.webp" alt="Eleven people posing together in front of the Instituto de História booth at SBPC 2026, with Roger third from the left in a white shirt and glasses" caption="At the Instituto de História booth. I'm third from the left.">
 
 **Stepping up to lead.** I didn't join as project lead. We're all busy people, and keeping the team organized and motivated, the project afloat and the clients satisfied was hard, so I stepped up and started organizing everything. I led four programmers working on Git feature branches, and turned the research team's documentation into 12 scheduled technical milestones.
 
@@ -87,15 +77,15 @@ I backed the rewrite with 13 automated tests, and wrote a README in Portuguese t
 
 ### Outcome
 
-<Media image={visitorBadge} alt="A congress participant with an SBPC badge, standing in the Quest 3 headset with a controller in each hand" caption="A congress participant trying it" side="left">
+<Media image="vivenciando-o-passado/sbpc-visitor-badge.webp" alt="A congress participant with an SBPC badge, standing in the Quest 3 headset with a controller in each hand" caption="A congress participant trying it" side="left">
 
 The experience was exhibited to the public at SBPC 2026, Brazil's national science congress, hosted at UFF in July 2026. Kids, teenagers and adults tried it and enjoyed it.
 
 </Media>
 
-<Media image={visitor} alt="A smiling team member seated in the Quest 3 headset, holding a controller out in front of her" caption="A team member trying it at the booth" side="center" />
+<Media image="vivenciando-o-passado/sbpc-visitor.webp" alt="A smiling team member seated in the Quest 3 headset, holding a controller out in front of her" caption="A team member trying it at the booth" side="center" />
 
-<Media image={guiding} alt="Roger, in a white shirt, gesturing as he explains the controls to a team member seated in the headset" caption="Me explaining the controls" side="left">
+<Media image="vivenciando-o-passado/sbpc-guiding.webp" alt="Roger, in a white shirt, gesturing as he explains the controls to a team member seated in the headset" caption="Me explaining the controls" side="left">
 
 Watching people play showed us one problem: with the headset on, people couldn't find the trigger, and I had to guide their fingers to it. We're changing how the experience shows its controls because of that.
 

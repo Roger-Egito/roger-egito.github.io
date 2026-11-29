@@ -1,0 +1,36 @@
+name: Checks
+
+# Builds the draft branch on every push, so a commit from the admin panel shows whether
+# it would build before anyone publishes it. The panel reads this result for the draft's
+# latest commit, and Publish waits for it to pass. Pull requests into main get the same
+# check, so nothing reaches deploy.yml without having built once already.
+#
+# `npm run build` is the whole check: it type-checks, validates every game's front
+# matter against the content schema, and fails on a missing image, an unknown tag, or a
+# game left out of order.json.
+
+on:
+  push:
+    branches: [draft]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the running check pointless.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build

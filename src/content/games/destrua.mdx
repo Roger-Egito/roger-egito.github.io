@@ -1,5 +1,4 @@
 ---
-order: 2
 title: DESTRUA
 img: ./destrua.webp
 video: https://www.youtube.com/embed/4ES0w5O4Tuw?si=B25mBBvQr8LsSOKn
@@ -16,17 +15,9 @@ description: "DESTRUA (DESTROY) is the last command remembered by a lonely, self
 private: Due to copyrighted content used in the creation of the game, I will not be making the game publicly playable.
 ---
 
-import Media from '../../components/mdx/Media.astro';
-import Work from '../../components/mdx/Work.astro';
-import boot from './destrua/boot.webp';
-import keycard from './destrua/keycard.webp';
-import combination from './destrua/combination.webp';
-import lighting from './destrua/lighting.webp';
-import analysis from './destrua/analysis.webp';
-
 ### The project
 
-<Media image={boot} alt="Boot text on a black screen, in Portuguese: four-dimensional looping chip 100%, standard operations 100%, time left until reset 1 min, mission: destroy division" caption="The robot boots up, with one minute until the reset">
+<Media image="destrua/boot.webp" alt="Boot text on a black screen, in Portuguese: four-dimensional looping chip 100%, standard operations 100%, time left until reset 1 min, mission: destroy division" caption="The robot boots up, with one minute until the reset">
 
 DESTRUA is a game I made alone in 2015 for a game jam, and my first attempt at a conventional game. The goal was a complete puzzle and story game in RPG Maker, finished within the jam.
 
@@ -42,7 +33,7 @@ Everything except the art and audio assets is mine: every level, every puzzle an
 
 **Teaching the loop.** The player has to learn that items carry over between loops. One of the computers says so. Attentive players can work it out without the tip: go back to where an item used to be, and a different message says the spot is empty. Pressing Esc also opens the inventory and shows it outright.
 
-<Media image={combination} alt="A glowing machine with a three-digit display reading 000 and the message, in Portuguese: a 3-digit combination is required" caption="The three-lever combination puzzle" side="right">
+<Media image="destrua/combination.webp" alt="A glowing machine with a three-digit display reading 000 and the message, in Portuguese: a 3-digit combination is required" caption="The three-lever combination puzzle" side="right">
 
 **Puzzles.** I designed all of the factory's levels and the puzzles in them, including a three-lever combination puzzle.
 
@@ -58,13 +49,13 @@ The game's logic is built entirely with RPG Maker's event scripting rather than 
 
 **The loop.** I scripted the one-minute loop with dedicated timer and reset switches, resetting the factory each cycle while the robot's inventory carries over.
 
-<Media image={keycard} alt="A locked door in the factory with the message, in Portuguese: requires an access card, and the loop timer at 00:30" caption="A door that needs an access card">
+<Media image="destrua/keycard.webp" alt="A locked door in the factory with the message, in Portuguese: requires an access card, and the loop timer at 00:30" caption="A door that needs an access card">
 
 **Logic.** I built the game's logic from RPG Maker's switches, variables and conditional branches, including key and keycard doors, and position tracking for a wheelchair and colored objects.
 
 </Media>
 
-<Media image={lighting} alt="A mostly dark factory floor where only patches around lights are visible, with pairs of glowing blue eyes in the shadows" caption="Dynamic lighting in the dark" side="right">
+<Media image="destrua/lighting.webp" alt="A mostly dark factory floor where only patches around lights are visible, with pairs of glowing blue eyes in the shadows" caption="Dynamic lighting in the dark" side="right">
 
 **Plugins.** I configured plugins for dynamic lighting, picking up and throwing objects, an in-game hint system, audio, events that play before the title screen, and a menu without combat options.
 
@@ -76,7 +67,7 @@ The game's logic is built entirely with RPG Maker's event scripting rather than 
 
 <Work section="writer">
 
-<Media image={analysis} alt="A green system message box reading, in Portuguese: analysis finished, organic part compromised, mind intact" caption="One of the robot's system messages (the game is in Portuguese)">
+<Media image="destrua/analysis.webp" alt="A green system message box reading, in Portuguese: analysis finished, organic part compromised, mind intact" caption="One of the robot's system messages (the game is in Portuguese)">
 
 I wrote the story and all of the text, 588 messages and 34 choices, with custom colors, pauses and font sizes for the robot's system messages.
 

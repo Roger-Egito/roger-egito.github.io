@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import { gamesInOrder } from "../lib/games";
 import StarRule from "./StarRule.astro";
 import FilterBar from "./FilterBar.astro";
 import Icon from "./Icon.astro";
@@ -37,10 +38,7 @@ const hrefFor = (game: (typeof games)[number]) =>
     ? `/games/${game.id}/#${role}`
     : `/games/${game.id}/`;
 
-// Highest order first, which matches the order the grid used to show.
-const games = (await getCollection("games")).sort(
-  (a, b) => b.data.order - a.data.order,
-);
+const games = await gamesInOrder();
 
 // A game gets a hover preview just by having <slug>.mp4 sitting next to its markdown.
 // No front matter needed: drop the file in and it works, remove it and the card goes

@@ -1,5 +1,4 @@
 ---
-order: 10
 title: Cursed Blight
 img: ./cursed-blight.webp
 video: https://www.youtube.com/embed/yELJnqW02LU?si=cLextrdcNpURQhbh
@@ -27,14 +26,6 @@ description: "Cursed Blight is a grim-dark dungeon crawler where every encounter
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/4261632?bg_color=000000&amp;fg_color=d0f773&amp;link_color=cef6a3&amp;border_color=333333" width="552" height="167"><a href="https://ludomancerstudio.itch.io/cursed-blight">Cursed Blight by Ludomancer Studio, Egito, anna frieiro</a></iframe>
 ---
 
-import Media from '../../components/mdx/Media.astro';
-import Work from '../../components/mdx/Work.astro';
-import cultists from './cursed-blight/cultists.webp';
-import chest from './cursed-blight/chest.webp';
-import flesh from './cursed-blight/flesh.webp';
-import characterCreation from './cursed-blight/character-creation.webp';
-import corridor from './cursed-blight/corridor.webp';
-
 ### The project
 
 Cursed Blight is a short grim-dark dungeon crawler made at Ludomancer Studio by a team of four, with a producer and an artist alongside me. The studio handed me a one-page brief built on Mörk Borg's tabletop rules. I was the game's sole designer and programmer, and my job was to design the full game from that brief, build it, and ship it in about a month.
@@ -43,7 +34,7 @@ Cursed Blight is a short grim-dark dungeon crawler made at Ludomancer Studio by 
 
 I wrote the full GDD from the one-page brief, and specced every screen.
 
-<Media image={cultists} alt="Two hooded cultists flanking a barred gate in a torchlit catacomb, with the enemy's name and HP shown in the side panel" caption="Cultists guarding a gate">
+<Media image="cursed-blight/cultists.webp" alt="Two hooded cultists flanking a barred gate in a torchlit catacomb, with the enemy's name and HP shown in the side panel" caption="Cultists guarding a gate">
 
 **From stealth to one tile of sight.** To set the game apart from other dungeon crawlers and push it toward horror, my first idea was torchlight stealth. The client and I agreed it couldn't be built in the time we had, so it never reached a prototype. I simplified it instead: the game is on a grid, enemies roam and only move when the player moves, and they see just one tile ahead. Waiting in place and letting them pass is always an option. The best fight is often the one you avoid.
 
@@ -51,7 +42,7 @@ I designed the level and the enemy routes around that short sight and those roam
 
 </Media>
 
-<Media image={chest} alt="An iron-banded chest in a catacomb room, between two wall carvings under a torch" caption="A chest, and the next upgrade inside it" side="right">
+<Media image="cursed-blight/chest.webp" alt="An iron-banded chest in a catacomb room, between two wall carvings under a torch" caption="A chest, and the next upgrade inside it" side="right">
 
 **Simple enough for people who don't play RPGs.** I wanted someone who never plays RPGs to be able to pick this one up. So instead of loot and an inventory, the chests hold upgrades in the style of Metroid or Mega Man. They alternate between weapon and armor, from a femur up to a cleaver, so every chest makes you stronger and there's nothing to manage.
 
@@ -59,7 +50,7 @@ I designed the level and the enemy routes around that short sight and those roam
 
 </Media>
 
-<Media image={flesh} alt="A pile of red flesh on the floor of a green stone corridor" caption="Flesh, the game's only resource">
+<Media image="cursed-blight/flesh.webp" alt="A pile of red flesh on the floor of a green stone corridor" caption="Flesh, the game's only resource">
 
 **A heal with a price.** Combat hurts, so the game needed healing, but I wanted healing to carry pressure and risk. Flesh heals 2d4. Two dice make the middle results likely, which is a little friendlier, but a piece can still heal as little as 2. You also never know where the next one is.
 
@@ -75,7 +66,7 @@ Flesh is also the price of the true ending. The moment you realize that, the gam
 
 <Work section="developer">
 
-<Media image={corridor} alt="First-person catacomb view with a minimap, a movement log, the controls, the player's stats, possessions and a portrait around it" caption="The HUD: minimap, log, stats and possessions">
+<Media image="cursed-blight/corridor.webp" alt="First-person catacomb view with a minimap, a movement log, the controls, the player's stats, possessions and a portrait around it" caption="The HUD: minimap, log, stats and possessions">
 
 I programmed the entire game in Unity, 44 C# scripts and about 3,200 lines. That covers grid step movement, enemy navigation that switches from roaming waypoints to combat, raycast enemy vision that walls block, and weapons, armor, enemies, upgrades and player stats as ScriptableObject data.
 
@@ -89,7 +80,7 @@ It also covers the Flesh system, character creation, the chat log, minimap floor
 
 <Work section="writer">
 
-<Media image={characterCreation} alt='Character creation screen asking "Is this your flesh?" with rolled Strength, Agility, Presence, Toughness and HP beside a portrait' caption="Character creation">
+<Media image="cursed-blight/character-creation.webp" alt='Character creation screen asking "Is this your flesh?" with rolled Strength, Agility, Presence, Toughness and HP beside a portrait' caption="Character creation">
 
 I wrote the story and every line of in-game text.
 

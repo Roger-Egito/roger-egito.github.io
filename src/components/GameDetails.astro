@@ -4,10 +4,14 @@
 import { Image } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 import Icon from "./Icon.astro";
-import { faGamepad } from "@fortawesome/free-solid-svg-icons";
+import { gamepadMarker } from "../lib/gamepad-marker";
+// The write-up's own styles, shared with the admin panel's editor (see the file).
+import "../styles/article.css";
 import StarRule from "./StarRule.astro";
 import Questions from "./Questions.astro";
 import ContactCard from "./ContactCard.astro";
+import Media from "./mdx/Media.astro";
+import Work from "./mdx/Work.astro";
 import type { RoleId } from "../config/roles";
 import {
   categories,
@@ -40,18 +44,12 @@ interface Props {
 const { game, deferVideo = false, heading: Heading = "h2", role } = Astro.props;
 const d = game.data;
 
-// The bullet in the long-form body. A list marker can't be an inline <svg>, so the
-// gamepad goes in as a shape CSS paints through: the same glyph Icon.astro would draw,
-// straight from the icon package, so it can't drift from the ones on the page. Painted
-// as a mask rather than an image, which is what lets it take the text's own color.
-const [padWidth, padHeight, , , padPath] = faGamepad.icon;
-const gamepadMarker = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${padWidth} ${padHeight}"><path d="${padPath}"/></svg>`
-)}")`;
-
 // The long-form write-up under the front matter. Only .mdx entries have one so far, and
-// a plain .md entry with an empty body skips the wrapper entirely.
+// a plain .md entry with an empty body skips the wrapper entirely. The write-up's
+// layout components are handed in here rather than imported by each .mdx, so a game's
+// file is plain text the admin panel can edit without managing imports.
 const { Content } = await render(game);
+const components = { Media, Work };
 const hasBody = Boolean(game.body?.trim());
 
 // Names and icons come from the platform tags rather than being written out here, so
@@ -315,7 +313,7 @@ const shown = d.game ? "cover" : d.video ? "video" : "cover";
 {
   hasBody && (
     <div class="long-form">
-      <Content />
+      <Content components={components} />
     </div>
   )
 }
@@ -616,92 +614,6 @@ const shown = d.game ? "cover" : d.video ? "video" : "cover";
 
   .description {
     text-align: left;
-  }
-
-  /* The body comes out of <Content />, a different component, so none of it carries this
-     file's scope. Every rule below reaches in through :global. */
-  .long-form {
-    text-align: left;
-  }
-
-  .long-form :global(h2),
-  .long-form :global(h3) {
-    margin: var(--space-gap) 0 0.5em;
-    font-family: var(--font-heading), sans-serif;
-    line-height: var(--line-height-heading);
-    text-transform: uppercase;
-  }
-
-  /* Bullets read at the same size as the paragraphs around them. Without this they
-     fall back to the page's base size, which is smaller than --text-body, and a list
-     mid-article came out visibly finer than the sentence introducing it. */
-  .long-form :global(ul),
-  .long-form :global(ol) {
-    font-size: var(--text-body);
-  }
-
-  /* A list is pulled in from both edges, so it reads as a block set inside the article
-     rather than more paragraphs. It lands halfway between the full text column and the
-     552px store widget further down, the narrowest block on the page.
-
-     The inset is a share of the column rather than a fixed number, so it holds at every
-     breakpoint. On a phone the column is already narrower than the widget, the
-     calculation comes out wider than 100%, and the list keeps the full width. The
-     padding on top of that is what leaves the gamepads their own column. */
-  .long-form :global(ul) {
-    max-width: calc((100% + 552px) / 2);
-    margin-inline: auto;
-    padding-left: 2.2em;
-    list-style: none;
-  }
-
-  /* A numbered list takes the same inset. So does a centered picture or clip, which
-     Media.astro sizes to match. */
-  .long-form :global(ol) {
-    max-width: calc((100% + 552px) / 2);
-    margin-inline: auto;
-  }
-
-  .long-form :global(ul) > :global(li) {
-    position: relative;
-  }
-
-  /* The gamepad standing in for the dot. currentColor through a mask, so it stays the
-     same ink as the line it belongs to. Held slightly back, since the mark is wider
-     than a bullet and would otherwise pull the eye off the text.
-
-     0.68em tall and pulled 1.6em left puts it where the dot would have been, and the
-     top offset centers it on the first line however the text wraps. */
-  .long-form :global(ul) > :global(li)::before {
-    position: absolute;
-    top: calc((1em * var(--line-height)) / 2);
-    left: -1.6em;
-    width: 0.85em;
-    height: 0.68em;
-    transform: translateY(-50%);
-    background-color: currentColor;
-    mask: var(--gamepadMarker) no-repeat center / contain;
-    opacity: 0.75;
-    content: "";
-  }
-
-  /* Half a line of air on each side of a list, and half a line more between its items
-     than they had, so the block breathes instead of running on like another paragraph.
-     0.5lh is literally half a line of this text. A browser too old to know the unit
-     ignores these two declarations and keeps the tighter spacing, which is a fallback
-     rather than a break. */
-  .long-form :global(ul),
-  .long-form :global(ol) {
-    margin-block: calc(1em + 0.5lh);
-  }
-
-  .long-form :global(li + li) {
-    margin-top: 0.4em;
-    margin-top: calc(0.4em + 0.5lh);
-  }
-
-  .long-form :global(a) {
-    color: var(--color-accent);
   }
 
   /* The store's own widget, standing in for a line of link text. itch serves it at a

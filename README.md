@@ -35,11 +35,23 @@ block. Astro scopes those styles, so a rule in `Header.astro` can't affect the f
 ### Adding a game
 
 1. Add `<slug>.mdx` and `<slug>.webp` to `src/content/games/`.
-2. Point `img:` at the image and give the game an `order` higher than the others to
-   show it first.
+2. Point `img:` at the image.
+3. Add the slug to `src/content/games/order.json`, where it should appear. The list
+   runs top to bottom, first game first.
 
 That one file produces the grid card, the popup and the standalone page. The build fails
-if the image path is wrong, so a broken image can't reach the live site.
+if the image path is wrong, so a broken image can't reach the live site. It also fails
+if a game is missing from `order.json`, listed twice, or listed without a file.
+
+Pictures and clips in a write-up go in a folder named after the game
+(`src/content/games/<slug>/`) and are written as paths inside that folder:
+
+```mdx
+<Media image="hotel-77/lobby.webp" alt="..." caption="..." side="right">
+```
+
+The `.mdx` files import nothing. `Media` and `Work` are handed to every write-up by
+`GameDetails.astro`.
 
 Source images are WebP, about 1920px wide. Astro generates the smaller responsive
 versions at build time.

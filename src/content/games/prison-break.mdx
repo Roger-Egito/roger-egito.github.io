@@ -1,5 +1,4 @@
 ---
-order: 4
 title: "Prison Break<br>Escape Big Sister"
 img: ./prison-break.webp
 video: https://www.youtube.com/embed/iDaMyu6ZXp4?si=JSqPviNJsocbHbmY
@@ -18,26 +17,19 @@ description: "Use stealth and parkour to break out of a prison of cold, unfeelin
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/2827746?bg_color=2A315A&amp;fg_color=CCE2E1&amp;link_color=E6336A&amp;border_color=333350" width="552" height="167"><a href="https://egito.itch.io/prison-break-escape-big-sister">Prison Break - Escape Big Sister by Egito</a></iframe>
 ---
 
-import Media from '../../components/mdx/Media.astro';
-import Work from '../../components/mdx/Work.astro';
-import hanging from './prison-break/hanging.webp';
-import spotted from './prison-break/spotted.webp';
-import hearing from './prison-break/hearing.webp';
-import level from './prison-break/level.webp';
-
 ### The project
 
 Prison Break: Escape Big Sister is a 2D stealth platformer I made in 2024 with Cauã Bassin for a university course. The course asked for PPlay, but I chose Pygame to have more features at my disposal, and for the chance to build something closer to from scratch. There's no game engine, so every system had to be written by hand. My job was to design the game and build its core: the player, the enemies, the stealth rules, the look and the sound.
 
 <Work section="designer">
 
-<Media image={hearing} alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound">
+<Media image="prison-break/hearing.webp" alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound">
 
 **Hearing.** I added parkour and speed, and wanted something to balance them and make the stealth more interesting. So the faster you go, the more noise you make, which turns speed into a risk and reward choice. I designed and built the hearing system. Whistling sends out an expanding sound sphere that draws soldiers toward where it came from, and a soldier who is already chasing sends out spheres of its own that alert the others.
 
 </Media>
 
-<Media image={level} alt="A dim prison level of metal crates, ladders and hanging lamps, with soldiers on patrol" caption="A prison level" side="right">
+<Media image="prison-break/level.webp" alt="A dim prison level of metal crates, ladders and hanging lamps, with soldiers on patrol" caption="A prison level" side="right">
 
 **Levels.** I designed and built stages, reworked the first one, and added the title screen and the ending.
 
@@ -51,7 +43,7 @@ Prison Break: Escape Big Sister is a 2D stealth platformer I made in 2024 with C
 
 I made 18 of the project's 33 commits between May and July 2024. The finished game is about 4,300 lines of Python across 28 modules.
 
-<Media image={hanging} alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight" side="right">
+<Media image="prison-break/hanging.webp" alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight" side="right">
 
 **Player controller.** I built the player controller with 19 states, including walking, running, crouch walking and crouch running, hanging, rolling, a backflip, and slide jumps.
 
@@ -63,7 +55,7 @@ I also wrote the collision system and integrated the Tiled maps.
 
 </Media>
 
-<Media image={spotted} alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted">
+<Media image="prison-break/spotted.webp" alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted">
 
 **Soldier AI.** Soldiers see through a vision area and two line-of-sight checks, one to the player's head and one to their feet, that tiles can block, and they give chase once they spot the player. Two checks because the player can cling to ceilings, where sometimes only their feet are in view.
 

@@ -3,12 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { colors } from './config/theme';
 import { isTag, knownTags, tags as tagRegistry } from './config/tags';
+import { summaryMax } from './config/limits';
 
 // One markdown file per portfolio entry, with its image sitting next to it.
 // Filename becomes the URL, so hotel-77.md is /games/hotel-77/.
 //
-// Adding a game: drop in `<slug>.md` and `<slug>.png`, give it an order higher than
-// the rest, and point `img` at the image. That's it.
+// Adding a game: drop in `<slug>.mdx` and `<slug>.webp`, point `img` at the image, and
+// add the slug to order.json where it should appear. That's it.
 //
 // `image()` makes Astro process the file, so it gets resized, converted to modern
 // formats and hashed. It also fails the build if the path is wrong, instead of
@@ -181,8 +182,6 @@ const games = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/games' }),
   schema: ({ image }) =>
     z.object({
-      /** Position in the grid, highest shows first. */
-      order: z.number(),
       /** Can contain <br>. */
       title: z.string(),
       img: image(),
@@ -243,12 +242,13 @@ const games = defineCollection({
       blurb: z.string().optional(),
       /**
        * The line under the game's link in search results and link previews, so lead with
-       * what I did on it, then what the game is. Plain text. Capped at 170 characters,
-       * about where Google stops showing a description, so an overlong one stops the
-       * build here instead of being cut off mid-word on the results page. Left off, the
-       * game's page builds one from `roles`, the title and the blurb.
+       * what I did on it, then what the game is. Plain text. Capped at summaryMax
+       * (config/limits.ts), about where Google stops showing a description, so an
+       * overlong one stops the build here instead of being cut off mid-word on the
+       * results page. Left off, the game's page builds one from `roles`, the title and
+       * the blurb.
        */
-      summary: z.string().max(170).optional(),
+      summary: z.string().max(summaryMax).optional(),
       /**
        * Figures for the game: downloads, a rating, a review count, a jam placing.
        * Not shown at the moment: the card's row of figures is switched off by

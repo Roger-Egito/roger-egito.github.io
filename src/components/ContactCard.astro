@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import Icon from './Icon.astro';
 import { site } from '../config/site';
 import { cvFor, cvs } from '../config/cvs';
-import type { RoleId } from '../config/roles';
+import { isRole, roleIds, type RoleId } from '../config/roles';
 
 interface Props {
   /** Where the card is, for the analytics: a game's slug, a role, "home" or "about". */
@@ -34,12 +34,20 @@ interface Props {
 
 const { place, role, subject, heading: Heading = 'h2' } = Astro.props;
 
-// Every CV listed has to be a file in public/, or the build stops here, naming it.
-// Checked while building, so a missing PDF never reaches the live site as a dead link.
+// Every CV listed has to be "general" or a role, and a file in public/, or the build
+// stops here, naming it. Checked while building, so a typo in cvs.json or a missing PDF
+// never reaches the live site as a dead link.
+const unknown = Object.keys(cvs).filter((version) => version !== 'general' && !isRole(version));
+if (unknown.length > 0) {
+  throw new Error(
+    `src/config/cvs.json has ${unknown.map((version) => `"${version}"`).join(', ')}, which isn't "general" or a role. ` +
+      `Use one of: general, ${roleIds.join(', ')}.`
+  );
+}
 const missing = Object.entries(cvs).filter(([, url]) => !existsSync(join(process.cwd(), 'public', url)));
 if (missing.length > 0) {
   throw new Error(
-    `src/config/cvs.ts lists CVs that aren't in public/: ${missing.map(([version, url]) => `${version} (${url})`).join(', ')}`
+    `src/config/cvs.json lists CVs that aren't in public/: ${missing.map(([version, url]) => `${version} (${url})`).join(', ')}`
   );
 }
 
