@@ -15,26 +15,33 @@ blurb: "Escape confinement in a post-apocalyptic sci-fi world."
 summary: "I designed and programmed Prison Break: Escape Big Sister, a stealth platformer written in Python on Pygame with no engine, so every system was built by hand."
 description: "Use stealth and parkour to break out of a prison of cold, unfeeling machines. Can you Escape Big Sister's watchful eye?<br><br>I designed it and built it in Python on Pygame, with no engine, so every system was written by hand. Cauã Bassin contributed maps, sprite work and bug fixes."
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/2827746?bg_color=2A315A&amp;fg_color=CCE2E1&amp;link_color=E6336A&amp;border_color=333350" width="552" height="167"><a href="https://egito.itch.io/prison-break-escape-big-sister">Prison Break - Escape Big Sister by Egito</a></iframe>
+highlight: "#b9bfff"
 ---
 
 ### The project
 
-Prison Break: Escape Big Sister is a 2D stealth platformer I made with Cauã Bassin for a university course in 2024. I built it in Python with Pygame instead of a game engine, for the chance to write every system by hand.
+Prison Break: Escape Big Sister is a 2D stealth platformer I made with Cauã Bassin for a university course in 2024, written in Python with Pygame, **without a game engine**.
 
 <Work section="designer">
 
-- Designed a stealth platformer where speed is fun but risky: the faster you move, the more noise you make.
-- Designed the levels and near-instant respawns, so failing never slows you down.
+- Designed a stealth system in which moving faster makes more noise.
+- Designed the levels, the title screen and the ending.
 
-<Media image="prison-break/hearing.webp" alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound">
+My goal was fast, fun movement that didn't make the stealth too easy.
 
-**Hearing.** Parkour makes the player fast, and noise is what keeps the stealth meaningful. Whistling sends out a sound wave that draws soldiers toward it, and a soldier already chasing you alerts the others.
+<Media image="prison-break/hearing.webp" alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound" side="left">
+
+#### Hearing
+
+Whistling sends out a sound wave that draws soldiers to it, and a soldier chasing the player alerts the others nearby.
 
 </Media>
 
 <Media image="prison-break/level.webp" alt="A dim prison level of metal crates, ladders and hanging lamps, with soldiers on patrol" caption="A prison level" side="right">
 
-**Respawns.** Dying should feel like part of the game, the way it does in Super Meat Boy and Celeste, so you're back in action almost instantly. Taking a risk costs seconds, not progress.
+#### Respawns
+
+The player respawns almost instantly, as in Super Meat Boy and Celeste, so taking risks never feels punishing.
 
 </Media>
 
@@ -42,31 +49,31 @@ Prison Break: Escape Big Sister is a 2D stealth platformer I made with Cauã Bas
 
 <Work section="developer">
 
-- Built the game from scratch in Python, with no game engine.
-- Programmed the player's parkour moves, the soldier AI, collision, lighting and audio.
+- Built the game in Python with Pygame, without an engine.
+- Programmed the player's movement, the soldier AI, collision, lighting and audio.
 
-<Media image="prison-break/hanging.webp" alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight" side="right">
+Without an engine, I had to write systems that engines usually provide, such as collision and map loading.
 
-**Parkour.** The player can run, crouch, hang from ceilings, roll, backflip and slide jump, and moves flow into each other, like a jump into a backflip into a slide. Making them chain smoothly was the hardest part, and taught me to build controllers as state machines from the start.
+<Media image="prison-break/hanging.webp" alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight" side="left">
 
-</Media>
+#### Player movement
 
-<Media image="prison-break/spotted.webp" alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted">
-
-**Soldier AI.** Soldiers check their line of sight to both your head and your feet, since you can cling to ceilings where only your feet show.
-
-**Look and sound.** I added atmospheric lighting, an animated film grain, and the music and sound effects.
+The player can run, hang from ceilings, roll, backflip and slide jump, and chain these moves together. Today I would build this controller as a state machine from the start.
 
 </Media>
 
-Cauã built the first maps, the stage transitions and several bug fixes.
+<Media image="prison-break/spotted.webp" alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted" side="right">
+
+#### Soldier AI
+
+Soldiers check their line of sight to both the player's head and feet, since the player can hang where only their feet are visible. Cauã built the first maps, the stage transitions and several bug fixes.
+
+</Media>
 
 </Work>
 
 ### Outcome
 
-The game is playable as a prototype in the browser on itch.io, with a downloadable version that runs on Python.
-
-The biggest lesson was code architecture. Build it to scale, keep it simple, and make it out of basic components.
+The game is playable as a prototype on itch.io. Its biggest lesson for me was to keep code simple and built from basic components.
 
 *Screenshots from the game's trailer.*

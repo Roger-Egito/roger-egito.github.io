@@ -14,72 +14,77 @@ blurb: "Eliminate the pandemic as the government of your country. Other players 
 summary: "I built the networked multiplayer, core rules and interface of COVID 35, an online serious game in Unity where six nations face a pandemic together."
 description: "COVID 35 is an online multiplayer serious game where teams govern six nations through a fictional pandemic, and cooperation between them, rather than competition, leads to the best outcome.<br><br>I was the project's largest contributor, building its networked multiplayer, core rules and interface in Unity."
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/3710251" width="552" height="167"><a href="https://pandemics-and-borders.itch.io/covid-35">COVID 35 by Pandemics and Borders</a></iframe>
+highlight: "#7dccff"
 ---
 
 ### The project
 
-COVID 35 is an online multiplayer serious game made for Simon Fraser University's Faculty of Health Sciences. It is based on the university's [Pandemics and Borders](https://www.pandemics-borders.org/) project, an international research group studying how travel measures are used to control pandemics. [Wero Creative](https://werocreative.com/portfolio/covid35) developed it with Ludomancer Studio, where I worked, on a team of five.
+COVID 35 is an online multiplayer serious game made for **Simon Fraser University**, based on its [Pandemics and Borders](https://www.pandemics-borders.org/) research project. [Wero Creative](https://werocreative.com/portfolio/covid35) developed it with Ludomancer Studio, where I worked, on a team of five.
 
-<Media image="covid-35/choose-country.webp" alt="Country selection screen with a map of six nations: Mepria, Giladon, Pansong, Edresh, Theurus and Swacor" caption="Each team picks one of six nations">
+<Media image="covid-35/choose-country.webp" alt="Country selection screen with a map of six nations: Mepria, Giladon, Pansong, Edresh, Theurus and Swacor" caption="Each team picks one of six nations" side="left">
 
-The game simulates a fictional outbreak on a continent divided between six nations. Teams of students each govern a nation and try to stop the pandemic while keeping their country stable. They can aid their neighbors or harm them, and donate to a Global Health Organization.
+Teams of students each govern one of six nations during a fictional pandemic, and can help or harm their neighbors along the way.
 
 </Media>
 
 <Work section="developer">
 
-- Was the largest contributor to an online multiplayer game in Unity, built for classroom use at Simon Fraser University.
-- Built the networking with Netcode for GameObjects and Unity Relay, including reconnection for players on unstable Wi-Fi.
-- Built the game rules, the host's setup screen, and the results screens classes use to debrief.
+- **Largest contributor** to an online multiplayer game in Unity, built for classroom use.
+- Built the networking with Netcode for GameObjects and Unity Relay, including reconnection.
+- Built the game rules, the session setup and the results screens used in class debriefs.
 
-From January to August 2025, the job was to turn the design into a game a full classroom could join, play and talk through together.
+From January to August 2025, I turned the design into a game that a whole classroom could play together.
 
 <Media image="covid-35/game-screen.webp" alt="Main game screen with the six-nation map, turn counter and timer, chat panel, aid buttons and policy categories" caption="The main game screen" side="right">
 
-**Architecture.** I built the first playable prototype, then structured the game so the server owns the rules and the turn clock while each player's screen only shows their own country. A turn ends once every player confirms, and until then their choices are theirs to change.
+#### Architecture
 
-**Game rules.** I implemented spending, policies, loans, vaccination, aid between countries, popularity and donations, and worked with the client to simplify the original formulas so they were easier to follow and test.
+The server owns the rules and the turn timer, while each player only sees their own country. I also implemented every rule, from policies and loans to vaccination, and simplified the original formulas with the client.
 
 </Media>
 
-<Media image="covid-35/create-or-join.webp" alt="Create Game and Join Game panels, with a room name field and a join code field" caption="Hosting a room, or joining one with a code">
+<Media image="covid-35/create-or-join.webp" alt="Create Game and Join Game panels, with a room name field and a join code field" caption="Hosting a room, or joining one with a code" side="left">
 
-**Multiplayer that holds up in a classroom.** Players can drop out and rejoin without losing their choices, and everyone disconnects cleanly when the host leaves. I also tracked down why a third player couldn't join a room: the connection was still sized for the two-player prototype.
+#### Multiplayer
+
+Players can drop out and rejoin without losing their decisions, which matters on unstable classroom Wi-Fi.
 
 </Media>
 
 <Media image="covid-35/game-settings.webp" alt="Initial game settings screen with each nation's infection rate, population, ICU capacity and popularity, plus vaccination and turn length settings" caption="The host's initial game settings" side="right">
 
-**Setup.** Before a session, the host can tune each nation's infection rate, population, hospital capacity and popularity, along with vaccines and turn length.
+#### Session setup
+
+Before a session, the host can tune each nation's infection rate, population and hospital capacity, as well as the length of each turn.
 
 </Media>
 
-<Media image="covid-35/news.webp" alt="In-game newspaper, The Zecan Sentinel, reporting a new virus identified in Mepria" caption="The news popup">
+<Media image="covid-35/news.webp" alt="In-game newspaper, The Zecan Sentinel, reporting a new virus identified in Mepria" caption="The news popup" side="left">
 
-**Interface.** I built the in-game newspaper that reports on the outbreak, along with the main menu, the policy screens and the onboarding.
+#### Interface
+
+I built the in-game newspaper, the menus, the policy screens and the onboarding.
 
 </Media>
 
 <Media image="covid-35/results-graphs.webp" alt="Results screen with graphs of infections, deaths, ICU usage, vaccination and popularity for each nation" caption="Results graphs, filterable by nation" side="right">
 
-**Debrief.** At the end, graphs show infections, deaths, hospital usage, vaccination and popularity for one nation or all of them.
+#### Results
+
+At the end, graphs show each nation's infections, deaths, vaccination and popularity.
 
 </Media>
 
-<Media image="covid-35/results-report.webp" alt="Report screen listing each nation's policies, its donations to the Global Health Organization and its donations to other nations" caption="The report: policies, GHO donations and international donations">
+<Media image="covid-35/results-report.webp" alt="Report screen listing each nation's policies, its donations to the Global Health Organization and its donations to other nations" caption="The report: policies, GHO donations and international donations" side="left">
 
-A report breaks down each nation's policies and donations, so the class can talk through who cooperated and who didn't.
+A report lists every policy and donation, so the class can discuss who cooperated and who didn't. The game has already been **used in real classes** at Simon Fraser University.
 
 </Media>
-
-COVID 35 has been played in real classroom sessions at Simon Fraser University.
 
 </Work>
 
 ### Outcome
 
-COVID 35 is publicly released on itch.io by Pandemics and Borders, playable in the browser and on Windows. Wero Creative also features it in its portfolio.
-
-We got feedback from the client throughout and kept improving the game with it. One lesson was almost funny: every screen they played on was 16:10, and we had only ever tested at 16:9.
+COVID 35 is available on itch.io from Pandemics and Borders. Client feedback also taught us to test more screen sizes, since every screen they used was 16:10 and we had only tested at 16:9.
 
 *Screenshots from Wero Creative's project page.*

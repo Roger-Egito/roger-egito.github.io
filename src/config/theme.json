@@ -36,6 +36,12 @@
       "value": "#969696",
       "help": "Quieter text: dates, captions, labels above the tags."
     },
+    "highlight": {
+      "group": "page",
+      "label": "Highlighted text",
+      "value": "#f8d05c",
+      "help": "Bold text in a game's write-up, used to pick out the key facts. A game can set its own with `highlight` in its front matter. This default reads at 12.3:1 on the page background."
+    },
     "raised": {
       "group": "cards",
       "label": "Card body",

@@ -15,49 +15,56 @@ blurb: "Survive a procedurally generated wasteland, and build your weapons out o
 summary: "Sole programmer on an unannounced 2D survival sandbox in Unity 6: procedural world generation, parts-based crafting and enemy AI."
 description: "An unannounced top-down 2D survival sandbox in Unity 6, where every tool and weapon is the sum of the parts it's built from.<br><br>I'm the sole programmer on the prototype, for a private client. I turned the client's documents into one design document, then built the game's systems: procedural world generation, crafting, enemy AI, and the editor tools behind them."
 private: This game is unannounced, so its name and client aren't shown.
+highlight: "#8ce7ad"
 ---
 
 <Media video="survival-sandbox/gameplay.mp4" side="center" alt="Prototype footage: zooming out over a generated neighborhood, a bandit fight, a sword assembled on the crafting bench, and night falling" />
 
 ### The project
 
-This is a top-down 2D survival sandbox in Unity 6, set on an abandoned Earth after an environmental collapse. The player manages health, hunger and thirst in a procedurally generated world, and builds tools and weapons out of the parts they find. It's unannounced, so the client and the game's name stay private.
-
-This page shows the prototype. The art is placeholder, taken from third-party asset packs.
+This is an unannounced top-down 2D survival sandbox in Unity 6, in which the player survives in a procedurally generated world and builds tools from the parts they find. The client and the game's name are private, and the art shown is placeholder.
 
 <Work section="developer">
 
-- Sole programmer on an unannounced survival sandbox for a private US client, from an empty project to a playable prototype.
-- Turned the client's scattered design material into one design document before writing code.
-- Built procedural world generation, crafting and enemy AI, backed by 196 automated tests.
+- Sole programmer, from an empty project to a playable prototype.
+- Merged the client's scattered design material into one design document before writing code.
+- Built world generation, crafting and enemy AI, covered by **196 automated tests**.
 
-<Media image="survival-sandbox/bench.webp" alt="The crafting bench screen: a blade, a kitchen knife, a wooden pole and rope in the seven-cell grid, previewing a sword in the output slot, with the upgrade slots on the left and the bag below" caption="A blade, a knife, a pole and rope make a Sword">
+The client had a detailed design and no code, and needed a prototype built on systems the full game could grow from.
 
-**One source of truth.** The design lived across a GDD, slide decks, diagrams and recorded meetings. I merged it into one document that cites its sources, and listed every open question so decisions were made before the code depended on them.
+#### The design document
 
-**Crafting.** A tool's stats come from the parts it's built from. Players arrange parts on a grid, the pattern decides which tool comes out, and every crafted tool keeps its own parts and durability.
+The design lived across a GDD, slides, diagrams and meeting recordings. I merged it into one document and listed every open question before the code depended on the answers.
+
+<Media image="survival-sandbox/bench.webp" alt="The crafting bench screen: a blade, a kitchen knife, a wooden pole and rope in the seven-cell grid, previewing a sword in the output slot, with the upgrade slots on the left and the bag below" caption="A blade, a knife, a pole and rope make a Sword" side="left">
+
+#### Crafting
+
+A tool's stats come from its parts, and the pattern of parts on a grid decides which tool is created.
 
 </Media>
 
 <Media image="survival-sandbox/world.webp" alt="The whole generated world from above: a round map of grass, dirt paths and dead trees, with two neighborhoods of houses" caption="One seed's world. Every seed builds a different one" side="right">
 
-**World generation.** Every world is built from a seed, with terrain and neighborhoods of houses placed by the design's rules. A full world generates in under a second and a half.
+#### World generation
+
+Each world is generated from a seed, with neighborhoods of houses placed by the design's rules, in under a second and a half.
 
 </Media>
 
-<Media image="survival-sandbox/fight.webp" alt="Two bandits beside the player, the red area of a bandit's swing covering him" caption="A bandit's swing, telegraphed in red">
+<Media image="survival-sandbox/fight.webp" alt="Two bandits beside the player, the red area of a bandit's swing covering him" caption="A bandit's swing, telegraphed in red" side="left">
 
-**Enemies you learn to read.** Enemies wander, chase, guard, flee and scavenge, and show in red exactly where each attack will land, so players can learn to beat them. They find their own way around obstacles and head back to their camps at night.
+#### Enemies
+
+Enemies show in red where each attack will land, so players can learn their patterns, and they return to their camps at night.
 
 </Media>
-
-**Built to grow.** Items, recipes, enemies and loot live in data tables that import straight into the game, so the client can add content without code. The player and the enemies share the same building blocks, so every weapon works for both.
 
 <Media image="survival-sandbox/night.webp" alt="Night falling over a generated house, its rooms furnished, with two enemies waiting outside the door" caption="Night falls over a generated house" side="right">
 
-**Handover.** Before delivering the prototype, I tested every task against its acceptance criteria and reported what passed, what didn't, and what I found along the way.
+#### Delivery
 
-The client brought me back in December 2026 to keep building the full game on these systems.
+Items, enemies and loot come from data tables, so the client can add content without code. After I delivered the prototype, the client **brought me back in December 2026** to build the full game.
 
 </Media>
 
@@ -65,6 +72,6 @@ The client brought me back in December 2026 to keep building the full game on th
 
 ### Outcome
 
-The prototype is playable from the title screen to nightfall, with a generated world, crafting, combat and survival. The game is still in development, and the full version is being built on these systems.
+The prototype is playable from the title screen to nightfall, and the full game is being built on these systems.
 
 *Screenshots and footage captured from the prototype.*

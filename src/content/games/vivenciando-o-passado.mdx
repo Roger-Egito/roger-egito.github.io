@@ -17,56 +17,71 @@ blurb: "Live the Atlantic slave trade through a child's eyes, in 1830s Rio de Ja
 summary: "I lead Vivenciando o Passado at UFF's Media Lab, an educational VR experience for Meta Quest 3 about the Atlantic slave trade in 1830s Rio de Janeiro."
 description: "Vivenciando o Passado (Experiencing the Past) is an educational virtual reality experience for Meta Quest 3 about the Atlantic slave trade, set in Rio de Janeiro's Valongo complex in 1830. The player lives it in first person, from a child's point of view.<br><br>I lead its development at UFF's Media Lab, between the historians who research it and the programmers who build it."
 private: This experience isn't publicly available.
+highlight: "#42def9"
 ---
 
 ### The project
 
-Vivenciando o Passado is a research project at Universidade Federal Fluminense, under its UNESCO Chair on Global and Social Inequalities. Historians and computing students are building an immersive VR experience for Meta Quest 3 about the Atlantic slave trade and Rio de Janeiro's Valongo complex, where enslaved Africans were landed and sold, as it stood in 1830.
+Vivenciando o Passado is a research project at Universidade Federal Fluminense, under its UNESCO Chair, that is building a VR experience for Meta Quest 3 about the Atlantic slave trade in 1830s Rio de Janeiro.
 
-<Media image="vivenciando-o-passado/sbpc-poster.webp" alt='The project poster at SBPC 2026, with the heading "Uma Experiência XR" over the lines "Não é um jogo, não é um filme, não é um tour", beside renders of the harbor, a ship and the Valongo shop' caption="The project poster at SBPC 2026" side="right">
+<Media image="vivenciando-o-passado/sbpc-poster.webp" alt='The project poster at SBPC 2026, with the heading "Uma Experiência XR" over the lines "Não é um jogo, não é um filme, não é um tour", beside renders of the harbor, a ship and the Valongo shop' caption="The project poster at SBPC 2026" side="left">
 
-It isn't a game, a film or a tour. The player takes part in scenes from a child's point of view, interacting with characters whose words and surroundings come from historical documentation.
-
-I'm the project lead and one of its developers, working between the historians who research it and the programmers who build it.
+The player takes part in historical scenes from a child's point of view. I am the **project lead** and one of its developers, working between the historians and the programmers.
 
 </Media>
 
 <Work section="designer">
 
-- Turned the historians' research into VR scenes that anyone can play without instructions.
-- Kept interactions so simple that at SBPC 2026, Brazil's national science congress, visitors needed no teaching and no one reported discomfort.
+- Adapted the historians' research into VR scenes that respect the medium's limits.
+- Designed interactions simple enough for first-time VR users.
 
-**History meets VR.** The historians know exactly what they want to show, and VR has hard limits on what players can do comfortably, so a lot of my work is finding where the two meet. In one scene, the player walks in a line of enslaved people and can only move forward. The player is the one who moves the whole line, and their hands stay untied, because in VR players need their hands.
+The historians know exactly what they want to show, and my job is to make it work comfortably in VR.
+
+#### Adapting a scene
+
+In a scene where the player walks in a line of enslaved people, the player moves the whole line forward and keeps their hands untied, since VR players need their hands.
+
+#### Simplicity
+
+At SBPC 2026, Brazil's national science congress, **nobody reported discomfort**, and no one needed to be taught how to teleport.
 
 </Work>
 
 <Work section="developer">
 
-- Built the Meta Quest 3 experience in Unity, from VR controls and characters to dialogue and scenes.
-- Rebuilt the codebase so teammates who don't code can write scenes and dialogue themselves.
-- Brought the dialogue straight in from the historians' Google Sheets.
+- Built the experience in Unity, from VR controls and characters to dialogue and scenes.
+- Rebuilt the codebase so **non-programmers can create scenes** and dialogue.
+- Imported the dialogue directly from the historians' Google Sheets.
 
-<Media side="right" image="vivenciando-o-passado/coal.webp" alt='The VR view in the slave shop scene: a girl stands before the player, whose red virtual hands hold a lump of coal, under the text "Pega o carvão da minha mão"' caption="The shop scene: a girl asks the player to take the coal from her hand">
+I have worked on the experience as a developer since its first version in 2025.
 
-**Two versions.** In 2025 I built the VR controls, the first scene's characters and the dialogue system. In 2026 I rigged most of the characters and added walking, teleporting, the player's hands, two new scenes and a final cutscene.
+<Media image="vivenciando-o-passado/coal.webp" alt='The VR view in the slave shop scene: a girl stands before the player, whose red virtual hands hold a lump of coal, under the text "Pega o carvão da minha mão"' caption="The shop scene: a girl asks the player to take the coal from her hand" side="right">
+
+#### Two versions
+
+In 2025 I built the VR controls and the dialogue system. In 2026 I rigged the characters and added walking, teleporting, the player's hands and two new scenes.
 
 </Media>
 
-**The rebuild.** Every scene had its events written straight into code, so changing one line of dialogue meant a programmer had to step in. In September 2026 I rewrote the project so characters, places and gestures are reusable pieces, and a scene is a list of steps like Say, MoveTo and PlayGesture that anyone can edit in the Unity Editor. I backed it with automated tests and a step-by-step guide for the team, and the team has kept building on it since.
+#### Rebuilding the codebase
+
+Changing a line of dialogue used to mean editing code. I rewrote the project so each scene is a list of steps editable in the Unity Editor, backed by automated tests.
 
 </Work>
 
 <Work section="other">
 
-- Stepped up to lead the project and its four programmers.
-- Turned the research team's documentation into 12 scheduled milestones.
-- Adapted the team's workflow to the pace of the historians' writing.
+- Stepped up to lead the project and its **four programmers**.
+- Turned the research documentation into **12 scheduled milestones**.
+- Adapted the workflow to the historians' writing pace.
 
-<Media image="vivenciando-o-passado/sbpc-team.webp" alt="Eleven people posing together in front of the Instituto de História booth at SBPC 2026, with Roger third from the left in a white shirt and glasses" caption="At the Instituto de História booth. I'm third from the left.">
+I didn't join as the lead, but keeping a busy team organized and the clients satisfied needed someone to take charge.
 
-**Stepping up.** I didn't join as the lead. Keeping a busy team organized and motivated, and the clients satisfied, was hard, so I started organizing everything.
+<Media image="vivenciando-o-passado/sbpc-team.webp" alt="Eleven people posing together in front of the Instituto de História booth at SBPC 2026, with Roger third from the left in a white shirt and glasses" caption="At the Instituto de História booth. I'm third from the left." side="left">
 
-**Working to the historians' pace.** Every line of dialogue has to be true to the period and teach something, so it passes through several people before it reaches us. We build each scene first and drop the lines in when they arrive, so the programmers are never waiting.
+#### Working with the historians
+
+Every line of dialogue is reviewed by several historians before it reaches us, so we build each scene first and add the lines when they arrive.
 
 </Media>
 
@@ -74,17 +89,15 @@ I'm the project lead and one of its developers, working between the historians w
 
 ### Outcome
 
-<Media image="vivenciando-o-passado/sbpc-visitor-badge.webp" alt="A congress participant with an SBPC badge, standing in the Quest 3 headset with a controller in each hand" caption="A congress participant trying it" side="left">
+<Media image="vivenciando-o-passado/sbpc-visitor-badge.webp" alt="A congress participant with an SBPC badge, standing in the Quest 3 headset with a controller in each hand" caption="A congress participant trying it" side="right">
 
-The experience was exhibited to the public at SBPC 2026, Brazil's national science congress, hosted at UFF in July 2026. Kids, teenagers and adults tried it and enjoyed it.
+The experience was **exhibited to the public at SBPC 2026**, where kids, teenagers and adults tried it.
 
 </Media>
 
-<Media image="vivenciando-o-passado/sbpc-visitor.webp" alt="A smiling team member seated in the Quest 3 headset, holding a controller out in front of her" caption="A team member trying it at the booth" side="center" />
-
 <Media image="vivenciando-o-passado/sbpc-guiding.webp" alt="Roger, in a white shirt, gesturing as he explains the controls to a team member seated in the headset" caption="Me explaining the controls" side="left">
 
-Watching people play showed us one problem: with the headset on, people couldn't find the trigger, and I had to guide their fingers to it. We're changing how the experience shows its controls because of that.
+Watching people play showed that players couldn't find the trigger with the headset on, so we are changing how the experience presents its controls.
 
 </Media>
 

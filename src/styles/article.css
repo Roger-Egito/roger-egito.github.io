@@ -24,6 +24,22 @@
   text-transform: uppercase;
 }
 
+/* A topic inside a section, in sentence case so it reads as a step below the section's
+   own uppercase header rather than a new section. Inside a <Media> block the text
+   column's first-child rule takes the top margin back off. */
+.long-form h4 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.0625rem;
+  line-height: var(--line-height-heading);
+  text-transform: none;
+}
+
+/* Bold in a write-up marks the facts a reader skimming should still catch, so it takes
+   the theme's highlight color as well as the weight. */
+.long-form strong {
+  color: var(--color-highlight);
+}
+
 /* Bullets read at the same size as the paragraphs around them. Without this they fall
    back to the page's base size, which is smaller than --text-body, and a list
    mid-article came out visibly finer than the sentence introducing it. */

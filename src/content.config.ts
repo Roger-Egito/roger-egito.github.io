@@ -283,6 +283,14 @@ const games = defineCollection({
       madeBy: z.string().optional(),
       /** Shown instead of a store link for private or NDA'd projects. */
       private: z.string().optional(),
+      /**
+       * The color of bold text in this game's write-up, as #rrggbb, usually picked from
+       * its cover art. Left off, the write-up uses the theme's `highlight` color.
+       */
+      highlight: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/, 'highlight must be a #rrggbb color, like #f8d05c')
+        .optional(),
     })
     // `sole` only means something next to `tags`, so it's checked here where both are
     // in view. A typo, or a sole role the game doesn't list, stops the build the same

@@ -312,7 +312,7 @@ const shown = d.game ? "cover" : d.video ? "video" : "cover";
 
 {
   hasBody && (
-    <div class="long-form">
+    <div class="long-form" style={{ '--color-highlight': d.highlight }}>
       <Content components={components} />
     </div>
   )

@@ -13,58 +13,77 @@ blurb: "DESTROY the factory. LOOP until you can."
 summary: "DESTRUA is a puzzle game about a robot trapped in a one-minute time loop. I made it alone in RPG Maker for a 2015 game jam."
 description: "DESTRUA (DESTROY) is the last command remembered by a lonely, self-aware robot trapped in a decaying factory. Every minute, a malfunctioning four-dimensional loop device resets reality and undoes most of what the robot has done. Only what it carries survives, along with everything you've learned.<br><br>I made it alone for a game jam in 2015, my first attempt at a conventional game."
 private: Due to copyrighted content used in the creation of the game, I will not be making the game publicly playable.
+highlight: "#46e9f1"
 ---
 
 ### The project
 
-<Media image="destrua/boot.webp" alt="Boot text on a black screen, in Portuguese: four-dimensional looping chip 100%, standard operations 100%, time left until reset 1 min, mission: destroy division" caption="The robot boots up, with one minute until the reset">
+<Media image="destrua/boot.webp" alt="Boot text on a black screen, in Portuguese: four-dimensional looping chip 100%, standard operations 100%, time left until reset 1 min, mission: destroy division" caption="The robot boots up, with one minute until the reset" side="left">
 
-DESTRUA is a puzzle and story game I made alone in RPG Maker for a game jam in 2015, my first attempt at a conventional game.
-
-A lonely, self-aware robot trapped in a decaying factory remembers a single command, destroy, and a malfunctioning device resets reality every minute. Each reset undoes most of what the robot has done, but the items it carries survive, and so does everything the player has learned.
+DESTRUA is a puzzle and story game I made **alone in RPG Maker** for a 2015 game jam. A self-aware robot is trapped in a factory that resets every minute, keeping only the items it carries and what the player has learned.
 
 </Media>
 
 <Work section="designer">
 
-- Designed a puzzle game around a one-minute time loop, with every level and puzzle my own.
-- Taught the loop's rules through the world itself, with no tutorial.
+- Designed every level and puzzle around a **one-minute time loop**.
+- Taught the loop's rules through the environment, without a tutorial.
 
-**A puzzle per minute.** Reaching the end of a corridor and solving its puzzle takes about a minute, so each loop is one attempt.
+Each corridor ends in a puzzle that takes about one loop to reach and solve.
 
 <Media image="destrua/combination.webp" alt="A glowing machine with a three-digit display reading 000 and the message, in Portuguese: a 3-digit combination is required" caption="The three-lever combination puzzle" side="right">
 
-**Teaching the loop.** Items carry over between loops. One computer says so, and attentive players can work it out on their own: go back to where an item was, and the spot is empty.
+#### Teaching the loop
 
-**What I learned.** Each reset took too long, so the timer and the puzzles worked against each other. If something can frustrate players, make it frictionless. Today I'd make the reset almost instant.
+Players discover that items survive the reset when they return to where an item was and find the spot empty.
 
 </Media>
+
+#### What I learned
+
+Each reset took too long, which made the timer frustrating. Today I would make the reset almost instant.
 
 </Work>
 
 <Work section="developer">
 
-- Built all of the game's logic in RPG Maker's event system, including the time loop.
-- Added dynamic lighting, object throwing and an in-game hint system with plugins.
-- Finished the game within the jam.
+- Built all of the game's logic, including the time loop, with RPG Maker's event system.
+- Added dynamic lighting, object throwing and a hint system through plugins.
+- **Finished the game within the jam**.
 
-<Media image="destrua/keycard.webp" alt="A locked door in the factory with the message, in Portuguese: requires an access card, and the loop timer at 00:30" caption="A door that needs an access card" side="center" />
+RPG Maker builds game logic through events instead of written code.
 
-<Media image="destrua/lighting.webp" alt="A mostly dark factory floor where only patches around lights are visible, with pairs of glowing blue eyes in the shadows" caption="Dynamic lighting in the dark" side="center" />
+<Media image="destrua/keycard.webp" alt="A locked door in the factory with the message, in Portuguese: requires an access card, and the loop timer at 00:30" caption="A door that needs an access card" side="left">
+
+Doors, keycards and movable objects each keep track of their own state across the loop.
+
+</Media>
+
+<Media image="destrua/lighting.webp" alt="A mostly dark factory floor where only patches around lights are visible, with pairs of glowing blue eyes in the shadows" caption="Dynamic lighting in the dark" side="right">
+
+Plugins added features RPG Maker doesn't have, such as the dynamic lighting that keeps most of the factory dark.
+
+</Media>
 
 </Work>
 
 <Work section="writer">
 
 - Wrote the story and all of the dialogue, in Portuguese.
-- Told much of the story through the robot's own system messages, styled so the text reads like the machine speaking.
+- Told much of the story through the robot's system messages.
 
-<Media image="destrua/analysis.webp" alt="A green system message box reading, in Portuguese: analysis finished, organic part compromised, mind intact" caption="One of the robot's system messages (the game is in Portuguese)" side="center" />
+Since the main character is a robot, the text itself had to feel mechanical.
+
+<Media image="destrua/analysis.webp" alt="A green system message box reading, in Portuguese: analysis finished, organic part compromised, mind intact" caption="One of the robot's system messages (the game is in Portuguese)" side="left">
+
+I styled the system messages with custom colors, pauses and font sizes, so the text reads like a machine speaking.
+
+</Media>
 
 </Work>
 
 ### Outcome
 
-I finished the game for the jam. It isn't publicly playable because it uses copyrighted content.
+I finished the game within the jam. It isn't publicly playable because it uses copyrighted content.
 
 *Screenshots from the game's trailer.*

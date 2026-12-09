@@ -24,51 +24,60 @@ blurb: "Reach the cure to save your village in an unforgiving catacomb of a dead
 summary: "As sole designer and programmer, I turned a one-page brief into Cursed Blight, a grim-dark Unity dungeon crawler made with Ludomancer Studio in about a month."
 description: "Cursed Blight is a grim-dark dungeon crawler where every encounter can kill you, so the best fight is the one you avoid.<br><br>I turned Ludomancer Studio's one-page brief into the full game in about a month, as its sole designer and programmer, and directed the art with our artist."
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/4261632?bg_color=000000&amp;fg_color=d0f773&amp;link_color=cef6a3&amp;border_color=333333" width="552" height="167"><a href="https://ludomancerstudio.itch.io/cursed-blight">Cursed Blight by Ludomancer Studio, Egito, anna frieiro</a></iframe>
+highlight: "#a9e57b"
 ---
 
 ### The project
 
-Cursed Blight is a short grim-dark dungeon crawler built on Mörk Borg's tabletop rules, where every encounter can kill you. Ludomancer Studio gave me a one-page brief and a month to turn it into a game. I was its sole designer and programmer, on a team of four with two producers and an artist, while also programming Memories of War.
+Cursed Blight is a grim-dark dungeon crawler based on the tabletop RPG Mörk Borg. Ludomancer Studio gave me a one-page brief, and I **turned it into a finished game in about a month**, as its sole designer and programmer.
 
 <Work section="designer">
 
-- Designed the whole game from a one-page brief and shipped it in a month.
-- Kept the tension of avoiding fights on a tight scope, with enemies that only see one tile ahead.
-- Built the game around one resource that both heals you and pays for the true ending.
+- Designed the entire game from a **one-page brief**.
+- Replaced a stealth system that didn't fit the schedule with enemies that only see one tile ahead.
+- Built the economy around a single resource used both to heal and to unlock the true ending.
 
-<Media image="cursed-blight/cultists.webp" alt="Two hooded cultists flanking a barred gate in a torchlit catacomb, with the enemy's name and HP shown in the side panel" caption="Cultists guarding a gate">
+Since I was also the only programmer, every design decision had to fit what I could build in a month.
 
-**Tension on a budget.** My first pitch was torchlight stealth, and the client and I agreed it wouldn't fit in a month. What we wanted from it was the dread of choosing when to fight. Enemies only move when you move, so you can always wait and let one pass, and I laid out the level and the enemy routes around that. The best fight is often the one you avoid.
+<Media image="cursed-blight/cultists.webp" alt="Two hooded cultists flanking a barred gate in a torchlit catacomb, with the enemy's name and HP shown in the side panel" caption="Cultists guarding a gate" side="left">
+
+#### Avoiding fights
+
+Enemies only move when the player moves, so the player can always wait for one to pass. I designed the level and patrol routes around this rule, which kept the tension of the stealth idea at a fraction of its cost.
 
 </Media>
 
 <Media image="cursed-blight/chest.webp" alt="An iron-banded chest in a catacomb room, between two wall carvings under a torch" caption="A chest, and the next upgrade inside it" side="right">
 
-**Easy to pick up.** I wanted people who never play RPGs to enjoy it, so there's no loot and no inventory. Every chest holds an upgrade, from a femur up to a cleaver, so opening one always makes you stronger with nothing to manage. From Mörk Borg I kept the four stats and boiled combat down to a single roll.
+#### Accessibility
+
+To make the game approachable for people who don't play RPGs, I removed loot and the inventory. Each chest holds a direct upgrade, and combat comes down to an attack roll and a damage roll.
 
 </Media>
 
-<Media image="cursed-blight/flesh.webp" alt="A pile of red flesh on the floor of a green stone corridor" caption="Flesh, the game's only resource">
+<Media image="cursed-blight/flesh.webp" alt="A pile of red flesh on the floor of a green stone corridor" caption="Flesh, the game's only resource" side="left">
 
-**Every heal is a choice.** Enemies drop Flesh, so every kill pays out right away. Once players realize the same Flesh buys the true ending, they start rationing their heals, and the game gets harder without a single new enemy.
+#### Flesh
+
+Flesh heals the player and also pays for the true ending, so players who want that ending have to ration their healing. This made the game harder without any new content.
 
 </Media>
-
-**Scope.** I wrote the design document and specced every screen around what one programmer could build in a month, and cut extra enemies and levels to ship on time.
 
 </Work>
 
 <Work section="developer">
 
-- Programmed the entire game alone in Unity and C#, in about a month.
-- Made weapons, enemies and upgrades data-driven, so they can be added or tuned without touching code.
+- Programmed the **entire game alone** in Unity and C#.
+- Made weapons, enemies and upgrades data-driven, so they can be added without changing code.
 - Shipped it on itch.io for the browser and Windows.
 
-<Media image="cursed-blight/corridor.webp" alt="First-person catacomb view with a minimap, a movement log, the controls, the player's stats, possessions and a portrait around it" caption="The HUD: minimap, log, stats and possessions">
+I built every system the design called for, while programming another game at the same time.
 
-**Enemies that can lose you.** Enemies patrol until they see you, then switch to combat. Walls block their line of sight, which is what makes hiding from them work.
+<Media image="cursed-blight/corridor.webp" alt="First-person catacomb view with a minimap, a movement log, the controls, the player's stats, possessions and a portrait around it" caption="The HUD: minimap, log, stats and possessions" side="right">
 
-**Everything on screen.** I built the HUD, the minimap, the combat log, character creation and every screen from the splash to the ending, plus a dithered color palette for the game's old-school look.
+#### Enemy AI
+
+Enemies patrol until they see the player, and walls block their vision, which is what makes hiding possible. I also built the HUD, the minimap and every screen from the splash to the ending.
 
 </Media>
 
@@ -76,25 +85,28 @@ Cursed Blight is a short grim-dark dungeon crawler built on Mörk Borg's tableto
 
 <Work section="writer">
 
-- Wrote the story and every line of in-game text, from character creation's "Is this your flesh?" to the ending.
-- Wrote a death screen line that players quoted back in their comments.
+- Wrote the story and all of the game's text.
 
-<Media image="cursed-blight/character-creation.webp" alt='Character creation screen asking "Is this your flesh?" with rolled Strength, Agility, Presence, Toughness and HP beside a portrait' caption="Character creation" side="center" />
+Besides the design and programming, I also handled all of the writing, from character creation to the ending.
+
+<Media image="cursed-blight/character-creation.webp" alt='Character creation screen asking "Is this your flesh?" with rolled Strength, Agility, Presence, Toughness and HP beside a portrait' caption="Character creation" side="left">
+
+The line shown when the player dies **stuck with players**, and several of them quoted it back in their comments.
+
+</Media>
 
 </Work>
 
 <Work section="other">
 
-- Directed the game's art with our artist.
-- Edited and implemented all of the audio.
-- Cut the trailer.
+- Directed the game's art together with our artist.
+- Edited and implemented all of the game's audio.
+- Edited the trailer.
 
 </Work>
 
 ### Outcome
 
-Cursed Blight is playable in the browser and on Windows on itch.io, with more than 830 plays and downloads. Atmosphere was my main focus, and it's what players responded to most.
-
-Looking back, I'd make the level smaller and pack more variety into it.
+Cursed Blight is available on itch.io, with **more than 830 plays and downloads**. Players responded most to its atmosphere, which was my main focus.
 
 *Screenshots from the game's itch.io page.*
