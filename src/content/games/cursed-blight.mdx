@@ -17,8 +17,8 @@ team: "4"
 metrics:
   - label: Design to release
     value: "~1 month"
-  - label: Browser plays
-    value: 590+
+  - label: Plays and downloads
+    value: 830+
 roles: "Game designer, game developer and art director"
 blurb: "Reach the cure to save your village in an unforgiving catacomb of a dead world."
 summary: "As sole designer and programmer, I turned a one-page brief into Cursed Blight, a grim-dark Unity dungeon crawler made with Ludomancer Studio in about a month."
@@ -28,82 +28,73 @@ urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/4261632?bg_color=0
 
 ### The project
 
-Cursed Blight is a short grim-dark dungeon crawler made at Ludomancer Studio by a team of four, with a producer and an artist alongside me. The studio handed me a one-page brief built on Mörk Borg's tabletop rules. I was the game's sole designer and programmer, and my job was to design the full game from that brief, build it, and ship it in about a month.
+Cursed Blight is a short grim-dark dungeon crawler built on Mörk Borg's tabletop rules, where every encounter can kill you. Ludomancer Studio gave me a one-page brief and a month to turn it into a game. I was its sole designer and programmer, on a team of four with two producers and an artist, while also programming Memories of War.
 
 <Work section="designer">
 
-I wrote the full GDD from the one-page brief, and specced every screen.
+- Designed the whole game from a one-page brief and shipped it in a month.
+- Kept the tension of avoiding fights on a tight scope, with enemies that only see one tile ahead.
+- Built the game around one resource that both heals you and pays for the true ending.
 
 <Media image="cursed-blight/cultists.webp" alt="Two hooded cultists flanking a barred gate in a torchlit catacomb, with the enemy's name and HP shown in the side panel" caption="Cultists guarding a gate">
 
-**From stealth to one tile of sight.** To set the game apart from other dungeon crawlers and push it toward horror, my first idea was torchlight stealth. The client and I agreed it couldn't be built in the time we had, so it never reached a prototype. I simplified it instead: the game is on a grid, enemies roam and only move when the player moves, and they see just one tile ahead. Waiting in place and letting them pass is always an option. The best fight is often the one you avoid.
-
-I designed the level and the enemy routes around that short sight and those roaming enemies.
+**Tension on a budget.** My first pitch was torchlight stealth, and the client and I agreed it wouldn't fit in a month. What we wanted from it was the dread of choosing when to fight. Enemies only move when you move, so you can always wait and let one pass, and I laid out the level and the enemy routes around that. The best fight is often the one you avoid.
 
 </Media>
 
 <Media image="cursed-blight/chest.webp" alt="An iron-banded chest in a catacomb room, between two wall carvings under a torch" caption="A chest, and the next upgrade inside it" side="right">
 
-**Simple enough for people who don't play RPGs.** I wanted someone who never plays RPGs to be able to pick this one up. So instead of loot and an inventory, the chests hold upgrades in the style of Metroid or Mega Man. They alternate between weapon and armor, from a femur up to a cleaver, so every chest makes you stronger and there's nothing to manage.
-
-**Only the stats survived from the tabletop.** From Mörk Borg's rules we kept the four stats and little else. Combat is one roll to hit, a d20 plus a stat, then the weapon's damage die minus the armor's die. I adapted Presence to the game's own economy: a higher Presence means the true ending asks for less Flesh and each piece heals more, but you can carry less of it.
+**Easy to pick up.** I wanted people who never play RPGs to enjoy it, so there's no loot and no inventory. Every chest holds an upgrade, from a femur up to a cleaver, so opening one always makes you stronger with nothing to manage. From Mörk Borg I kept the four stats and boiled combat down to a single roll.
 
 </Media>
 
 <Media image="cursed-blight/flesh.webp" alt="A pile of red flesh on the floor of a green stone corridor" caption="Flesh, the game's only resource">
 
-**A heal with a price.** Combat hurts, so the game needed healing, but I wanted healing to carry pressure and risk. Flesh heals 2d4. Two dice make the middle results likely, which is a little friendlier, but a piece can still heal as little as 2. You also never know where the next one is.
-
-Enemies drop Flesh, so every kill pays out right away. The fight can also cost more health than the Flesh gives back.
-
-Flesh is also the price of the true ending. The moment you realize that, the game gets harder: now you ration your heals, and a lucky strike can kill you.
+**Every heal is a choice.** Enemies drop Flesh, so every kill pays out right away. Once players realize the same Flesh buys the true ending, they start rationing their heals, and the game gets harder without a single new enemy.
 
 </Media>
 
-**What I cut.** To ship in a month, we cut more enemy variety, more levels and deeper mechanics. Another month would have brought those back, along with a richer story.
+**Scope.** I wrote the design document and specced every screen around what one programmer could build in a month, and cut extra enemies and levels to ship on time.
 
 </Work>
 
 <Work section="developer">
 
+- Programmed the entire game alone in Unity and C#, in about a month.
+- Made weapons, enemies and upgrades data-driven, so they can be added or tuned without touching code.
+- Shipped it on itch.io for the browser and Windows.
+
 <Media image="cursed-blight/corridor.webp" alt="First-person catacomb view with a minimap, a movement log, the controls, the player's stats, possessions and a portrait around it" caption="The HUD: minimap, log, stats and possessions">
 
-I programmed the entire game in Unity, 44 C# scripts and about 3,200 lines. That covers grid step movement, enemy navigation that switches from roaming waypoints to combat, raycast enemy vision that walls block, and weapons, armor, enemies, upgrades and player stats as ScriptableObject data.
+**Enemies that can lose you.** Enemies patrol until they see you, then switch to combat. Walls block their line of sight, which is what makes hiding from them work.
+
+**Everything on screen.** I built the HUD, the minimap, the combat log, character creation and every screen from the splash to the ending, plus a dithered color palette for the game's old-school look.
 
 </Media>
-
-It also covers the Flesh system, character creation, the chat log, minimap floor triggers, the HUD with damage flashes and a blood overlay, billboarded sprites driven by a sprite state machine, WebGL-specific handling, and every screen from the splash and title to the credits, game over and ending. I also integrated a dithering palette asset to get the game's limited-color look.
-
-**Result.** The whole game went from design to release in about a month, playable in the browser and on Windows.
 
 </Work>
 
 <Work section="writer">
 
-<Media image="cursed-blight/character-creation.webp" alt='Character creation screen asking "Is this your flesh?" with rolled Strength, Agility, Presence, Toughness and HP beside a portrait' caption="Character creation">
+- Wrote the story and every line of in-game text, from character creation's "Is this your flesh?" to the ending.
+- Wrote a death screen line that players quoted back in their comments.
 
-I wrote the story and every line of in-game text.
-
-**Result.** Players quoted the game back, like "my flesh got harvested", after the line that appears when you die.
-
-</Media>
+<Media image="cursed-blight/character-creation.webp" alt='Character creation screen asking "Is this your flesh?" with rolled Strength, Agility, Presence, Toughness and HP beside a portrait' caption="Character creation" side="center" />
 
 </Work>
 
 <Work section="other">
 
-**Art direction.** I directed the art with our artist.
-
-**Audio and trailer.** I edited and implemented all of the audio, including a separate music controller for the catacombs, and cut the trailer.
+- Directed the game's art with our artist.
+- Edited and implemented all of the audio.
+- Cut the trailer.
 
 </Work>
 
 ### Outcome
 
-Cursed Blight went from design to release in about a month. It's playable in the browser and on Windows on itch.io, where it has more than 590 browser plays.
+Cursed Blight is playable in the browser and on Windows on itch.io, with more than 830 plays and downloads. Atmosphere was my main focus, and it's what players responded to most.
 
-The atmosphere was my biggest focus, and it's what players responded to most.
-
-Looking back, I'd optimize the level better, and make it smaller with more variety packed into it.
+Looking back, I'd make the level smaller and pack more variety into it.
 
 *Screenshots from the game's itch.io page.*

@@ -10,11 +10,9 @@ startDate: 2026
 metrics:
   - label: Automated tests
     value: "196"
-  - label: C# scripts
-    value: "249"
 roles: "Game developer"
 blurb: "Survive a procedurally generated wasteland, and build your weapons out of whatever parts you find."
-summary: "Sole programmer on an unannounced 2D survival sandbox in Unity 6: procedural world generation, crafting from parts, enemy AI and the editor tools behind them."
+summary: "Sole programmer on an unannounced 2D survival sandbox in Unity 6: procedural world generation, parts-based crafting and enemy AI."
 description: "An unannounced top-down 2D survival sandbox in Unity 6, where every tool and weapon is the sum of the parts it's built from.<br><br>I'm the sole programmer on the prototype, for a private client. I turned the client's documents into one design document, then built the game's systems: procedural world generation, crafting, enemy AI, and the editor tools behind them."
 private: This game is unannounced, so its name and client aren't shown.
 ---
@@ -25,37 +23,41 @@ private: This game is unannounced, so its name and client aren't shown.
 
 This is a top-down 2D survival sandbox in Unity 6, set on an abandoned Earth after an environmental collapse. The player manages health, hunger and thirst in a procedurally generated world, and builds tools and weapons out of the parts they find. It's unannounced, so the client and the game's name stay private.
 
-This page shows the prototype. The art is placeholder, taken from third-party asset packs. I'm the sole programmer, and my job was to turn the client's design into a playable prototype, and to build the systems the full game will grow on.
+This page shows the prototype. The art is placeholder, taken from third-party asset packs.
 
 <Work section="developer">
 
-**One design document first.** The design lived in many places: the client's GDD, slide decks, diagrams, and recordings of our specification sessions. Before writing code, I consolidated all of it into a single design document where every section names its sources, and I listed the questions the documents left open, so decisions were made before the code depended on them.
+- Sole programmer on an unannounced survival sandbox for a private US client, from an empty project to a playable prototype.
+- Turned the client's scattered design material into one design document before writing code.
+- Built procedural world generation, crafting and enemy AI, backed by 196 automated tests.
 
 <Media image="survival-sandbox/bench.webp" alt="The crafting bench screen: a blade, a kitchen knife, a wooden pole and rope in the seven-cell grid, previewing a sword in the output slot, with the upgrade slots on the left and the bag below" caption="A blade, a knife, a pole and rope make a Sword">
 
-**Tools that are the sum of their parts.** The core idea is that a tool's stats come from what it's made of. I built an item instance layer so each crafted tool can carry its own parts, durability and effects, and a seven-cell grid where the pattern of parts decides which tool comes out. Parts fold into stats in a fixed order, so the order they were placed in never changes the result.
+**One source of truth.** The design lived across a GDD, slide decks, diagrams and recorded meetings. I merged it into one document that cites its sources, and listed every open question so decisions were made before the code depended on them.
+
+**Crafting.** A tool's stats come from the parts it's built from. Players arrange parts on a grid, the pattern decides which tool comes out, and every crafted tool keeps its own parts and durability.
 
 </Media>
 
 <Media image="survival-sandbox/world.webp" alt="The whole generated world from above: a round map of grass, dirt paths and dead trees, with two neighborhoods of houses" caption="One seed's world. Every seed builds a different one" side="right">
 
-**A world from a seed.** The world is generated from a seed, so the same seed always builds the same world. It has a round boundary, terrain autotiled a quarter tile at a time, and houses placed as neighborhoods: a core house far from any other core, with more houses grown beside it by the design's rules. A world 90 tiles in radius generates in about a second and a half in the editor.
+**World generation.** Every world is built from a seed, with terrain and neighborhoods of houses placed by the design's rules. A full world generates in under a second and a half.
 
 </Media>
 
 <Media image="survival-sandbox/fight.webp" alt="Two bandits beside the player, the red area of a bandit's swing covering him" caption="A bandit's swing, telegraphed in red">
 
-**Enemies you learn to read.** The design describes enemies as distinct stages the player learns to exploit, so each enemy is a state machine you can read: wander, chase, attack, strafe, guard, flee, scavenge. Before every swing an enemy stands still and shows in red exactly where the hit will land, and a "!" goes up when it spots you. Enemies find their way with A* pathfinding, and they live in camps that call them home at night.
+**Enemies you learn to read.** Enemies wander, chase, guard, flee and scavenge, and show in red exactly where each attack will land, so players can learn to beat them. They find their own way around obstacles and head back to their camps at night.
 
 </Media>
 
-**Content as data.** Items, recipes, tool parts, enemies and loot are authored in 15 tables that an importer turns into assets, so a new enemy is a row in a table rather than a new prefab. Editor tools rebuild the prototype's content in one step, and running them twice changes nothing.
-
-**One kit for everyone.** The player and every enemy share the same actor kit, so a bandit's sword swing is the player's sword swing. Chopping a tree, breaking a wall and hitting a bandit all go through the same damage path.
+**Built to grow.** Items, recipes, enemies and loot live in data tables that import straight into the game, so the client can add content without code. The player and the enemies share the same building blocks, so every weapon works for both.
 
 <Media image="survival-sandbox/night.webp" alt="Night falling over a generated house, its rooms furnished, with two enemies waiting outside the door" caption="Night falls over a generated house" side="right">
 
-**Testing as I go.** The codebase has 196 automated tests. Before handing the prototype over, I tested every task against its acceptance criteria and wrote up what passed, what didn't, and the problems I found outside the tasks.
+**Handover.** Before delivering the prototype, I tested every task against its acceptance criteria and reported what passed, what didn't, and what I found along the way.
+
+The client brought me back in December 2026 to keep building the full game on these systems.
 
 </Media>
 
@@ -63,6 +65,6 @@ This page shows the prototype. The art is placeholder, taken from third-party as
 
 ### Outcome
 
-The prototype is playable from the title screen to nightfall, with a generated world, crafting, combat and survival. It's still in development, and the full game is being built on these systems.
+The prototype is playable from the title screen to nightfall, with a generated world, crafting, combat and survival. The game is still in development, and the full version is being built on these systems.
 
 *Screenshots and footage captured from the prototype.*

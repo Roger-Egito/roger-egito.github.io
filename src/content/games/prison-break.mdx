@@ -19,21 +19,22 @@ urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/2827746?bg_color=2
 
 ### The project
 
-Prison Break: Escape Big Sister is a 2D stealth platformer I made in 2024 with Cauã Bassin for a university course. The course asked for PPlay, but I chose Pygame to have more features at my disposal, and for the chance to build something closer to from scratch. There's no game engine, so every system had to be written by hand. My job was to design the game and build its core: the player, the enemies, the stealth rules, the look and the sound.
+Prison Break: Escape Big Sister is a 2D stealth platformer I made with Cauã Bassin for a university course in 2024. I built it in Python with Pygame instead of a game engine, for the chance to write every system by hand.
 
 <Work section="designer">
 
+- Designed a stealth platformer where speed is fun but risky: the faster you move, the more noise you make.
+- Designed the levels and near-instant respawns, so failing never slows you down.
+
 <Media image="prison-break/hearing.webp" alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound">
 
-**Hearing.** I added parkour and speed, and wanted something to balance them and make the stealth more interesting. So the faster you go, the more noise you make, which turns speed into a risk and reward choice. I designed and built the hearing system. Whistling sends out an expanding sound sphere that draws soldiers toward where it came from, and a soldier who is already chasing sends out spheres of its own that alert the others.
+**Hearing.** Parkour makes the player fast, and noise is what keeps the stealth meaningful. Whistling sends out a sound wave that draws soldiers toward it, and a soldier already chasing you alerts the others.
 
 </Media>
 
 <Media image="prison-break/level.webp" alt="A dim prison level of metal crates, ladders and hanging lamps, with soldiers on patrol" caption="A prison level" side="right">
 
-**Levels.** I designed and built stages, reworked the first one, and added the title screen and the ending.
-
-**Painless deaths.** When you die, you respawn almost instantly. Dying and trying again should feel like part of the game, not a failure state, the way it does in fast platformers like Super Meat Boy and Celeste.
+**Respawns.** Dying should feel like part of the game, the way it does in Super Meat Boy and Celeste, so you're back in action almost instantly. Taking a risk costs seconds, not progress.
 
 </Media>
 
@@ -41,31 +42,24 @@ Prison Break: Escape Big Sister is a 2D stealth platformer I made in 2024 with C
 
 <Work section="developer">
 
-I made 18 of the project's 33 commits between May and July 2024. The finished game is about 4,300 lines of Python across 28 modules.
+- Built the game from scratch in Python, with no game engine.
+- Programmed the player's parkour moves, the soldier AI, collision, lighting and audio.
 
 <Media image="prison-break/hanging.webp" alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight" side="right">
 
-**Player controller.** I built the player controller with 19 states, including walking, running, crouch walking and crouch running, hanging, rolling, a backflip, and slide jumps.
-
-The hardest part was chaining them: a standing jump that turns into a backflip, lands in a slide, and lets you slide jump out of it, possibly into a wall. It took a lot of messing around, and sliding in general was the most troublesome. The idle animations that play after 10 seconds of standing still took me a whole day on their own, since some stop on their last frame and only go back to the default idle once you move.
-
-Looking back, the states lived in a long chain of if and else checks, which is a big part of why chaining them was so hard. Today I'd build the controller as a proper state machine from the start.
-
-I also wrote the collision system and integrated the Tiled maps.
+**Parkour.** The player can run, crouch, hang from ceilings, roll, backflip and slide jump, and moves flow into each other, like a jump into a backflip into a slide. Making them chain smoothly was the hardest part, and taught me to build controllers as state machines from the start.
 
 </Media>
 
 <Media image="prison-break/spotted.webp" alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted">
 
-**Soldier AI.** Soldiers see through a vision area and two line-of-sight checks, one to the player's head and one to their feet, that tiles can block, and they give chase once they spot the player. Two checks because the player can cling to ceilings, where sometimes only their feet are in view.
+**Soldier AI.** Soldiers check their line of sight to both your head and your feet, since you can cling to ceilings where only your feet show.
 
-**Look and sound.** I added atmospheric lighting and an animated noise overlay generated with Pillow. I wrote the audio module, with music fades, sound effect channels and stingers, and added the music and sound effects.
+**Look and sound.** I added atmospheric lighting, an animated film grain, and the music and sound effects.
 
 </Media>
 
-Cauã built the first maps, the stage transition system and its memory cleanup, the crouch walking sprite, and several bug fixes.
-
-**Result.** With no engine to lean on, the game shipped as a playable prototype with every one of these systems written by hand.
+Cauã built the first maps, the stage transitions and several bug fixes.
 
 </Work>
 

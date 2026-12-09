@@ -27,49 +27,46 @@ Vivenciando o Passado is a research project at Universidade Federal Fluminense, 
 
 It isn't a game, a film or a tour. The player takes part in scenes from a child's point of view, interacting with characters whose words and surroundings come from historical documentation.
 
-I'm the project lead and one of its developers. My job is to turn the historians' research into an experience that runs on the headset, and to coordinate the programmers building it.
+I'm the project lead and one of its developers, working between the historians who research it and the programmers who build it.
 
 </Media>
 
 <Work section="designer">
 
-**Making the history work in VR.** The historians are very particular about the experience they want, and I negotiate with them a lot to keep it viable in VR. In one scene the player walks in a line of enslaved people and can only move forward, but it's the player who moves the whole line forward, and their hands are left untied, because in VR the player needs their hands free.
+- Turned the historians' research into VR scenes that anyone can play without instructions.
+- Kept interactions so simple that at SBPC 2026, Brazil's national science congress, visitors needed no teaching and no one reported discomfort.
 
-**Dialogue.** The hardest part is dialogue. Every line has to be true to the period and teach something, so it goes through many people before it reaches us, and very few lines have arrived so far.
-
-**Keeping it simple.** I told the team to keep everything as simple as possible, so that anyone could put on the headset and take part without being taught.
-
-**Result.** At SBPC 2026, sessions lasted about a minute, nobody felt any discomfort, and we didn't need to teach teleporting at all.
+**History meets VR.** The historians know exactly what they want to show, and VR has hard limits on what players can do comfortably, so a lot of my work is finding where the two meet. In one scene, the player walks in a line of enslaved people and can only move forward. The player is the one who moves the whole line, and their hands stay untied, because in VR players need their hands.
 
 </Work>
 
 <Work section="developer">
 
+- Built the Meta Quest 3 experience in Unity, from VR controls and characters to dialogue and scenes.
+- Rebuilt the codebase so teammates who don't code can write scenes and dialogue themselves.
+- Brought the dialogue straight in from the historians' Google Sheets.
+
 <Media side="right" image="vivenciando-o-passado/coal.webp" alt='The VR view in the slave shop scene: a girl stands before the player, whose red virtual hands hold a lump of coal, under the text "Pega o carvão da minha mão"' caption="The shop scene: a girl asks the player to take the coal from her hand">
 
-**The first version, 2025.** I set up the basic VR controls, added the characters and idle animations to the slave shop scene, and built the dialogue system. It had trigger zones, speech bubbles that follow the actors, animations during dialogue, and an importer that pulled the historians' lines from Google Sheets. I also added the scene timer.
+**Two versions.** In 2025 I built the VR controls, the first scene's characters and the dialogue system. In 2026 I rigged most of the characters and added walking, teleporting, the player's hands, two new scenes and a final cutscene.
 
 </Media>
 
-**The second version, 2026.** I rigged most of the characters and set up their animators. In the shop scene I added walking, teleporting, the player's hands, collision with NPCs and the final cutscene. I also built the Valongo scene and scene 3, and added lost objects to find.
-
-**Rebuilding the codebase.** We weren't following a shared structure, and the code was getting hard to change. The first code had one script per scene, with that scene's script written into it, so changing a line of dialogue meant editing C#. In September 2026 I rewrote every script in the project, 81 files and 5,742 lines, around three ideas:
-
-- Characters, places, gestures, signals and chapters are ScriptableObject assets that scene components point to, so a scene's script never references scene objects directly. The project has 17 characters, 37 gestures and 16 places.
-- Scene scripts are data. A sequence is a list of steps edited in the Inspector, built from 12 step types such as Say, MoveTo, PlayGesture, TeleportPlayer and WaitForSignal, with a custom editor for authoring them.
-- Session systems start themselves before any scene loads, so pressing Play in any scene runs the same systems as a real build.
-
-I backed the rewrite with 13 automated tests, and wrote a README in Portuguese that walks the team through everyday tasks without writing new code.
-
-**Result.** Non-programmers now have a much easier time writing sequences and dialogue, which make up the flow of every scene.
+**The rebuild.** Every scene had its events written straight into code, so changing one line of dialogue meant a programmer had to step in. In September 2026 I rewrote the project so characters, places and gestures are reusable pieces, and a scene is a list of steps like Say, MoveTo and PlayGesture that anyone can edit in the Unity Editor. I backed it with automated tests and a step-by-step guide for the team, and the team has kept building on it since.
 
 </Work>
 
 <Work section="other">
 
+- Stepped up to lead the project and its four programmers.
+- Turned the research team's documentation into 12 scheduled milestones.
+- Adapted the team's workflow to the pace of the historians' writing.
+
 <Media image="vivenciando-o-passado/sbpc-team.webp" alt="Eleven people posing together in front of the Instituto de História booth at SBPC 2026, with Roger third from the left in a white shirt and glasses" caption="At the Instituto de História booth. I'm third from the left.">
 
-**Stepping up to lead.** I didn't join as project lead. We're all busy people, and keeping the team organized and motivated, the project afloat and the clients satisfied was hard, so I stepped up and started organizing everything. I led four programmers working on Git feature branches, and turned the research team's documentation into 12 scheduled technical milestones.
+**Stepping up.** I didn't join as the lead. Keeping a busy team organized and motivated, and the clients satisfied, was hard, so I started organizing everything.
+
+**Working to the historians' pace.** Every line of dialogue has to be true to the period and teach something, so it passes through several people before it reaches us. We build each scene first and drop the lines in when they arrive, so the programmers are never waiting.
 
 </Media>
 

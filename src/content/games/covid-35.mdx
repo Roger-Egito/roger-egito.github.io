@@ -18,65 +18,61 @@ urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/3710251" width="55
 
 ### The project
 
-COVID 35 is an online multiplayer serious game made for Simon Fraser University's Faculty of Health Sciences. It is based on the university's [Pandemics and Borders](https://www.pandemics-borders.org/) project, an international research group studying how travel measures are used to control pandemics. [Wero Creative](https://werocreative.com/portfolio/covid35) developed it with my client, Ludomancer Studio, and our team had five people.
+COVID 35 is an online multiplayer serious game made for Simon Fraser University's Faculty of Health Sciences. It is based on the university's [Pandemics and Borders](https://www.pandemics-borders.org/) project, an international research group studying how travel measures are used to control pandemics. [Wero Creative](https://werocreative.com/portfolio/covid35) developed it with Ludomancer Studio, where I worked, on a team of five.
 
 <Media image="covid-35/choose-country.webp" alt="Country selection screen with a map of six nations: Mepria, Giladon, Pansong, Edresh, Theurus and Swacor" caption="Each team picks one of six nations">
 
-The game simulates a fictional coronavirus outbreak on a continent divided between six nations. Teams of students and stakeholders each act as a nation's government and try to contain and eliminate the pandemic over a number of turns, while keeping their country socially, economically and politically stable.
-
-They can aid their neighbors or harm them, and donate to a Global Health Organization.
+The game simulates a fictional outbreak on a continent divided between six nations. Teams of students each govern a nation and try to stop the pandemic while keeping their country stable. They can aid their neighbors or harm them, and donate to a Global Health Organization.
 
 </Media>
 
 <Work section="developer">
 
-My job was to turn the design into a working networked game in Unity, using Netcode for GameObjects and Unity Relay, that a room full of players could join, play through and debrief together. From January to August 2025 I was the project's largest contributor, with 122 of its 293 commits.
+- Was the largest contributor to an online multiplayer game in Unity, built for classroom use at Simon Fraser University.
+- Built the networking with Netcode for GameObjects and Unity Relay, including reconnection for players on unstable Wi-Fi.
+- Built the game rules, the host's setup screen, and the results screens classes use to debrief.
+
+From January to August 2025, the job was to turn the design into a game a full classroom could join, play and talk through together.
 
 <Media image="covid-35/game-screen.webp" alt="Main game screen with the six-nation map, turn counter and timer, chat panel, aid buttons and policy categories" caption="The main game screen" side="right">
 
-**Prototype and architecture.** I built the first playable pieces: the game screen prototype, the turn timer, a new UI mockup, and the chat prototype that grew into the inter-team chat. I then structured the game around models, views and controllers for the clients, the server and each country, separating what the server owns from what each client displays.
+**Architecture.** I built the first playable prototype, then structured the game so the server owns the rules and the turn clock while each player's screen only shows their own country. A turn ends once every player confirms, and until then their choices are theirs to change.
 
-The server runs the game flow and owns the turn clock, and it only ends a turn once every player has confirmed. Until a player confirms, everything on their screen is theirs to change. Confirming sends their choices to everyone.
-
-**Core rules.** I implemented the turn and spending system with the correct order of operations, policies, emergency loans, vaccination, aid between countries, popularity, and donations to the Global Health Organization with a progressive global cost and a reset. My client and I replaced the original calculations with simpler, more direct ones that were easier to follow and test, starting with the disease stats in the pandemic model those rules feed into.
+**Game rules.** I implemented spending, policies, loans, vaccination, aid between countries, popularity and donations, and worked with the client to simplify the original formulas so they were easier to follow and test.
 
 </Media>
 
 <Media image="covid-35/create-or-join.webp" alt="Create Game and Join Game panels, with a room name field and a join code field" caption="Hosting a room, or joining one with a code">
 
-**Multiplayer that holds up in a real classroom.** I fixed the server's player count per country, and a bug that stopped a third player from joining: the Relay allocation was still sized by a prototype constant of two players instead of the room's real player count. I also gave clients the right write permissions, and added safe disconnection and client reconnection that restores each player's local policies. Clients now disconnect cleanly when the host leaves, the packet queue limit is higher, and the create and join buttons lock while a session loads.
-
-Reconnection for players on unstable Wi-Fi is one of the features the client highlights.
+**Multiplayer that holds up in a classroom.** Players can drop out and rejoin without losing their choices, and everyone disconnects cleanly when the host leaves. I also tracked down why a third player couldn't join a room: the connection was still sized for the two-player prototype.
 
 </Media>
 
 <Media image="covid-35/game-settings.webp" alt="Initial game settings screen with each nation's infection rate, population, ICU capacity and popularity, plus vaccination and turn length settings" caption="The host's initial game settings" side="right">
 
-**Game setup.** I built the initial game settings screen and wired every field to the game's variables. Before a session starts, the host can tune each nation's infection rate, population, ICU capacity and popularity, along with the vaccination rate, when vaccines arrive, and how long each turn lasts.
+**Setup.** Before a session, the host can tune each nation's infection rate, population, hospital capacity and popularity, along with vaccines and turn length.
 
 </Media>
 
 <Media image="covid-35/news.webp" alt="In-game newspaper, The Zecan Sentinel, reporting a new virus identified in Mepria" caption="The news popup">
 
-**News and the rest of the interface.** I built the news popup that reports on the outbreak as the game goes on, along with the main menu, the policy screens and a policy details popup, the pause, reset and emergency buttons, and the onboarding screens.
+**Interface.** I built the in-game newspaper that reports on the outbreak, along with the main menu, the policy screens and the onboarding.
 
 </Media>
 
 <Media image="covid-35/results-graphs.webp" alt="Results screen with graphs of infections, deaths, ICU usage, vaccination and popularity for each nation" caption="Results graphs, filterable by nation" side="right">
 
-**Results for the debrief.** I built the end-of-game results: graphs of infections, deaths, ICU usage, vaccination and popularity, with filters to show one nation or all of them.
+**Debrief.** At the end, graphs show infections, deaths, hospital usage, vaccination and popularity for one nation or all of them.
 
 </Media>
 
 <Media image="covid-35/results-report.webp" alt="Report screen listing each nation's policies, its donations to the Global Health Organization and its donations to other nations" caption="The report: policies, GHO donations and international donations">
 
-I also built the report screen, which breaks down every policy each nation took, what it donated to the Global Health Organization, and what it gave to other nations, so the group can talk through who cooperated and who didn't.
+A report breaks down each nation's policies and donations, so the class can talk through who cooperated and who didn't.
 
 </Media>
 
-I fixed bugs through to the end of the project, including aid timing, the Global Health Organization aid report, and typos and dates in the news.
-
-**Result.** The client uses the results and the report for post-round debriefing, and highlights reconnection as one of the game's features.
+COVID 35 has been played in real classroom sessions at Simon Fraser University.
 
 </Work>
 
