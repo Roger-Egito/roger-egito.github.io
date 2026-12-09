@@ -176,14 +176,24 @@ function restyle(src: string) {
   }
 }
 
+/**
+ * A text field the site writes out as HTML (set:html), for the sake of its line breaks.
+ * <br> is the only markup it may hold. Anyone with access to the admin panel can type
+ * these fields, so any other tag would reach the live site as markup, or as code running
+ * on it, once published. The build stops instead.
+ */
+const withLineBreaks = z.string().refine((value) => !value.replace(/<br\s*\/?>/gi, '').includes('<'), {
+  message: 'only <br> line breaks can be written as HTML here. Anything else would go onto the site as markup.',
+});
+
 const games = defineCollection({
   // .mdx for entries with a long-form body built from layout components (see
   // src/components/mdx/), plain .md for the rest.
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/games' }),
   schema: ({ image }) =>
     z.object({
-      /** Can contain <br>. */
-      title: z.string(),
+      /** Can contain <br>, and no other markup (withLineBreaks). */
+      title: withLineBreaks,
       img: image(),
       /** The cover's alt text. Defaults to "<title> key art" (coverAlt in config/site.ts). */
       alt: z.string().optional(),
@@ -196,9 +206,10 @@ const games = defineCollection({
       game: embed.optional(),
       /**
        * Sits under the build and only shows while the Game tab is open: controls,
-       * "give it a moment to load", that sort of thing. Can contain <br>.
+       * "give it a moment to load", that sort of thing. Can contain <br>, and no other
+       * markup (withLineBreaks).
        */
-      gameDescription: z.string().optional(),
+      gameDescription: withLineBreaks.optional(),
       /**
        * Roles, genres, technologies and clients, lowercase, in any order. The site
        * sorts and capitalizes them. Every one has to be registered in
@@ -264,8 +275,8 @@ const games = defineCollection({
        * off a new one and the roles in `category` stand in until you write it.
        */
       roles: z.string().optional(),
-      /** Can contain <br><br>. */
-      description: z.string().optional(),
+      /** Can contain <br><br>, and no other markup (withLineBreaks). */
+      description: withLineBreaks.optional(),
       /**
        * Storefronts. A plain URL, or the whole <iframe> snippet from that store's embed
        * options (see `storeLink` above). Each one adds a row to the portfolio card and

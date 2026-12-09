@@ -95,20 +95,23 @@ const clips = Object.keys(heroClips).map((slug) => {
       {/* The name is the way into the About dialog. A link to /about/ inside the h1
           keeps the heading a heading, opens the dialog on a plain click (modal.ts),
           and opens the page itself in a new tab. */}
-      <h1 class="name">
-        <a href="/about/" class="name-button" data-opens="#about-dialog">
+      {/* data-edit-site marks the site.json text the admin panel's mock of the draft
+          can change, and data-edit-text the part of it that's the text
+          (scripts/panel-bridge.ts). They do nothing on the live page. */}
+      <h1 class="name" data-edit-site="title">
+        <a href="/about/" class="name-button" data-opens="#about-dialog" data-edit-text>
           {site.title}
         </a>
       </h1>
-      <p class="skills">{site.skills}</p>
+      <p class="skills" data-edit-site="skills">{site.skills}</p>
 
-      <p class="meta">
+      <p class="meta" data-edit-site="location">
         <span class="flag" role="img" aria-label="Brazil" set:html={brazilFlag} />
-        {site.location.region}, {site.location.country} | {site.timezone}
+        <span data-edit-text>{site.location.region}, {site.location.country} | {site.timezone}</span>
       </p>
-      <p class="meta">
+      <p class="meta" data-edit-site="email">
         <span class="emoji" role="img" aria-label="Email">📫</span>
-        <a href={`mailto:${site.email}`} data-event="email-click" data-event-place="hero"
+        <a href={`mailto:${site.email}`} data-event="email-click" data-event-place="hero" data-edit-text
           >{site.email}</a
         >
       </p>

@@ -123,6 +123,7 @@ const showMetrics = false;
             <li>
               <article
                 class:list={["card", previewFor(game.id) && "has-preview"]}
+                data-edit-game={game.id}
                 data-filters={JSON.stringify(filterIdsFor(d))}
                 data-search-title={search.title}
                 data-search-blurb={search.blurb}
@@ -134,7 +135,9 @@ const showMetrics = false;
                     buttons. A button inside an anchor is invalid markup, and browsers
                     pull it back out of the link when they parse it. */}
                 <div class="clickable">
-                  <div class="shot">
+                  {/* data-edit marks what the admin panel's mock of the draft can change
+                      (scripts/panel-bridge.ts). They do nothing on the live page. */}
+                  <div class="shot" data-edit="cover">
                     <Image
                       src={d.img}
                       alt={coverAlt(d)}
@@ -197,6 +200,7 @@ const showMetrics = false;
                           href={hrefFor(game)}
                           class="card-link"
                           data-game={game.id}
+                          data-edit="title"
                           aria-haspopup="dialog"
                           set:html={d.title}
                         />
@@ -208,7 +212,7 @@ const showMetrics = false;
                       )}
                     </div>
 
-                    {blurb && <p class="blurb">{blurb}</p>}
+                    {blurb && <p class="blurb" data-edit="blurb">{blurb}</p>}
                   </div>
                 </div>
 
