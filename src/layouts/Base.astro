@@ -46,5 +46,11 @@ const { title, description, image, track = true, noindex = false } = Astro.props
         </script>
       )
     }
+
+    {/* Asleep unless the admin panel frames the page and speaks to it from its own
+        origin. On every page, so the mock of the draft follows links. */}
+    <script>
+      import '../scripts/panel-bridge';
+    </script>
   </body>
 </html>

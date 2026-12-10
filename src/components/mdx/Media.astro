@@ -2,19 +2,21 @@
 // A picture or a clip in a game's long-form body in .mdx, either beside a block of text
 // or on its own, centered.
 //
-//   <Media image={setupScreen} alt="The settings screen" caption="Initial game settings">
+//   <Media image="covid-35/game-settings.webp" alt="The settings screen" caption="Initial game settings">
 //
 //   Markdown text goes here. Leave a blank line after the opening tag, or MDX
 //   treats the text as plain inline content and ignores the Markdown in it.
 //
 //   </Media>
 //
-//   <Media video={gameplay} alt="Prototype footage" side="center" />
+//   <Media video="survival-sandbox/gameplay.mp4" alt="Prototype footage" side="center" />
 //
-// `image` is an imported image, which goes through astro:assets so it gets resized and
-// converted like the rest of the site's art. `video` is an imported clip's URL
-// (`import gameplay from './clip.mp4?url'`), which plays muted and on a loop. Exactly
-// one of the two.
+// Both take a path inside the game's own folder in src/content/games/, written as plain
+// text so a game's .mdx needs no imports and the admin panel can read and write it as
+// is. GameDetails.astro hands this component to every write-up, so there's nothing to
+// import either. `image` goes through astro:assets, so it gets resized and converted
+// like the rest of the site's art. `video` plays muted and on a loop. Exactly one of
+// the two. A path that matches no file stops the build, the same as a broken import did.
 //
 // `side` puts the media left or right of the text at desktop widths, or "center" for
 // media on its own. Below 768px the two columns stack, media first, since a phone has no
@@ -23,6 +25,9 @@
 // Either kind is a button that opens the inspection screen (Lightbox.astro), which shows
 // it as tall as the screen, zooms, and steps through every picture and clip in the same
 // article.
+//
+// Its styles are in src/styles/article.css, with the rest of the write-up's, so the
+// admin panel's editor draws a block the same way the site does.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -33,12 +38,41 @@ type Props = {
   caption?: string;
   /** Left or right of the text at desktop widths, or centered on its own. */
   side?: "left" | "right" | "center";
-} & ({ image: ImageMetadata; video?: never } | { video: string; image?: never });
+} & ({ image: string; video?: never } | { video: string; image?: never });
 
-const { image, video, alt, caption, side = "left" } = Astro.props;
+const { image: imagePath, video: videoPath, alt, caption, side = "left" } = Astro.props;
 
-if (!image === !video) {
+if (!imagePath === !videoPath) {
   throw new Error(`<Media alt="${alt}"> needs exactly one of image or video.`);
+}
+
+// Every picture and clip in a game's folder, keyed by its path from src/content/games/.
+// `*/**` leaves out the files at the top level: covers come in through the front
+// matter, and hover clips through PortfolioGrid.astro.
+const root = "../../content/games/";
+const keyed = <T,>(files: Record<string, T>) =>
+  Object.fromEntries(Object.entries(files).map(([path, file]) => [path.slice(root.length), file]));
+const images = keyed(
+  import.meta.glob<ImageMetadata>("../../content/games/*/**/*.{webp,png,jpg,jpeg,avif,gif}", {
+    eager: true,
+    import: "default",
+  }),
+);
+const videos = keyed(
+  import.meta.glob<string>("../../content/games/*/**/*.{mp4,webm}", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+);
+
+const image = imagePath === undefined ? undefined : images[imagePath];
+const video = videoPath === undefined ? undefined : videos[videoPath];
+if (imagePath !== undefined && !image) {
+  throw new Error(`<Media image="${imagePath}">: no such picture in src/content/games/.`);
+}
+if (videoPath !== undefined && !video) {
+  throw new Error(`<Media video="${videoPath}">: no such clip in src/content/games/.`);
 }
 
 // The column sizes alone never ask for more than 960px. The original's own width is in
@@ -87,86 +121,3 @@ const ratio = image ? `--ratio: ${image.width / image.height}` : undefined;
     )
   }
 </div>
-
-<style>
-  .media-block {
-    display: grid;
-    gap: var(--space-gap);
-    align-items: center;
-    margin: var(--space-gap) 0;
-    text-align: left;
-  }
-
-  figure {
-    margin: 0;
-  }
-
-  /* On its own, the media takes the same inset as a list in the write-up (see
-     .long-form ul in GameDetails.astro), so it reads as a block set inside the article
-     rather than a full-bleed banner. */
-  .media-block[data-side="center"] figure {
-    width: 100%;
-    max-width: calc((100% + 552px) / 2);
-    margin-inline: auto;
-  }
-
-  /* Full width, except a portrait phone screenshot beside text, which would tower over
-     it. Its width is capped at whatever keeps it 32rem tall. A clip has no --ratio, so
-     the cap falls away and it takes the full width. The width stays definite so the
-     browser reserves an image's space before it loads. Set on the button rather than
-     the media, so the button is exactly the picture's size and the empty column either
-     side of a portrait shot doesn't open anything. */
-  .inspect-open {
-    display: block;
-    width: min(100%, 32rem * var(--ratio, 1000));
-    margin-inline: auto;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius);
-    background: none;
-    cursor: var(--cursor-pointer);
-  }
-
-  img,
-  video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    transition: filter var(--transition);
-  }
-
-  .inspect-open:hover :is(img, video),
-  .inspect-open:focus-visible :is(img, video) {
-    filter: brightness(1.12);
-  }
-
-  figcaption {
-    margin-top: 0.5em;
-    color: var(--color-muted);
-    font-size: 0.85em;
-    text-align: center;
-  }
-
-  /* The slot's first and last paragraphs would otherwise add their own margins on top
-     of the grid's, pushing the text off center next to the media. */
-  .text > :global(:first-child) {
-    margin-top: 0;
-  }
-
-  .text > :global(:last-child) {
-    margin-bottom: 0;
-  }
-
-  @media (min-width: 768px) {
-    .media-block:not([data-side="center"]) {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    /* Swap the visual order without changing the source order, so screen readers
-       still meet the media before the text that talks about it. */
-    .media-block[data-side="right"] figure {
-      order: 2;
-    }
-  }
-</style>

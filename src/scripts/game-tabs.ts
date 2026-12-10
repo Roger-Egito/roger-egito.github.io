@@ -82,7 +82,7 @@ function openGroup(group: HTMLElement) {
   select(group, fallbackFor(group));
 }
 
-/** Where an entry goes when the build isn't on offer. */
+/** Where an entry goes when the build isn't on offer: the trailer if it has one. */
 const fallbackFor = (group: HTMLElement): Tab => (videoFrame(group) ? 'video' : 'cover');
 
 // Narrow the window far enough and the Game tab goes away, taking the only visible

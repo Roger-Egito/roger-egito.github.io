@@ -1,7 +1,12 @@
-// Site text and links. Colors and type are in src/styles/tokens.css instead, so the
-// CSS can use them directly.
+// Site text and links. Colors are in theme.json, and type in src/styles/tokens.css.
+//
+// The text an editor might change (name, slogan, bio, email, social links and the rest)
+// lives in site.json, so the admin panel can edit it as data. What stays here is what
+// only code changes: the site's address, the analytics collector and the CV link.
 import type { IconName } from '../components/Icon.astro';
 import { labelOf, rolesOf, type TagId } from './tags';
+import { cvs } from './cvs';
+import info from './site.json';
 
 export interface Link {
   icon: IconName;
@@ -12,53 +17,34 @@ export interface Link {
   url: string;
   /** Sent to the collector as a click event of this name, for links worth counting. */
   event?: string;
+  /** The CV. Its url is only the default: a role page swaps in its own CV (cvs.ts). */
+  cv?: true;
 }
 
+/**
+ * Where each field of site.json shows up, for the admin panel's form (served through
+ * /editor-schema.json) and for anyone editing the file by hand.
+ */
+export const siteFields: Record<keyof typeof info, { label: string; help: string }> = {
+  title: { label: 'Site name', help: 'The start of every browser tab and search result title, as in "Roger Egito - Hotel 77".' },
+  author: { label: 'Author', help: 'The name credited as the author of the site and its feed.' },
+  skills: { label: 'Job title', help: 'The line under my name in the hero, the homepage title, and my job title for search engines.' },
+  slogan: { label: 'Slogan', help: "The line under my name in the banner when the hero reel isn't showing a game's credit." },
+  description: { label: 'Site description', help: "The homepage's search result line and the feed's subtitle. About the site." },
+  bio: { label: 'Bio', help: "About me rather than the site: the About page's search result line, and the description search engines read. Only claim what the case studies show." },
+  specialties: { label: 'Specialties', help: "What I know, for search engines. Picked by hand rather than gathered from every game's tags, which would hand them a list of seventy terms." },
+  location: { label: 'Location', help: "Shown as \"RJ, Brazil\" in the banner, and read by search engines. No city on purpose: the page doesn't show one, so the data doesn't either." },
+  timezone: { label: 'Time zone', help: 'Shown in the banner after the location, as an offset like UTC-03:00.' },
+  email: { label: 'Email', help: 'The contact address on the page.' },
+  footerNote: { label: 'Footer note', help: 'The line in the footer.' },
+  social: { label: 'Social links', help: 'The icons linking to my profiles. Each icon is a Font Awesome free icon name, like itch-io, linkedin or github.' },
+};
+
 export const site = {
-  title: 'Roger Egito',
+  ...info,
   url: 'https://roger-egito.github.io',
-  /** The homepage's search result line and the feed's subtitle. About the site. */
-  description:
-    'Roger Egito is a game designer and Unity developer from Brazil. Case studies of the ' +
-    'games he designed, programmed and localized for studios, clients and his own projects.',
-  /**
-   * About me rather than the site: the About page's search result line, and the
-   * description in StructuredData. Only claims the case studies show on the page.
-   */
-  bio:
-    'Game designer and Unity developer from Brazil, designing games at Ludomancer Studio ' +
-    "and leading a VR project at UFF's Media Lab.",
-  author: 'Roger Egito',
-  /** The line under my name in the hero, the homepage title, and my job title for search engines. */
-  skills: 'Game Designer & Unity Developer',
-  /**
-   * What I know, for StructuredData's knowsAbout. Picked by hand rather than gathered
-   * from every game's tags, which would hand search engines a list of seventy terms.
-   */
-  specialties: [
-    'Game design',
-    'Systems design',
-    'Level design',
-    'Narrative design',
-    'Gameplay programming',
-    'Unity',
-    'C#',
-    'Game localization',
-  ],
   /** Languages I work in, as BCP 47 tags, for StructuredData's knowsLanguage. */
   languages: ['pt-BR', 'en'],
-  /**
-   * Shown as "RJ, Brazil" in the banner, and read by StructuredData for search engines.
-   * Kept as parts so both come from the same place. No city on purpose: the page
-   * doesn't show one, so the data doesn't either.
-   */
-  location: { region: 'RJ', country: 'Brazil', countryCode: 'BR' },
-  timezone: 'UTC-03:00',
-  email: 'rogeregito@outlook.com',
-  slogan: 'Creating games with heart and soul',
-
-  /** Where the contact form posts to. */
-  contactAction: 'https://formspree.io/f/xldnwyla',
 
   /**
    * Visit counter: the site's own collector, a Cloudflare Worker in collector/. No
@@ -71,31 +57,21 @@ export const site = {
     collector: 'https://portfolio-data.roger-egito.workers.dev',
   },
 
-  footerNote: 'Everything here I made alone or as part of a team. Work under NDA isn\'t shown.',
-
-  social: [
-    { icon: 'itch-io', label: 'itch.io', url: 'https://egito.itch.io' },
-    { icon: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/roger-egito/' },
-    { icon: 'github', label: 'GitHub', url: 'https://github.com/Roger-Egito' },
-  ] satisfies Link[],
+  social: info.social satisfies Link[],
 
   links: [
     {
       icon: 'file-lines',
       label: 'Curriculum vitae',
       tip: 'CV',
-      // Served from this domain rather than Google Drive: a Drive link looks
-      // provisional, can hit a permission wall, and takes the reader off the site. The
-      // file lives in public/, which Astro copies through untouched, so the URL stays
-      // put when the PDF is replaced.
-      url: '/Roger_Egito_CV.pdf',
+      // The general CV, which every page without a role gets. The list of CVs, and why
+      // they're served from this domain, is in cvs.ts.
+      url: cvs.general,
       event: 'cv-open',
+      cv: true,
     },
   ] satisfies Link[],
 };
-
-/** Only icon shown above the contact form. */
-export const contactSocial = site.social[1];
 
 /**
  * Browser tab / search result title. "Roger Egito - Portfolio" on the homepage,

@@ -2,8 +2,8 @@
 // because posts had permalink: "" and so had no URL of their own. Now that each game
 // has a page, the entries link somewhere useful.
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { site, gameSummary, plainText } from '../config/site';
+import { gamesInOrder } from '../lib/games';
 
 const escape = (s: string) =>
   s
@@ -13,7 +13,7 @@ const escape = (s: string) =>
     .replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async () => {
-  const games = (await getCollection('games')).sort((a, b) => b.data.order - a.data.order);
+  const games = await gamesInOrder();
   const updated = new Date().toISOString();
 
   const entries = games

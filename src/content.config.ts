@@ -3,12 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { colors } from './config/theme';
 import { isTag, knownTags, tags as tagRegistry } from './config/tags';
+import { summaryMax } from './config/limits';
 
 // One markdown file per portfolio entry, with its image sitting next to it.
 // Filename becomes the URL, so hotel-77.md is /games/hotel-77/.
 //
-// Adding a game: drop in `<slug>.md` and `<slug>.png`, give it an order higher than
-// the rest, and point `img` at the image. That's it.
+// Adding a game: drop in `<slug>.mdx` and `<slug>.webp`, point `img` at the image, and
+// add the slug to order.json where it should appear. That's it.
 //
 // `image()` makes Astro process the file, so it gets resized, converted to modern
 // formats and hashed. It also fails the build if the path is wrong, instead of
@@ -175,16 +176,24 @@ function restyle(src: string) {
   }
 }
 
+/**
+ * A text field the site writes out as HTML (set:html), for the sake of its line breaks.
+ * <br> is the only markup it may hold. Anyone with access to the admin panel can type
+ * these fields, so any other tag would reach the live site as markup, or as code running
+ * on it, once published. The build stops instead.
+ */
+const withLineBreaks = z.string().refine((value) => !value.replace(/<br\s*\/?>/gi, '').includes('<'), {
+  message: 'only <br> line breaks can be written as HTML here. Anything else would go onto the site as markup.',
+});
+
 const games = defineCollection({
   // .mdx for entries with a long-form body built from layout components (see
   // src/components/mdx/), plain .md for the rest.
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/games' }),
   schema: ({ image }) =>
     z.object({
-      /** Position in the grid, highest shows first. */
-      order: z.number(),
-      /** Can contain <br>. */
-      title: z.string(),
+      /** Can contain <br>, and no other markup (withLineBreaks). */
+      title: withLineBreaks,
       img: image(),
       /** The cover's alt text. Defaults to "<title> key art" (coverAlt in config/site.ts). */
       alt: z.string().optional(),
@@ -197,9 +206,10 @@ const games = defineCollection({
       game: embed.optional(),
       /**
        * Sits under the build and only shows while the Game tab is open: controls,
-       * "give it a moment to load", that sort of thing. Can contain <br>.
+       * "give it a moment to load", that sort of thing. Can contain <br>, and no other
+       * markup (withLineBreaks).
        */
-      gameDescription: z.string().optional(),
+      gameDescription: withLineBreaks.optional(),
       /**
        * Roles, genres, technologies and clients, lowercase, in any order. The site
        * sorts and capitalizes them. Every one has to be registered in
@@ -243,12 +253,13 @@ const games = defineCollection({
       blurb: z.string().optional(),
       /**
        * The line under the game's link in search results and link previews, so lead with
-       * what I did on it, then what the game is. Plain text. Capped at 170 characters,
-       * about where Google stops showing a description, so an overlong one stops the
-       * build here instead of being cut off mid-word on the results page. Left off, the
-       * game's page builds one from `roles`, the title and the blurb.
+       * what I did on it, then what the game is. Plain text. Capped at summaryMax
+       * (config/limits.ts), about where Google stops showing a description, so an
+       * overlong one stops the build here instead of being cut off mid-word on the
+       * results page. Left off, the game's page builds one from `roles`, the title and
+       * the blurb.
        */
-      summary: z.string().max(170).optional(),
+      summary: z.string().max(summaryMax).optional(),
       /**
        * Figures for the game: downloads, a rating, a review count, a jam placing.
        * Not shown at the moment: the card's row of figures is switched off by
@@ -264,8 +275,8 @@ const games = defineCollection({
        * off a new one and the roles in `category` stand in until you write it.
        */
       roles: z.string().optional(),
-      /** Can contain <br><br>. */
-      description: z.string().optional(),
+      /** Can contain <br><br>, and no other markup (withLineBreaks). */
+      description: withLineBreaks.optional(),
       /**
        * Storefronts. A plain URL, or the whole <iframe> snippet from that store's embed
        * options (see `storeLink` above). Each one adds a row to the portfolio card and
@@ -283,6 +294,14 @@ const games = defineCollection({
       madeBy: z.string().optional(),
       /** Shown instead of a store link for private or NDA'd projects. */
       private: z.string().optional(),
+      /**
+       * The color of bold text in this game's write-up, as #rrggbb, usually picked from
+       * its cover art. Left off, the write-up uses the theme's `highlight` color.
+       */
+      highlight: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/, 'highlight must be a #rrggbb color, like #f8d05c')
+        .optional(),
     })
     // `sole` only means something next to `tags`, so it's checked here where both are
     // in view. A typo, or a sole role the game doesn't list, stops the build the same

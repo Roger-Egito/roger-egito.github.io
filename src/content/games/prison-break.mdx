@@ -1,5 +1,4 @@
 ---
-order: 4
 title: "Prison Break<br>Escape Big Sister"
 img: ./prison-break.webp
 video: https://www.youtube.com/embed/iDaMyu6ZXp4?si=JSqPviNJsocbHbmY
@@ -16,66 +15,65 @@ blurb: "Escape confinement in a post-apocalyptic sci-fi world."
 summary: "I designed and programmed Prison Break: Escape Big Sister, a stealth platformer written in Python on Pygame with no engine, so every system was built by hand."
 description: "Use stealth and parkour to break out of a prison of cold, unfeeling machines. Can you Escape Big Sister's watchful eye?<br><br>I designed it and built it in Python on Pygame, with no engine, so every system was written by hand. Cauã Bassin contributed maps, sprite work and bug fixes."
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/2827746?bg_color=2A315A&amp;fg_color=CCE2E1&amp;link_color=E6336A&amp;border_color=333350" width="552" height="167"><a href="https://egito.itch.io/prison-break-escape-big-sister">Prison Break - Escape Big Sister by Egito</a></iframe>
+highlight: "#b9bfff"
 ---
-
-import Media from '../../components/mdx/Media.astro';
-import hanging from './prison-break/hanging.webp';
-import spotted from './prison-break/spotted.webp';
-import hearing from './prison-break/hearing.webp';
-import level from './prison-break/level.webp';
 
 ### The project
 
-Prison Break: Escape Big Sister is a 2D stealth platformer I made in 2024 with Cauã Bassin for a university course. The course asked for PPlay, but I chose Pygame to have more features at my disposal, and for the chance to build something closer to from scratch. There's no game engine, so every system had to be written by hand.
+Prison Break: Escape Big Sister is a 2D stealth platformer I made with Cauã Bassin for a university course in 2024, written in Python with Pygame, **without a game engine**.
 
-### My role
+<Work section="designer">
 
-My job was to design the game and build its core: the player, the enemies, the stealth rules, the look and the sound.
+- Designed a stealth system in which moving faster makes more noise.
+- Designed the levels, the title screen and the ending.
 
-### What I did
+My goal was fast, fun movement that didn't make the stealth too easy.
 
-I made 18 of the project's 33 commits between May and July 2024. The finished game is about 4,300 lines of Python across 28 modules.
+<Media image="prison-break/hearing.webp" alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound" side="left">
 
-<Media image={hanging} alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight">
+#### Hearing
 
-**Player controller.** I built the player controller with 19 states, including walking, running, crouch walking and crouch running, hanging, rolling, a backflip, and slide jumps.
-
-The hardest part was chaining them: a standing jump that turns into a backflip, lands in a slide, and lets you slide jump out of it, possibly into a wall. It took a lot of messing around, and sliding in general was the most troublesome. The idle animations that play after 10 seconds of standing still took me a whole day on their own, since some stop on their last frame and only go back to the default idle once you move.
-
-Looking back, the states lived in a long chain of if and else checks, which is a big part of why chaining them was so hard. Today I'd build the controller as a proper state machine from the start.
-
-I also wrote the collision system and integrated the Tiled maps.
+Whistling sends out a sound wave that draws soldiers to it, and a soldier chasing the player alerts the others nearby.
 
 </Media>
 
-<Media image={spotted} alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted" side="right">
+<Media image="prison-break/level.webp" alt="A dim prison level of metal crates, ladders and hanging lamps, with soldiers on patrol" caption="A prison level" side="right">
 
-**Soldier AI.** Soldiers see through a vision area and two line-of-sight checks, one to the player's head and one to their feet, that tiles can block, and they give chase once they spot the player. Two checks because the player can cling to ceilings, where sometimes only their feet are in view.
+#### Respawns
 
-</Media>
-
-<Media image={hearing} alt="Soldiers with question marks over their heads inside overlapping sound circles, one of them spreading from the player" caption="Soldiers drawn toward a sound">
-
-**Hearing.** I added parkour and speed, and wanted something to balance them and make the stealth more interesting. So the faster you go, the more noise you make, which turns speed into a risk and reward choice. I designed and built the hearing system. Whistling sends out an expanding sound sphere that draws soldiers toward where it came from, and a soldier who is already chasing sends out spheres of its own that alert the others.
+The player respawns almost instantly, as in Super Meat Boy and Celeste, so taking risks never feels punishing.
 
 </Media>
 
-<Media image={level} alt="A dim prison level of metal crates, ladders and hanging lamps, with soldiers on patrol" caption="A prison level" side="right">
+</Work>
 
-**Look and sound.** I added atmospheric lighting and an animated noise overlay generated with Pillow. I wrote the audio module, with music fades, sound effect channels and stingers, and added the music and sound effects.
+<Work section="developer">
 
-**Levels.** I designed and built stages, reworked the first one, and added the title screen and the ending.
+- Built the game in Python with Pygame, without an engine.
+- Programmed the player's movement, the soldier AI, collision, lighting and audio.
 
-**Painless deaths.** When you die, you respawn almost instantly. Dying and trying again should feel like part of the game, not a failure state, the way it does in fast platformers like Super Meat Boy and Celeste.
+Without an engine, I had to write systems that engines usually provide, such as collision and map loading.
+
+<Media image="prison-break/hanging.webp" alt="The red-haired player character hanging from the underside of a metal block while a soldier patrols the floor above" caption="Hanging out of a soldier's sight" side="left">
+
+#### Player movement
+
+The player can run, hang from ceilings, roll, backflip and slide jump, and chain these moves together. Today I would build this controller as a state machine from the start.
 
 </Media>
 
-Cauã built the first maps, the stage transition system and its memory cleanup, the crouch walking sprite, and several bug fixes.
+<Media image="prison-break/spotted.webp" alt="A soldier with a red exclamation mark over his head grabbing the player" caption="Spotted" side="right">
+
+#### Soldier AI
+
+Soldiers check their line of sight to both the player's head and feet, since the player can hang where only their feet are visible. Cauã built the first maps, the stage transitions and several bug fixes.
+
+</Media>
+
+</Work>
 
 ### Outcome
 
-The game is playable as a prototype in the browser on itch.io, with a downloadable version that runs on Python.
-
-The biggest lesson was code architecture. Build it to scale, keep it simple, and make it out of basic components.
+The game is playable as a prototype on itch.io. Its biggest lesson for me was to keep code simple and built from basic components.
 
 *Screenshots from the game's trailer.*

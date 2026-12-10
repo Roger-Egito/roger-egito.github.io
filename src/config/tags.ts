@@ -136,7 +136,9 @@ export const tags = {
   'solo developer': { category: 'role' },
   'art director': { category: 'role' },
   'english localizer': { category: 'role' },
-  writer: { category: 'role' },
+  // Not plain "writer": that's the /writer/ role page's id, and role ids share the
+  // ?f= filter with tags (roles.ts).
+  'game writer': { category: 'role', soleLabel: 'Writer' },
   'project lead': { category: 'role' },
   'quality assurance': { category: 'role' },
 
