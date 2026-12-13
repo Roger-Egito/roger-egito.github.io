@@ -235,6 +235,11 @@ If you're looking for a developer who genuinely cares about the product and is r
 The code is under the MIT License (see `LICENSE`). You're welcome to build on it, as
 long as the copyright notice stays in your copy.
 
-The content is not: the text, case studies, game pages, images, videos, CV and my name
-and likeness. It's © Roger Egito, all rights reserved, and can't be reused without my
-permission.
+The license covers the site's code only, not its content:
+
+- The games shown here, with their art, screenshots, videos, logos, names and other
+  material, belong to the studios, publishers and clients that own them, like Ludomancer
+  Studio and its clients. They appear here only to show my work on those games, and
+  nothing in this repository licenses them to anyone.
+- The text, case studies, CV and my name and likeness are © Roger Egito, all rights
+  reserved, and can't be reused without my permission.
