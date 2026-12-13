@@ -9,6 +9,7 @@ import { gamepadMarker } from "../lib/gamepad-marker";
 import "../styles/article.css";
 import StarRule from "./StarRule.astro";
 import Questions from "./Questions.astro";
+import EditPostButton from "./EditPostButton.astro";
 import ContactCard from "./ContactCard.astro";
 import Media from "./mdx/Media.astro";
 import Work from "./mdx/Work.astro";
@@ -91,7 +92,7 @@ const factFor = (category: CategoryId): Fact | undefined => {
 const summaryCategories: CategoryId[] = ["client", "platform", "technology"];
 const summary = [
   dates && { label: "Date", value: dates },
-  d.team && { label: "Team", value: d.team },
+  d.team && { label: d.teamFromCredits ? "Team (credits)" : "Team", value: d.team },
   ...summaryCategories.map(factFor),
 ].filter(Boolean) as Fact[];
 
@@ -370,6 +371,9 @@ const shown = d.game ? "cover" : d.video ? "video" : "cover";
 />
 
 <slot name="action" />
+
+{/* Dev server only: opens this post's .mdx in the editor. */}
+<EditPostButton file={game.filePath} />
 
 <style define:vars={{ gamepadMarker }}>
   /* Game / Video switch. Same uppercase Montserrat as the headings so it reads as

@@ -3,23 +3,23 @@ title: Memories of War
 img: ./memories-of-war.webp
 game: <iframe frameborder="0" src="https://itch.io/embed-upload/16549834?color=000000" allowfullscreen="" width="980" height="640"><a href="https://yougogames.itch.io/memories-of-war">Play Memories of War on itch.io</a></iframe>
 gameDescription: "Click inside the window to start playing. The game runs right here in the browser, so give it a moment to load."
-tags: [itch, game designer, programmer, tactics, strategy, unity, yougo, playable,
+tags: [itch, game designer, programmer, tactics, strategy, unity, ludomancer, yougo, playable,
   combat design, encounter design, level design, systems design,
   gameplay programming]
-sole: [programmer]
 startDate: 2026
 team: "6"
+teamFromCredits: true
 roles: "Game designer and game developer"
 blurb: "In an era long past, manage a squad and defeat your foes."
-summary: "I designed the levels and combat numbers of Memories of War, a grid tactics game in Unity for YouGo Games, and was its sole programmer."
-description: "Memories of War is a squad-based grid tactics game built around a shared action economy, chess-inspired movement and positioning that matters.<br><br>I designed its levels and combat numbers, reworking the stats into small, simple values. As its sole programmer, I refactored the code I inherited and built the rest of the game."
+summary: "As part of Ludomancer Studio's team, I designed the levels and combat numbers of Memories of War, a grid tactics game in Unity for YouGo Games, and programmed it."
+description: "Memories of War is a squad-based grid tactics game built around a shared action economy, chess-inspired movement and positioning that matters.<br><br>I designed its levels and combat numbers, keeping the stats small and simple, and programmed the game."
 urlItchIo: <iframe frameborder="0" src="https://itch.io/embed/4304556?bg_color=551700&amp;fg_color=ffffff&amp;link_color=ff6120&amp;border_color=333333" width="552" height="167"><a href="https://yougogames.itch.io/memories-of-war">Memories of War by YouGo Games, Egito, anna frieiro</a></iframe>
 highlight: "#ffb970"
 ---
 
 ### The project
 
-Memories of War is a grid tactics game made with YouGo Games during a one-month partnership with Ludomancer Studio. I joined as its game designer and sole programmer, taking over code a previous programmer had started.
+Memories of War was made for YouGo Games, and I worked on it as part of Ludomancer Studio's team, joining a project already in development.
 
 <Work section="designer">
 
@@ -27,7 +27,7 @@ Memories of War is a grid tactics game made with YouGo Games during a one-month 
 - Simplified combat to small numbers players can calculate at a glance.
 - Balanced every unit through playtesting.
 
-YouGo had defined the core rules, and I was responsible only for the levels and the stats of the monsters. Still, I suggested some changes in order to **improve the experience for the players**, which included adjusting the player characters stats.
+YouGo designed the core rules, and I designed the levels and the monsters' stats. I also worked with YouGo on the heroes' stats to **improve the experience for the players**.
 
 <Media image="memories-of-war/battlefield.webp" alt="Battlefield of dirt paths and bushes with the player's squad in the middle and enemies closing in from both sides" caption="A battlefield mid-fight" side="left">
 
@@ -41,7 +41,7 @@ The first level has a single enemy, the second shows how thick walls block movem
 
 #### Stats
 
-I reduced stats from values like 25 and 105 to single digits, as in Hearthstone, so damage is simply Attack minus Defense.
+I designed the stats around single digits, as in Hearthstone, so players can do the math at a glance: damage is simply Attack minus Defense.
 
 </Media>
 
@@ -57,17 +57,17 @@ Being responsible for both levels and stats meant I could fix a hard fight in wh
 
 <Work section="developer">
 
-- Took over the codebase as sole programmer and rebuilt it.
-- Refactored the turn system and the attack and movement previews.
-- Delivered the game on itch.io **within the month**.
+- Structured the code so allies and enemies share one system.
+- Built the turn system and the attack and movement previews.
+- Shipped the game on YouGo Games' itch.io page.
 
-The code I inherited was tightly coupled and crashed often, so I changed it before adding new features.
+I built the code to be easy to extend, so each new unit only needs its own stats and skills.
 
 <Media image="memories-of-war/movement.webp" alt="A unit's movement range highlighted in green on the grid, with a Movement tooltip and the skill bar below" caption="Choosing where a unit moves" side="right">
 
-#### Restructuring
+#### Game data
 
-Allies and enemies now share one structure, and the game data lives in ScriptableObjects and JSON files, with the JSON also serving as save data.
+The game data lives in ScriptableObjects and JSON files, with the JSON also serving as save data.
 
 </Media>
 
@@ -75,6 +75,6 @@ Allies and enemies now share one structure, and the game data lives in Scriptabl
 
 ### Outcome
 
-Memories of War is playable on YouGo Games' itch.io page. Since this project, I build character code to be modular, so a new character is made from parts that already exist.
+Memories of War is playable on YouGo Games' itch.io page. The modular character code I built here is how I structure characters in my projects today, so a new character is made from parts that already exist.
 
 *Screenshots from the game's itch.io page.*
