@@ -1,0 +1,44 @@
+---
+/**
+ * An "Edit post" button that opens a game's .mdx in the editor, shown while the site
+ * runs in `astro dev` and nowhere else.
+ *
+ * It calls the dev server's /__open-in-editor endpoint, the same one Astro's dev toolbar
+ * uses. That opens the file in the code editor that's already running, or the one named
+ * in the LAUNCH_EDITOR environment variable. The endpoint only exists in dev, so a
+ * production build renders nothing here, not even the script.
+ *
+ * The home page renders one of these per game dialog, so the click is handled once on
+ * the document instead of once per button.
+ */
+interface Props {
+  /** The post's path from the project root, like src/content/games/hotel-77.mdx. */
+  file: string | undefined;
+}
+
+const { file } = Astro.props;
+---
+
+{
+  import.meta.env.DEV && file && (
+    <>
+      <button
+        type="button"
+        class="btn"
+        style="position: fixed; right: 20px; bottom: 20px; z-index: 10;"
+        data-edit-file={file}
+      >
+        Edit post
+      </button>
+      <script is:inline>
+        if (!window.editPostReady) {
+          window.editPostReady = true;
+          document.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-edit-file]');
+            if (button) fetch('/__open-in-editor?file=' + encodeURIComponent(button.dataset.editFile));
+          });
+        }
+      </script>
+    </>
+  )
+}

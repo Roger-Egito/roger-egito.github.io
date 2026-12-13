@@ -241,6 +241,12 @@ const games = defineCollection({
       /** Free text under the date, e.g. 'Solo' or '4+ people'. */
       team: z.string().optional(),
       /**
+       * The team count is the number of people on the released game's credits screen,
+       * so the page labels it "Team (credits)". Studio and client work uses this, since
+       * the real headcount and who joined when are the studio's internal information.
+       */
+      teamFromCredits: z.boolean().optional(),
+      /**
        * Role tags from this game's `tags` that I held alone, so they read "Sole
        * Programmer" and not just "Programmer". Only for roles nobody else on the team
        * shared. Checked below against the game's own role tags.
