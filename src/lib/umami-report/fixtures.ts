@@ -92,31 +92,54 @@ export const websiteEventCsv = csvOf(rows);
  * Sessions from after the collector took over (config.ts collectorSince), kept apart
  * so the numbers above stay what they are.
  */
+const leave: Row = { event_type: '9' };
+
+/**
+ * A page view and, later, the visitor leaving it: how a person's one-page visit arrives
+ * from the collector. Without the leave, the rules take them for a bot (sessions.ts).
+ */
+const visited = (session: string, profile: Row, at: string, leftAt: string, path: string, extra: Row = {}) => [
+  view(session, profile, at, path, extra),
+  view(session, profile, leftAt, path, { ...extra, ...leave }),
+];
+
 export const collectorRows: Row[] = [
   // My desktop's exact look, with no flag: a guest on the same kind of laptop in
   // Niterói. Before the collector this would have been me.
-  view('real-lookalike', { ...device.desktop, browser: 'chrome', device: 'laptop' }, '2026-11-22 21:11:54', '/'),
-  // My phone, switched with ?no-track, out somewhere the device rules never listed.
+  ...visited('real-lookalike', { ...device.desktop, browser: 'chrome', device: 'laptop' }, '2026-11-22 21:11:54', '2026-11-22 21:12:30', '/'),
+  // My phone, switched with ?no-track, out somewhere the device rules never listed. No
+  // leave, and still mine: the flag comes before every rule.
   view('me-flagged', { ...device.phone, city: 'Belo Horizonte' }, '2026-11-23 10:00:00', '/', { flag: 'me' }),
   view('bot-webdriver', device.recruiter, '2026-11-23 11:00:00', '/', { flag: 'webdriver' }),
   view('bot-blank', { ...device.blank, city: 'São Paulo' }, '2026-11-23 11:30:00', '/', { flag: 'no-screen' }),
   view('bot-ua', device.recruiter, '2026-11-23 12:00:00', '/', { flag: 'bot-ua' }),
-  // No flag, but one page from a datacenter: the bot rules still apply in this era.
-  view('bot-datacenter', device.singapore, '2026-11-23 13:00:00', '/'),
+  // No flag, and it left, but one page from a datacenter: the datacenter rule still
+  // applies in this era.
+  ...visited('bot-datacenter', device.singapore, '2026-11-23 13:00:00', '2026-11-23 13:00:05', '/'),
   // An unknown flag means nothing: the rules decide, as they would with none.
-  view('real-odd-flag', device.lisbon, '2026-11-23 14:00:00', '/', { flag: 'something-new' }),
+  ...visited('real-odd-flag', device.lisbon, '2026-11-23 14:00:00', '2026-11-23 14:01:00', '/', { flag: 'something-new' }),
   // From Texas, on a home connection: their clock is three hours behind mine.
-  view('real-texas', { ...device.recruiter, country: 'US', region: 'US-TX', city: 'Melissa' }, '2026-11-24 05:44:04', '/games/red-death-party/', {
+  ...visited('real-texas', { ...device.recruiter, country: 'US', region: 'US-TX', city: 'Melissa' }, '2026-11-24 05:44:04', '2026-11-24 05:44:51', '/games/red-death-party/', {
     time_zone: 'America/Chicago', ip_time_zone: 'America/Chicago', network: 'AT&T Enterprises, LLC', utm_source: 'chatgpt.com',
   }),
   // A Brazilian device clock on an Amsterdam IP from a VPN host.
-  view('real-vpn', { ...device.phone, country: 'NL', region: 'NL-NH', city: 'Amsterdam' }, '2026-11-24 15:00:00', '/', {
+  ...visited('real-vpn', { ...device.phone, country: 'NL', region: 'NL-NH', city: 'Amsterdam' }, '2026-11-24 15:00:00', '2026-11-24 15:02:00', '/', {
     time_zone: 'America/Sao_Paulo', ip_time_zone: 'Europe/Amsterdam', network: 'M247 Europe SRL',
   }),
   // In Brazil, a zone with another name but the same clock as mine: nothing to show.
-  view('real-bahia', device.recruiter, '2026-11-24 16:00:00', '/', {
+  ...visited('real-bahia', device.recruiter, '2026-11-24 16:00:00', '2026-11-24 16:00:40', '/', {
     time_zone: 'America/Bahia', ip_time_zone: 'America/Sao_Paulo', network: 'Claro S.A.',
   }),
+  // A page loaded and never heard from again, from an ordinary-looking browser: a bot
+  // for having no time on any page.
+  view('bot-no-time', { ...device.recruiter, city: 'Tulsa', country: 'US' }, '2026-11-25 01:29:00', '/'),
+  // The leave half of a page load whose view came in from another IP: no page at all.
+  view('bot-leave-only', { ...device.recruiter, city: 'Lahore', country: 'PK' }, '2026-11-25 05:28:26', '/', leave),
+  // A person who stayed on their first visit, then came back a day later and the leave
+  // of that second visit never arrived. Still a person, and that visit's length is
+  // unknown rather than 0s.
+  ...visited('real-later-unmeasured', device.lisbon, '2026-11-25 10:00:00', '2026-11-25 10:03:00', '/'),
+  view('real-later-unmeasured', device.lisbon, '2026-11-26 10:00:00', '/about/', { visit_id: 'real-later-unmeasured-visit-2' }),
 ];
 
 export const collectorEventCsv = csvOf(collectorRows);

@@ -404,6 +404,17 @@ function matchesDevice(session: Session, rule: DeviceRule) {
   return checks.every(([value, list]) => !list || same(value, list));
 }
 
+/**
+ * Whether anything came after the visit's first page opened: another page, a click, or
+ * the visitor leaving or coming back. Only then is how long they stayed known. Without
+ * it, the visit is a page that opened and was never heard from again, or a leave with
+ * no page at all, and its length is unknown rather than 0s.
+ */
+export function timeMeasured(visit: Visit) {
+  const first = visit.pageviews[0];
+  return first !== undefined && visit.events.some((event) => event.createdAt > first.createdAt);
+}
+
 const describe = (session: Session) =>
   [session.browser, session.os, session.screen, session.language, session.city]
     .map((value) => value ?? '?')
@@ -412,8 +423,9 @@ const describe = (session: Session) =>
 /**
  * The rules' verdict on one session. The collector's flag first, since it's what the
  * browser or the collector knew rather than a guess. Then my devices, for Umami's
- * visits only. Then the bot rules, which still catch a bot with an ordinary browser
- * and screen, in either era. Then real visitor.
+ * visits only. Then the bot rules: a visitor with no time on any page, and the ones
+ * that still catch a bot with an ordinary browser and screen, in either era. Then real
+ * visitor.
  */
 export function classify(session: Session, config: ReportConfig): Verdict {
   const flagged = session.flag ? flags[session.flag] : undefined;
@@ -424,6 +436,15 @@ export function classify(session: Session, config: ReportConfig): Verdict {
   if (mine) return { kind: 'me', reason: `${mine.name}: ${describe(session)}` };
 
   const views = `${session.pageviews.length} pageview${session.pageviews.length === 1 ? '' : 's'}`;
+
+  // A person who reads a page leaves it, and the tracker says so, or they open another.
+  // A visitor that never did either in any visit is a page loaded and dropped by a
+  // script, or half of one page load whose other half came from another IP. Collector
+  // era only: Umami never recorded leaving, so every one-page visit of its era would
+  // fail this.
+  if (!umamiEra && !session.visits.some(timeMeasured)) {
+    return { kind: 'bot', reason: `No time on any page: ${views}, never left or moved on` };
+  }
   const { datacenter, screens } = config.bots;
   const where = same(session.country, datacenter.countries)
     ? `datacenter country ${session.country}`

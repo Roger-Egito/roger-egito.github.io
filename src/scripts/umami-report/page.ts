@@ -677,7 +677,7 @@ function overview(rows: VisitRow[]) {
     stat('Visits', number(t.visits), split((k) => t.byKind[k].visits), 'visits'),
     stat('Views', number(t.views), split((k) => t.byKind[k].views), 'views'),
     stat('Bounce rate', percent(t.bounceRate), `${number(t.bounces)} one-page visits`),
-    stat('Visit length', duration(t.medianDuration), `median · avg ${duration(t.averageDuration)}`, undefined, 'Visits that went past one page. The median is the middle visit, so one very long one barely moves it.'),
+    stat('Visit length', duration(t.medianDuration), `median · avg ${duration(t.averageDuration)}`, undefined, 'Visits whose length was measured: the visitor left or moved on, so the collector timed it. A visit whose length is unknown is left out rather than counted as 0s. The median is the middle visit, so one very long one barely moves it.'),
     stat('Time on a page', duration(t.medianTimeOnPage), `median · avg ${duration(t.averageTimeOnPage)}`, undefined, 'Over every view whose time is known: until the next page, or until the visitor left. The last page of a visit imported from Umami has none.')
   );
 
@@ -1028,7 +1028,8 @@ function profile(session: ClassifiedSession) {
       fact('Last seen', momentFor(session.end, session)),
       session.ids.length > 1 && fact('Visitor IDs', el('span', {}, `${session.ids.length} joined into one person. `, el('span', { class: 'muted' }, JOINED_NOTE))),
       fact('Visits · pages', `${number(t.visits)} · ${number(t.views)}`),
-      fact('Time open', duration(rows.reduce((sum, r) => sum + r.duration, 0))),
+      // Visits whose length is unknown add nothing, rather than a made-up 0s.
+      fact('Time open', duration(rows.reduce((sum, r) => sum + (r.duration ?? 0), 0))),
       fact('Time in view', inViewTotal(rows)),
       fact('Clicks', clicks.length ? number(clicks.length) : 'None recorded')
     ),
@@ -1104,7 +1105,7 @@ const FLOOR_NOTE =
 
 /** "open 41m · in view 17m", or "in view at least 17m" when some of it went unrecorded. */
 function openAndInView(row: VisitRow): Child {
-  const open = `open ${duration(row.duration)}`;
+  const open = row.duration === null ? 'length unknown' : `open ${duration(row.duration)}`;
   if (!row.inView) return open;
   const inView = `in view ${row.inView.exact ? '' : 'at least '}${duration(row.inView.time)}`;
   return el('span', {}, `${open} · `, el('span', row.inView.exact ? {} : { class: 'floor', title: FLOOR_NOTE }, inView));
@@ -1217,7 +1218,14 @@ function visitsTab(rows: VisitRow[]) {
           { key: 'source', label: 'Source', sort: (r) => r.visit.source, cell: (r) => filterLink('source', r.visit.source) },
           { key: 'entry', label: 'Entry', sort: (r) => r.visit.pageviews[0]?.urlPath ?? '', cell: (r) => r.visit.pageviews[0]?.urlPath ?? '' },
           { key: 'views', label: 'Pages', numeric: true, sort: (r) => r.visit.pageviews.length, cell: (r) => number(r.visit.pageviews.length) },
-          { key: 'duration', label: 'Length', numeric: true, sort: (r) => r.duration, cell: (r) => duration(r.duration) },
+          {
+            key: 'duration',
+            label: 'Length',
+            numeric: true,
+            // Unknown sorts below every measured length, 0s included.
+            sort: (r) => r.duration ?? -1,
+            cell: (r) => (r.duration === null ? el('span', { class: 'muted', title: 'Nothing came after the first page, so how long they stayed is unknown' }, 'unknown') : duration(r.duration)),
+          },
           { key: 'clicks', label: 'Clicks', numeric: true, sort: (r) => r.visit.events.filter((e) => e.eventType === 2).length, cell: (r) => number(r.visit.events.filter((e) => e.eventType === 2).length) },
         ],
       }),

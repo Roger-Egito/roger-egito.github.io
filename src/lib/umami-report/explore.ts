@@ -9,7 +9,7 @@
  * dimensions, all of them must, the same way the portfolio's own filters work.
  */
 import type { CsvRecord } from './csv.ts';
-import { BACK, LEAVE, type ClassifiedSession, type Kind, type UmamiEvent, type Visit } from './sessions.ts';
+import { BACK, LEAVE, timeMeasured, type ClassifiedSession, type Kind, type UmamiEvent, type Visit } from './sessions.ts';
 
 export const kinds: Kind[] = ['real', 'me', 'bot'];
 
@@ -74,8 +74,12 @@ export interface VisitRow {
   date: string;
   weekday: string;
   hour: string;
-  /** Milliseconds from the first event to the last: how long the page stayed open. */
-  duration: number;
+  /**
+   * Milliseconds from the first event to the last: how long the page stayed open. Null
+   * when nothing came after the first page opened (timeMeasured in sessions.ts), since
+   * how long they stayed then is unknown, not 0s.
+   */
+  duration: number | null;
   /** How long it was actually in view (inViewOf), or null when that wasn't recorded. */
   inView: InView | null;
   steps: Step[];
@@ -191,7 +195,7 @@ export function visitRows(sessions: ClassifiedSession[], timeZone: string): Visi
         session,
         kind: session.kind,
         ...clock(visit.start, timeZone),
-        duration: visit.end.getTime() - visit.start.getTime(),
+        duration: timeMeasured(visit) ? visit.end.getTime() - visit.start.getTime() : null,
         inView: inViewOf(visit),
         steps,
       });
@@ -295,11 +299,11 @@ export interface Totals {
   bounceRate: number;
   viewsPerVisit: number;
   /**
-   * How long visits that went past one page lasted. One-page visits are left out: they
-   * last 0s by definition, and with most visits bouncing they'd pull the median to 0s.
-   * The bounce rate already counts them.
+   * How long visits lasted, over the visits whose length was measured. That includes a
+   * one-page visit the visitor left, which the collector times. A visit whose length is
+   * unknown is left out rather than counted as 0s, which would pull the median down.
    */
-  longerVisits: number;
+  measuredVisits: number;
   medianDuration: number | null;
   averageDuration: number | null;
   /** Time on a page, over every view that could be timed. */
@@ -320,7 +324,7 @@ export function totals(rows: VisitRow[]): Totals {
       return [kind, { views: viewsIn(of), visits: of.length, visitors: new Set(of.map((r) => r.session.id)).size }];
     })
   ) as Totals['byKind'];
-  const longer = rows.filter((row) => row.visit.pageviews.length > 1).map((row) => row.duration);
+  const lengths = rows.map((row) => row.duration).filter((length): length is number => length !== null);
   const timed = timedSteps(rows);
   return {
     views: viewsIn(rows),
@@ -329,9 +333,9 @@ export function totals(rows: VisitRow[]): Totals {
     bounces,
     bounceRate: rows.length ? bounces / rows.length : 0,
     viewsPerVisit: rows.length ? viewsIn(rows) / rows.length : 0,
-    longerVisits: longer.length,
-    medianDuration: median(longer),
-    averageDuration: average(longer),
+    measuredVisits: lengths.length,
+    medianDuration: median(lengths),
+    averageDuration: average(lengths),
     timedViews: timed.length,
     medianTimeOnPage: median(timed),
     averageTimeOnPage: average(timed),
@@ -655,9 +659,13 @@ export function visitors(rows: VisitRow[]): VisitorRow[] {
   return [...table.values()].sort((a, b) => b.last.getTime() - a.last.getTime());
 }
 
-/** How long visits lasted, in buckets. A one-page visit lasts 0s by definition. */
+/**
+ * How long visits lasted, in buckets. The first holds the visits whose length is
+ * unknown: nothing came after their first page, or they're from the Umami era, which
+ * never recorded leaving.
+ */
 export const durationBuckets = [
-  { label: 'One page', max: 0 },
+  { label: 'Unknown', max: 0 },
   { label: '< 10s', max: 10_000 },
   { label: '10–30s', max: 30_000 },
   { label: '30s–1m', max: 60_000 },
@@ -670,7 +678,8 @@ export const durationBuckets = [
 export function durations(rows: VisitRow[]): { label: string; byKind: Record<Kind, number> }[] {
   const out = durationBuckets.map((bucket) => ({ label: bucket.label, byKind: zero() }));
   for (const row of rows) {
-    const i = row.visit.pageviews.length <= 1 ? 0 : durationBuckets.findIndex((b, j) => j > 0 && row.duration < b.max);
+    const length = row.duration;
+    const i = length === null ? 0 : durationBuckets.findIndex((b, j) => j > 0 && length < b.max);
     out[i === -1 ? out.length - 1 : i].byKind[row.kind]++;
   }
   return out;
