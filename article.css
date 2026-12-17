@@ -1,0 +1,896 @@
+/* Built from src/styles/tokens.css, src/config/theme.json, and base.css, article.css, headings.css and game-page.css in src/styles. */
+
+/*
+ * Design tokens. Change a value here and it applies everywhere.
+ *
+ * COLORS ARE NOT IN THIS FILE. Every --color-* variable is generated from
+ * src/config/theme.json (through theme.ts) and written into each page by Head.astro,
+ * so that one file is the only place a color is ever set. Adding a color here would
+ * quietly shadow the one over there, so don't.
+ *
+ * Fonts are self-hosted and wired up in astro.config.mjs, which sets --font-heading
+ * and --font-body for us.
+ */
+
+:root {
+  /* type. 15px base keeps the original proportions; everything else scales off it. */
+  --text-base: 0.9375rem;
+  --text-body: 20px;
+  --line-height: 1.42857143;
+  --line-height-heading: 1.1;
+
+  /* spacing */
+  --space-section: 3.125rem; /* 50px */
+  --space-gap: 1.875rem; /* 30px */
+
+  /* layout */
+  --container: 73.125rem; /* 1170px, matches the old grid's widest step */
+  --radius: 0.25rem;
+
+  /* motion */
+  --transition: 0.3s ease-in-out;
+  /* How far something travels up as it fades in: a dialog opening, a game card scrolling
+     into view. One value, so the two arrivals read as the same gesture. */
+  --rise: 4rem;
+
+  /* cursors. The two numbers are the hotspot, the pixel the browser treats as
+     the actual pointer position. Both images are 32x32 with transparent padding,
+     so without them the click point would sit in the empty top-left corner
+     instead of on the artwork. The keyword last is the fallback for anywhere the
+     image can't be used: touch devices, or a browser that refuses the file.
+
+     9 4    the tip of the raised finger
+     15 15  the center of the iris */
+  --cursor-default: url('../assets/hand_point.png') 9 4, auto;
+  --cursor-pointer: url('../assets/look_b.png') 15 15, pointer;
+}
+
+/* Anyone who's asked their OS to calm animations down gets a still site. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+:root {
+  --color-bg: #151515;
+  --color-txt: #dddddd;
+  --color-muted: #969696;
+  --color-highlight: #f8d05c;
+  --color-raised: #1d1d1d;
+  --color-raised-dark: #191919;
+  --color-border: #333333;
+  --color-well: #101010;
+  --color-surface: #181b1e;
+  --color-on-surface: #ffffff;
+  --color-accent: #f1f3f4;
+  --color-rule: #dddddd;
+  --color-design: #78a9ff;
+  --color-programming: #42be65;
+  --color-art: #be95ff;
+  --color-audio: #ff832b;
+  --color-production: #08bdba;
+  --color-itch: #fa5c5c;
+  --color-steam: #66c0f4;
+  --color-google-play: #3ddc84;
+  --color-error: #e74c3c;
+  --color-backdrop: rgb(0 0 0 / 0.5);
+  --color-backdrop-deep: rgb(0 0 0 / 0.6);
+  --color-inspect-backdrop: rgb(0 0 0 / 0.85);
+  --color-drop-shadow: rgb(0 0 0 / 0.31);
+  --color-text-shadow: rgb(0 0 0 / 0.6);
+}
+
+:root {
+  --gamepadMarker: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20512%22%3E%3Cpath%20d%3D%22M448%2064c106%200%20192%2086%20192%20192S554%20448%20448%20448l-256%200C86%20448%200%20362%200%20256S86%2064%20192%2064l256%200zM192%20176c-13.3%200-24%2010.7-24%2024l0%2032-32%200c-13.3%200-24%2010.7-24%2024s10.7%2024%2024%2024l32%200%200%2032c0%2013.3%2010.7%2024%2024%2024s24-10.7%2024-24l0-32%2032%200c13.3%200%2024-10.7%2024-24s-10.7-24-24-24l-32%200%200-32c0-13.3-10.7-24-24-24zm240%2096a32%2032%200%201%200%200%2064%2032%2032%200%201%200%200-64zm64-96a32%2032%200%201%200%200%2064%2032%2032%200%201%200%200-64z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/*
+ * The reset and base typography every page starts from. Its own file, out of
+ * global.css, so src/pages/article.css.ts can hand it to the admin panel's preview,
+ * which draws a game's page from these same rules.
+ *
+ * :host is the panel's part: it draws the top of a game's page in a shadow root, which
+ * has no body, so the host takes the body's place. On the site it matches nothing.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+:host {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-txt);
+  font-family: var(--font-body), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--color-txt);
+  font-family: var(--font-heading), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 10px;
+  font-size: var(--text-body);
+}
+
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: var(--color-txt);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-txt);
+  outline-offset: 3px;
+}
+
+
+/*
+ * A game's long-form write-up: headings, lists with gamepad bullets, links, and the
+ * <Media> and <Work> blocks inside it.
+ *
+ * Kept out of the components and written as plain classes, because two places draw a
+ * write-up: the site (GameDetails.astro imports this file) and the admin panel's editor,
+ * which loads the same rules from /article.css. One stylesheet means the editor shows a
+ * page the way the site will.
+ *
+ * Everything is scoped under .long-form, the write-up's wrapper, so none of it reaches
+ * the rest of the page. It relies on the variables in tokens.css and theme.json, and on
+ * --gamepadMarker (src/lib/gamepad-marker.ts) being set on an ancestor.
+ */
+
+.long-form {
+  text-align: left;
+}
+
+.long-form h2,
+.long-form h3 {
+  margin: var(--space-gap) 0 0.5em;
+  font-family: var(--font-heading), sans-serif;
+  line-height: var(--line-height-heading);
+  text-transform: uppercase;
+}
+
+/* A topic inside a section, in sentence case so it reads as a step below the section's
+   own uppercase header rather than a new section. Inside a <Media> block the text
+   column's first-child rule takes the top margin back off. */
+.long-form h4 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.0625rem;
+  line-height: var(--line-height-heading);
+  text-transform: none;
+}
+
+/* Bold in a write-up marks the facts a reader skimming should still catch, so it takes
+   the theme's highlight color as well as the weight. */
+.long-form strong {
+  color: var(--color-highlight);
+}
+
+/* Bullets read at the same size as the paragraphs around them. Without this they fall
+   back to the page's base size, which is smaller than --text-body, and a list
+   mid-article came out visibly finer than the sentence introducing it. */
+.long-form ul,
+.long-form ol {
+  font-size: var(--text-body);
+}
+
+/* A list is pulled in from both edges, so it reads as a block set inside the article
+   rather than more paragraphs. It lands halfway between the full text column and the
+   552px store widget further down, the narrowest block on the page.
+
+   The inset is a share of the column rather than a fixed number, so it holds at every
+   breakpoint. On a phone the column is already narrower than the widget, the
+   calculation comes out wider than 100%, and the list keeps the full width. The padding
+   on top of that is what leaves the gamepads their own column. */
+.long-form ul {
+  max-width: calc((100% + 552px) / 2);
+  margin-inline: auto;
+  padding-left: 2.2em;
+  list-style: none;
+}
+
+/* A numbered list takes the same inset. So does a centered picture or clip, below. */
+.long-form ol {
+  max-width: calc((100% + 552px) / 2);
+  margin-inline: auto;
+}
+
+.long-form ul > li {
+  position: relative;
+}
+
+/* The gamepad standing in for the dot. currentColor through a mask, so it stays the
+   same ink as the line it belongs to. Held slightly back, since the mark is wider than
+   a bullet and would otherwise pull the eye off the text.
+
+   0.68em tall and pulled 1.6em left puts it where the dot would have been, and the top
+   offset centers it on the first line however the text wraps. */
+.long-form ul > li::before {
+  position: absolute;
+  top: calc((1em * var(--line-height)) / 2);
+  left: -1.6em;
+  width: 0.85em;
+  height: 0.68em;
+  transform: translateY(-50%);
+  background-color: currentColor;
+  mask: var(--gamepadMarker) no-repeat center / contain;
+  opacity: 0.75;
+  content: "";
+}
+
+/* Half a line of air on each side of a list, and half a line more between its items
+   than they had, so the block breathes instead of running on like another paragraph.
+   0.5lh is literally half a line of this text. A browser too old to know the unit
+   ignores these two declarations and keeps the tighter spacing, which is a fallback
+   rather than a break. */
+.long-form ul,
+.long-form ol {
+  margin-block: calc(1em + 0.5lh);
+}
+
+.long-form li + li {
+  margin-top: 0.4em;
+  margin-top: calc(0.4em + 0.5lh);
+}
+
+.long-form a {
+  color: var(--color-accent);
+}
+
+/* ── <Media>: a picture or clip beside text, or on its own (Media.astro) ─────────── */
+
+.long-form .media-block {
+  display: grid;
+  gap: var(--space-gap);
+  align-items: center;
+  margin: var(--space-gap) 0;
+  text-align: left;
+}
+
+.long-form .media-block figure {
+  margin: 0;
+}
+
+/* On its own, the media takes the same inset as a list, so it reads as a block set
+   inside the article rather than a full-bleed banner. */
+.long-form .media-block[data-side="center"] figure {
+  width: 100%;
+  max-width: calc((100% + 552px) / 2);
+  margin-inline: auto;
+}
+
+/* Full width, except a portrait phone screenshot beside text, which would tower over
+   it. Its width is capped at whatever keeps it 32rem tall. A clip has no --ratio, so the
+   cap falls away and it takes the full width. The width stays definite so the browser
+   reserves an image's space before it loads. Set on the button rather than the media,
+   so the button is exactly the picture's size and the empty column either side of a
+   portrait shot doesn't open anything. */
+.long-form .media-block .inspect-open {
+  display: block;
+  width: min(100%, 32rem * var(--ratio, 1000));
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: var(--cursor-pointer);
+}
+
+.long-form .media-block img,
+.long-form .media-block video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  transition: filter var(--transition);
+}
+
+.long-form .media-block .inspect-open:hover :is(img, video),
+.long-form .media-block .inspect-open:focus-visible :is(img, video) {
+  filter: brightness(1.12);
+}
+
+.long-form .media-block figcaption {
+  margin-top: 0.5em;
+  color: var(--color-muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* The text's first and last paragraphs would otherwise add their own margins on top of
+   the grid's, pushing the text off center next to the media. */
+.long-form .media-block .text > :first-child {
+  margin-top: 0;
+}
+
+.long-form .media-block .text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .long-form .media-block:not([data-side="center"]) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Swap the visual order without changing the source order, so screen readers still
+     meet the media before the text that talks about it. */
+  .long-form .media-block[data-side="right"] figure {
+    order: 2;
+  }
+}
+
+/* ── <Work>: one side of the job, as a section that opens and closes (Work.astro) ── */
+
+/* A run of sections reads as one list divided by rules. The sections touch, and each
+   header carries the same space above and below its name, so every rule sits halfway
+   between two headers and the last one sits as far under Other Work as the others do
+   under theirs. The run as a whole keeps the write-up's usual gap to what's around it. */
+.long-form .work {
+  --header-space: 1.75rem;
+
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.long-form .work:not(.work + .work) {
+  margin-top: var(--space-gap);
+}
+
+.long-form .work:not(:has(+ .work)) {
+  margin-bottom: var(--space-gap);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* The whole header is the control, and it has to look like one: the row tints under
+   the pointer, and the chevron sits in a key. The browser's own triangle goes.
+
+   Inset a little each side so the tint has room around the name, then pulled back out
+   by the same amount, so the name still lines up with the text below. */
+.long-form .work summary {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-inline: -0.75rem;
+  padding: var(--header-space) 0.75rem;
+  border-radius: var(--radius);
+  list-style: none;
+  cursor: var(--cursor-pointer);
+  transition: background-color var(--transition);
+}
+
+.long-form .work summary:hover,
+.long-form .work summary:focus-visible {
+  background: color-mix(in srgb, var(--color-txt) 6%, transparent);
+}
+
+.long-form .work summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The write-up's h3 rule above gives every heading a section's worth of space above
+   it. Here the summary's padding does that job, so it's taken back off. */
+.long-form .work summary h3 {
+  flex: 1;
+  margin: 0;
+  transition: color var(--transition);
+}
+
+.long-form .work summary:hover h3,
+.long-form .work summary:focus-visible h3 {
+  color: var(--color-accent);
+}
+
+/* A key in the style of the hero's d-pad and the media tabs: outlined at rest, filled
+   while the header is pointed at. content-box, so the padding and border are added
+   around the glyph instead of shrinking it. */
+.long-form .work summary .work-chevron {
+  flex: none;
+  box-sizing: content-box;
+  width: 0.8em;
+  height: 0.8em;
+  padding: 0.55em;
+  border: 2px solid var(--color-txt);
+  border-radius: 8px;
+  fill: currentColor;
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.long-form .work summary:hover .work-chevron,
+.long-form .work summary:focus-visible .work-chevron {
+  background: var(--color-txt);
+  color: var(--color-bg);
+}
+
+/* Pointing up while open, the way the filter menus' chevrons do. */
+.long-form .work[open] summary .work-chevron {
+  transform: rotate(180deg);
+}
+
+/* The header's own bottom padding is the space between the name and the text. The body
+   closes with the same space again before the next rule. */
+.long-form .work-body {
+  padding-bottom: var(--header-space);
+}
+
+.long-form .work-body > :first-child {
+  margin-top: 0;
+}
+
+.long-form .work-body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .long-form .work summary,
+  .long-form .work summary .work-chevron {
+    transition: none;
+  }
+}
+
+
+/* The section heading and the gamepad divider under it. Its own file, out of global.css,
+   so src/pages/article.css.ts can hand it to the admin panel's preview as well. */
+
+
+/* 3em, except on phones narrow enough that a long single word in a game's name
+   ("Vivenciando") would be wider than the column at that size. */
+.section-heading {
+  margin: 0;
+  font-size: min(3em, 10vw);
+  text-align: center;
+}
+
+/* A rule with the gamepad sitting on top of it, masking the middle. Same trick the
+   old stylesheet used with an ::after pseudo-element. */
+/* 5px tall rather than the 0 it used to be, because the line is drawn by the two
+   pseudo-elements below instead of by a border-top on this element, and an absolutely
+   positioned line contributes no height. Same 5px on the page either way. */
+.star-rule {
+  position: relative;
+  height: 5px;
+  /* Explicit width, not just a max: the line is drawn by absolutely positioned
+     pseudo-elements, so this box has no content of its own. In normal flow `auto`
+     filled the container and the max-width capped it, but as a grid item `auto` plus
+     auto margins means shrink-to-fit, which is zero, and the rule vanishes. */
+  width: 100%;
+  max-width: 250px;
+  margin: 25px auto 30px;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+
+/* Two halves with a real gap between them, rather than one unbroken line with the
+   gamepad painted over the middle. That used to mean giving the icon an opaque
+   background the color of the page, which is invisible against a flat backdrop but
+   shows up as a solid block the moment there's video behind it.
+
+   26.25px is half the space the icon used to mask: 37.5px wide at 30px tall, plus the
+   7.5px it sat clear of the line on each side. */
+.star-rule::before,
+.star-rule::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 5px;
+  width: calc(50% - 26.25px);
+  background-color: var(--color-rule);
+}
+
+.star-rule::before {
+  left: 0;
+}
+
+.star-rule::after {
+  right: 0;
+}
+
+/* Absolutely positioned so it sits on the line without adding any height, which is
+   what the old ::after did. */
+.star-rule svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: content-box;
+  height: 30px;
+  padding: 0 7.5px;
+  color: var(--color-rule);
+}
+
+
+/* What a game's page shows around its write-up: the Game / Video / Cover tabs and their
+   panels, the facts table, the description and the store links. Every rule sits under
+   .game-page, the wrapper GameDetails.astro puts around its markup with display:
+   contents, so the names (.tabs, .media, .links) can't reach anything else on the site.
+   Its own file rather than the component's scoped styles so src/pages/article.css.ts
+   can hand it to the admin panel, whose preview draws this same markup. */
+
+.game-page {
+  display: contents;
+}
+
+/* Game / Video switch. Same uppercase Montserrat as the headings so it reads as
+   part of the design rather than a browser control. */
+.game-page .tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;
+  margin-bottom: 1.5em;
+}
+
+.game-page .tab {
+  padding: 0.5em 1.5em;
+  border: 2px solid var(--color-txt);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-txt);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transition:
+    opacity var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    transform 0.6s ease;
+}
+
+.game-page .tab:hover,
+.game-page .tab:focus-visible {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Below 1, not below the hovered size. A press that only shrinks from 1.15 to 1.05 is
+   still bigger than the tab's natural size, so releasing onto a newly-selected tab
+   just lands where a shrink was already heading and no click ever registers. Going
+   under 1 gives the gesture something to come back from: it compresses past rest,
+   then settles onto it.
+
+   The short duration is on the way down only, so the compression snaps under the
+   finger while the return is left to the 0.18s on the selected tab below. */
+.game-page .tab:active {
+  transform: scale(0.85);
+  transition-duration: 0.08s;
+}
+
+.game-page .tab[aria-selected="true"] {
+  background: var(--color-txt);
+  color: var(--color-bg);
+  opacity: 1;
+  /* Clicking an unselected tab ends with it selected, so the press has nowhere to
+     spring back up to: it releases to rest instead of to the hovered size. Left on
+     the 0.6s the lift uses, that last stretch reads as the tab slowly deflating
+     rather than a click resolving, so the size settles quickly here. The fill keeps
+     its normal timing: the tab filling in is a separate event from the press letting
+     go, and rushing it would lose the handover between them. */
+  transition:
+    opacity var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    transform 0.18s ease;
+}
+
+/* The tab you're already on has nothing to offer a click, so it stops answering the
+   pointer: no lift, no press. The fill it carries is what says it's the current one,
+   and that stays put. Keyboard focus is unaffected: the outline in global.css is a
+   separate thing from the lift, so this tab still shows where focus is.
+
+   game-tabs.ts moves aria-selected as you switch, so this follows on its own. */
+.game-page .tab[aria-selected="true"]:hover,
+.game-page .tab[aria-selected="true"]:focus-visible,
+.game-page .tab[aria-selected="true"]:active {
+  transform: none;
+}
+
+/* 16:9 box that keeps its shape before the video or image arrives, so nothing
+   jumps around while loading. The game panel overrides this inline with the ratio
+   itch reported for that particular build. */
+.game-page .media {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2em;
+}
+
+/* Which panel is up. Everything that isn't the one named by data-shown goes away. */
+.game-page .group:not([data-shown="game"]) .game-panel,
+.game-page .group:not([data-shown="video"]) .video-panel,
+.game-page .group:not([data-shown="cover"]) .cover-panel {
+  display: none;
+}
+
+/* Frozen while "Close the game?" is up. A frame that isn't being rendered stops
+   getting requestAnimationFrame, which halts the loop without dropping the build.
+   Only the frame is hidden, so the panel keeps its size and nothing reflows. */
+.game-page .group[data-paused] .game-panel iframe {
+  display: none;
+}
+
+/* A playable build needs a pointer and a keyboard, and the builds are far too heavy
+   for a phone connection, so below tablet width the Game tab isn't offered and the
+   iframe never gets a src. If that leaves a single tab, drop the tablist too. */
+@media (max-width: 47.99rem) {
+  .game-page .tab[data-tab="game"] {
+    display: none;
+  }
+
+  .game-page .tabs[data-mobile-tabs="1"] {
+    display: none;
+  }
+
+  .game-page .group .game-panel {
+    display: none !important;
+  }
+}
+
+.game-page .video-panel iframe,
+.game-page .cover-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+/* itch serves a build at a fixed pixel size and doesn't scale it, so a frame any
+   narrower than that simply crops the game. The frame is given the build's real
+   size and scaled down to fit instead; game-tabs.ts works out the factor. Capping
+   the panel at the build's own width keeps that factor at or below 1, so a small
+   build is never blown up into a blurry one. */
+.game-page .game-panel {
+  position: relative;
+  max-width: calc(var(--game-w) * 1px);
+  margin-inline: auto;
+  aspect-ratio: var(--game-w) / var(--game-h);
+  overflow: hidden;
+}
+
+.game-page .game-panel iframe {
+  display: block;
+  /* The global iframe reset would clamp this back to the panel's width, which is
+     the crop we're getting rid of. It's the transform that does the fitting here. */
+  width: calc(var(--game-w) * 1px);
+  max-width: none;
+  height: calc(var(--game-h) * 1px);
+  border: 0;
+  transform: scale(var(--game-scale, 1));
+  transform-origin: 0 0;
+}
+
+/* Cover art standing in for the build until someone asks for it. */
+/* The Play button with its note underneath, centered as one block. The artwork is
+   absolutely positioned, so it doesn't take a grid cell of its own. */
+.game-page .game-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-txt);
+}
+
+.game-page .game-start img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  transition: opacity var(--transition);
+}
+
+.game-page .game-start:hover img,
+.game-page .game-start:focus-visible img {
+  opacity: 0.6;
+}
+
+.game-page .play {
+  display: flex;
+  z-index: 1;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.6em 1.4em;
+  border: 2px solid var(--color-txt);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* The lift is on .play rather than on .game-start, which is the whole cover-art
+     overlay. Scaling that would blow up the artwork behind it instead of the
+     button. Driven from the parent's hover because the pointer is over the cover,
+     not necessarily over this span. */
+  transition: transform 0.6s ease;
+}
+
+.game-page .game-start:hover .play,
+.game-page .game-start:focus-visible .play {
+  transform: scale(1.15);
+}
+
+.game-page .game-start:active .play {
+  transform: scale(1.05);
+  transition-duration: 0.08s;
+}
+
+/* Small and quiet: a hint for what happens after pressing, not a second button. It
+   stays put while the button lifts. */
+.game-page .play-note {
+  z-index: 1;
+  max-width: 30em;
+  padding: 0 1em;
+  color: var(--color-muted);
+  /* rem, not em: a <button> doesn't inherit the page's font size, so em would be
+     relative to the browser's own small button default. */
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 1px 6px var(--color-text-shadow);
+}
+
+/* :global because the <svg> is rendered by Icon.astro, so it carries that
+   component's scope attribute rather than this one's. */
+.game-page .play .play-icon {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+/* Once it's running the cover has nothing left to do. No :global inside :has(), since
+   Astro leaves it in the output as-is and the whole rule gets thrown away. */
+.game-page .game-panel:has(iframe[src]) .game-start {
+  display: none;
+}
+
+.game-page .description {
+  text-align: left;
+}
+
+/* The store's own widget, standing in for a line of link text. itch serves it at a
+   fixed size and it doesn't reflow, so its printed width is a ceiling rather than a
+   target. Below that it shrinks with the page, above it we stop, because stretching
+   the widget only blurs the cover art inside it. */
+.game-page .store-embeds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-gap);
+  margin: var(--space-gap) 0;
+}
+
+.game-page .store-embed {
+  width: calc(var(--embed-w) * 1px);
+  max-width: 100%;
+  height: calc(var(--embed-h) * 1px);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* Label and value in two columns, one fact per row. The label column is only as wide
+   as its longest label, so the values all start on the same line. */
+.game-page .facts {
+  width: 100%;
+  margin: 0 0 var(--space-gap);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.game-page .facts tr + tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.game-page .facts th,
+.game-page .facts td {
+  padding: 0.55em 0.75em;
+  vertical-align: top;
+}
+
+.game-page .facts th {
+  width: 1%;
+  padding-left: 0;
+  color: var(--color-muted);
+  font-size: 0.85em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.game-page .facts td {
+  font-weight: 700;
+}
+
+/* The quick facts, side by side in one row, each label over its value. They spread
+   across the full width with equal space between them, first against the left edge
+   and last against the right. They wrap onto a second line on a narrow screen rather
+   than squeezing. */
+.game-page .summary td {
+  padding-left: 0;
+}
+
+.game-page .summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6em 2.2em;
+  margin: 0;
+}
+
+.game-page .summary dt {
+  color: var(--color-muted);
+  font-size: 0.85em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.game-page .summary dd {
+  margin: 0;
+}
+
+.game-page .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em 1.5em;
+  margin: var(--space-gap) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-page .links {
+  font-weight: 700;
+}
+
+.game-page .private {
+  font-weight: 700;
+}
+

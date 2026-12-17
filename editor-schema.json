@@ -1,0 +1,953 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "client",
+      "label": "Client",
+      "plural": "Clients"
+    },
+    {
+      "id": "platform",
+      "label": "Platform",
+      "plural": "Platforms"
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "plural": "Roles"
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "plural": "Design"
+    },
+    {
+      "id": "programming",
+      "label": "Programming",
+      "plural": "Programming"
+    },
+    {
+      "id": "art",
+      "label": "Art",
+      "plural": "Art"
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "plural": "Audio"
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "plural": "Production"
+    },
+    {
+      "id": "genre",
+      "label": "Genre",
+      "plural": "Genres"
+    },
+    {
+      "id": "technology",
+      "label": "Built with",
+      "plural": "Built with"
+    },
+    {
+      "id": "feature",
+      "label": "Feature",
+      "plural": "Features"
+    },
+    {
+      "id": "generic",
+      "label": "Tag",
+      "plural": "Tags"
+    }
+  ],
+  "tags": [
+    {
+      "id": "2d art",
+      "label": "2D Art",
+      "category": "art"
+    },
+    {
+      "id": "3d art",
+      "label": "3D Art",
+      "category": "art"
+    },
+    {
+      "id": "3d modeling",
+      "label": "3D Modeling",
+      "category": "art"
+    },
+    {
+      "id": "ai engineering",
+      "label": "AI Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "ai programming",
+      "label": "AI Programming",
+      "category": "programming"
+    },
+    {
+      "id": "art direction",
+      "label": "Art Direction",
+      "category": "art"
+    },
+    {
+      "id": "art director",
+      "label": "Art Director",
+      "category": "role"
+    },
+    {
+      "id": "audio editing",
+      "label": "Audio Editing",
+      "category": "audio"
+    },
+    {
+      "id": "audio implementation",
+      "label": "Audio Implementation",
+      "category": "audio"
+    },
+    {
+      "id": "backend development",
+      "label": "Backend Development",
+      "category": "programming"
+    },
+    {
+      "id": "character art",
+      "label": "Character Art",
+      "category": "art"
+    },
+    {
+      "id": "cloud engineering",
+      "label": "Cloud Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "combat design",
+      "label": "Combat Design",
+      "category": "design"
+    },
+    {
+      "id": "concept art",
+      "label": "Concept Art",
+      "category": "art"
+    },
+    {
+      "id": "content design",
+      "label": "Content Design",
+      "category": "design"
+    },
+    {
+      "id": "creative direction",
+      "label": "Creative Direction",
+      "category": "production"
+    },
+    {
+      "id": "data analytics",
+      "label": "Data Analytics",
+      "category": "programming"
+    },
+    {
+      "id": "devops",
+      "label": "DevOps",
+      "category": "programming"
+    },
+    {
+      "id": "dialogue writing",
+      "label": "Dialogue Writing",
+      "category": "design"
+    },
+    {
+      "id": "dungeon crawler",
+      "label": "Dungeon Crawler",
+      "category": "genre"
+    },
+    {
+      "id": "economy design",
+      "label": "Economy Design",
+      "category": "design"
+    },
+    {
+      "id": "educational",
+      "label": "Educational",
+      "category": "genre"
+    },
+    {
+      "id": "encounter design",
+      "label": "Encounter Design",
+      "category": "design"
+    },
+    {
+      "id": "english localization",
+      "label": "English Localization",
+      "category": "production"
+    },
+    {
+      "id": "english localizer",
+      "label": "English Localizer",
+      "category": "role"
+    },
+    {
+      "id": "environment art",
+      "label": "Environment Art",
+      "category": "art"
+    },
+    {
+      "id": "fmod",
+      "label": "FMOD",
+      "category": "technology"
+    },
+    {
+      "id": "frontend development",
+      "label": "Frontend Development",
+      "category": "programming"
+    },
+    {
+      "id": "full-stack development",
+      "label": "Full-Stack Development",
+      "category": "programming"
+    },
+    {
+      "id": "game design direction",
+      "label": "Game Design Direction",
+      "category": "design"
+    },
+    {
+      "id": "game designer",
+      "label": "Game Designer",
+      "category": "role"
+    },
+    {
+      "id": "game developer",
+      "label": "Game Developer",
+      "category": "role"
+    },
+    {
+      "id": "game engine development",
+      "label": "Game Engine Development",
+      "category": "programming"
+    },
+    {
+      "id": "game writer",
+      "label": "Game Writer",
+      "category": "role"
+    },
+    {
+      "id": "gameplay programming",
+      "label": "Gameplay Programming",
+      "category": "programming"
+    },
+    {
+      "id": "google play",
+      "label": "Google Play",
+      "category": "platform"
+    },
+    {
+      "id": "graphics & rendering",
+      "label": "Graphics & Rendering",
+      "category": "programming"
+    },
+    {
+      "id": "horror",
+      "label": "Horror",
+      "category": "genre"
+    },
+    {
+      "id": "in development",
+      "label": "In Development",
+      "category": "platform"
+    },
+    {
+      "id": "interaction design",
+      "label": "Interaction Design",
+      "category": "design"
+    },
+    {
+      "id": "itch",
+      "label": "itch.io",
+      "category": "platform"
+    },
+    {
+      "id": "level design",
+      "label": "Level Design",
+      "category": "design"
+    },
+    {
+      "id": "level designer",
+      "label": "Level Designer",
+      "category": "role"
+    },
+    {
+      "id": "livestream production",
+      "label": "Livestream Production",
+      "category": "production"
+    },
+    {
+      "id": "ludomancer",
+      "label": "Ludomancer Studio",
+      "category": "client"
+    },
+    {
+      "id": "marketing art",
+      "label": "Marketing Art",
+      "category": "art"
+    },
+    {
+      "id": "material creation",
+      "label": "Material Creation",
+      "category": "art"
+    },
+    {
+      "id": "merge",
+      "label": "Merge",
+      "category": "genre"
+    },
+    {
+      "id": "mission design",
+      "label": "Mission Design",
+      "category": "design"
+    },
+    {
+      "id": "mobile development",
+      "label": "Mobile Development",
+      "category": "programming"
+    },
+    {
+      "id": "monetization design",
+      "label": "Monetization Design",
+      "category": "design"
+    },
+    {
+      "id": "multiplayer",
+      "label": "Multiplayer",
+      "category": "genre"
+    },
+    {
+      "id": "multiplayer design",
+      "label": "Multiplayer Design",
+      "category": "design"
+    },
+    {
+      "id": "music editing",
+      "label": "Music Editing",
+      "category": "audio"
+    },
+    {
+      "id": "naninovel",
+      "label": "Naninovel",
+      "category": "technology"
+    },
+    {
+      "id": "narrative",
+      "label": "Narrative",
+      "category": "genre"
+    },
+    {
+      "id": "narrative design",
+      "label": "Narrative Design",
+      "category": "design"
+    },
+    {
+      "id": "narrative writing",
+      "label": "Writing",
+      "category": "design"
+    },
+    {
+      "id": "netcode",
+      "label": "Netcode for GameObjects",
+      "category": "technology"
+    },
+    {
+      "id": "network engineering",
+      "label": "Network Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "network programming",
+      "label": "Network Programming",
+      "category": "programming"
+    },
+    {
+      "id": "personal",
+      "label": "Personal Project",
+      "category": "client"
+    },
+    {
+      "id": "personal client",
+      "label": "Personal Client",
+      "category": "client"
+    },
+    {
+      "id": "physics programming",
+      "label": "Physics Programming",
+      "category": "programming"
+    },
+    {
+      "id": "platformer",
+      "label": "Platformer",
+      "category": "genre"
+    },
+    {
+      "id": "playable",
+      "label": "Playable in the portfolio",
+      "category": "feature"
+    },
+    {
+      "id": "porting & platform adaptation",
+      "label": "Porting & Platform Adaptation",
+      "category": "programming"
+    },
+    {
+      "id": "portuguese localization",
+      "label": "Portuguese Localization",
+      "category": "production"
+    },
+    {
+      "id": "private",
+      "label": "Private",
+      "category": "platform"
+    },
+    {
+      "id": "programmer",
+      "label": "Programmer",
+      "category": "role"
+    },
+    {
+      "id": "programming direction",
+      "label": "Programming Direction",
+      "category": "programming"
+    },
+    {
+      "id": "progression design",
+      "label": "Progression Design",
+      "category": "design"
+    },
+    {
+      "id": "project lead",
+      "label": "Project Lead",
+      "category": "role"
+    },
+    {
+      "id": "project management",
+      "label": "Project Management",
+      "category": "production"
+    },
+    {
+      "id": "puzzle design",
+      "label": "Puzzle Design",
+      "category": "design"
+    },
+    {
+      "id": "pygame",
+      "label": "Pygame",
+      "category": "technology"
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "category": "technology"
+    },
+    {
+      "id": "quality assurance",
+      "label": "Quality Assurance",
+      "category": "role"
+    },
+    {
+      "id": "quest design",
+      "label": "Quest Design",
+      "category": "design"
+    },
+    {
+      "id": "quest writing",
+      "label": "Quest Writing",
+      "category": "design"
+    },
+    {
+      "id": "relay",
+      "label": "Unity Relay",
+      "category": "technology"
+    },
+    {
+      "id": "release management",
+      "label": "Release Management",
+      "category": "production"
+    },
+    {
+      "id": "rpg maker",
+      "label": "RPG Maker VX Ace",
+      "category": "technology"
+    },
+    {
+      "id": "sandbox",
+      "label": "Sandbox",
+      "category": "genre"
+    },
+    {
+      "id": "script editing",
+      "label": "Script Editing",
+      "category": "design"
+    },
+    {
+      "id": "scriptwriting",
+      "label": "Scriptwriting",
+      "category": "design"
+    },
+    {
+      "id": "security engineering",
+      "label": "Security Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "shader programming",
+      "label": "Shader Programming",
+      "category": "programming"
+    },
+    {
+      "id": "social media content",
+      "label": "Social Media Content",
+      "category": "production"
+    },
+    {
+      "id": "solo developer",
+      "label": "Solo Developer",
+      "category": "role"
+    },
+    {
+      "id": "sound design",
+      "label": "Sound Design",
+      "category": "audio"
+    },
+    {
+      "id": "stealth",
+      "label": "Stealth",
+      "category": "genre"
+    },
+    {
+      "id": "steam",
+      "label": "Steam",
+      "category": "platform"
+    },
+    {
+      "id": "storyboarding",
+      "label": "Storyboarding",
+      "category": "art"
+    },
+    {
+      "id": "strategy",
+      "label": "Strategy",
+      "category": "genre"
+    },
+    {
+      "id": "survival",
+      "label": "Survival",
+      "category": "genre"
+    },
+    {
+      "id": "systems design",
+      "label": "Systems Design",
+      "category": "design"
+    },
+    {
+      "id": "tactics",
+      "label": "Tactics",
+      "category": "genre"
+    },
+    {
+      "id": "technical art",
+      "label": "Technical Art",
+      "category": "art"
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "category": "production"
+    },
+    {
+      "id": "texture art",
+      "label": "Texture Art",
+      "category": "art"
+    },
+    {
+      "id": "tools programming",
+      "label": "Tools Programming",
+      "category": "programming"
+    },
+    {
+      "id": "trailer production",
+      "label": "Trailer Production",
+      "category": "production"
+    },
+    {
+      "id": "uff",
+      "label": "UFF",
+      "category": "client"
+    },
+    {
+      "id": "ui art",
+      "label": "UI Art",
+      "category": "art"
+    },
+    {
+      "id": "ui programming",
+      "label": "UI Programming",
+      "category": "programming"
+    },
+    {
+      "id": "ui/ux design",
+      "label": "UI/UX Design",
+      "category": "design"
+    },
+    {
+      "id": "unity",
+      "label": "Unity",
+      "category": "technology"
+    },
+    {
+      "id": "vehicle art",
+      "label": "Vehicle Art",
+      "category": "art"
+    },
+    {
+      "id": "vfx art",
+      "label": "VFX Art",
+      "category": "art"
+    },
+    {
+      "id": "vfx programming",
+      "label": "VFX Programming",
+      "category": "programming"
+    },
+    {
+      "id": "video content creation",
+      "label": "Video Content Creation",
+      "category": "production"
+    },
+    {
+      "id": "voice direction",
+      "label": "Voice Direction",
+      "category": "audio"
+    },
+    {
+      "id": "voice editing",
+      "label": "Voice Editing",
+      "category": "audio"
+    },
+    {
+      "id": "vr",
+      "label": "VR",
+      "category": "genre"
+    },
+    {
+      "id": "weapon art",
+      "label": "Weapon Art",
+      "category": "art"
+    },
+    {
+      "id": "worldbuilding",
+      "label": "Worldbuilding",
+      "category": "design"
+    },
+    {
+      "id": "xr interaction toolkit",
+      "label": "XR Interaction Toolkit",
+      "category": "technology"
+    },
+    {
+      "id": "yougo",
+      "label": "YouGo Games",
+      "category": "client"
+    }
+  ],
+  "stores": [
+    {
+      "field": "urlSteam",
+      "label": "Steam"
+    },
+    {
+      "field": "urlItchIo",
+      "label": "itch.io"
+    },
+    {
+      "field": "urlGooglePlay",
+      "label": "Google Play"
+    }
+  ],
+  "workSections": [
+    {
+      "id": "designer",
+      "label": "Game Design Work"
+    },
+    {
+      "id": "developer",
+      "label": "Game Development Work"
+    },
+    {
+      "id": "writer",
+      "label": "Writing & Localization Work"
+    },
+    {
+      "id": "other",
+      "label": "Other Work"
+    }
+  ],
+  "roles": [
+    {
+      "id": "designer",
+      "label": "Designer"
+    },
+    {
+      "id": "developer",
+      "label": "Developer"
+    },
+    {
+      "id": "writer",
+      "label": "Writer"
+    }
+  ],
+  "cvVersions": [
+    "general",
+    "designer",
+    "developer",
+    "writer"
+  ],
+  "limits": {
+    "summary": 170
+  },
+  "site": {
+    "title": {
+      "label": "Site name",
+      "help": "The start of every browser tab and search result title, as in \"Roger Egito - Hotel 77\"."
+    },
+    "author": {
+      "label": "Author",
+      "help": "The name credited as the author of the site and its feed."
+    },
+    "skills": {
+      "label": "Job title",
+      "help": "The line under my name in the hero, the homepage title, and my job title for search engines."
+    },
+    "slogan": {
+      "label": "Slogan",
+      "help": "The line under my name in the banner when the hero reel isn't showing a game's credit."
+    },
+    "description": {
+      "label": "Site description",
+      "help": "The homepage's search result line and the feed's subtitle. About the site."
+    },
+    "bio": {
+      "label": "Bio",
+      "help": "About me rather than the site: the About page's search result line, and the description search engines read. Only claim what the case studies show."
+    },
+    "specialties": {
+      "label": "Specialties",
+      "help": "What I know, for search engines. Picked by hand rather than gathered from every game's tags, which would hand them a list of seventy terms."
+    },
+    "location": {
+      "label": "Location",
+      "help": "Shown as \"RJ, Brazil\" in the banner, and read by search engines. No city on purpose: the page doesn't show one, so the data doesn't either."
+    },
+    "timezone": {
+      "label": "Time zone",
+      "help": "Shown in the banner after the location, as an offset like UTC-03:00."
+    },
+    "email": {
+      "label": "Email",
+      "help": "The contact address on the page."
+    },
+    "footerNote": {
+      "label": "Footer note",
+      "help": "The line in the footer."
+    },
+    "social": {
+      "label": "Social links",
+      "help": "The icons linking to my profiles. Each icon is a Font Awesome free icon name, like itch-io, linkedin or github."
+    }
+  },
+  "theme": {
+    "groups": {
+      "page": {
+        "label": "The page"
+      },
+      "cards": {
+        "label": "Cards and panels"
+      },
+      "buttons": {
+        "label": "Buttons and rules"
+      },
+      "disciplines": {
+        "label": "Responsibility tags",
+        "help": "One per discipline, on the tag line at the bottom of a card. The color is what separates the disciplines now that the labels are gone. These come from IBM Carbon's dark theme, a set built for near-black backgrounds. Measured against the chip's own tinted fill, each one reads at 6.1:1 to 6.5:1, well past the 4.5:1 the accessibility guidelines ask for at this text size, and short of the 10:1 and up a fully bright color would hit, which glares against this much black."
+      },
+      "stores": {
+        "label": "Storefronts",
+        "help": "Each store's button, in that store's own color, so the button is recognizable before the label is read. These are the brands' own values, or the lighter end of their palette where the brand color is too dark to carry black text on a dark card. The label sits on top in near-black, which reads at 5.9:1 on the itch red and around 9:1 on the other two."
+      },
+      "states": {
+        "label": "States"
+      },
+      "overlays": {
+        "label": "Shadows and overlays",
+        "help": "The rgb(0 0 0 / 0.5) ones are see-through blacks. The last number is how solid it is, from 0 (invisible) to 1 (fully opaque)."
+      }
+    },
+    "colors": {
+      "bg": {
+        "group": "page",
+        "label": "Page background",
+        "value": "#151515",
+        "help": "Behind everything. Also the color of the browser's own bar on a phone."
+      },
+      "txt": {
+        "group": "page",
+        "label": "Text",
+        "value": "#dddddd",
+        "help": "Body text, headings, and most icons."
+      },
+      "muted": {
+        "group": "page",
+        "label": "Quiet text",
+        "value": "#969696",
+        "help": "Quieter text: dates, captions, labels above the tags."
+      },
+      "highlight": {
+        "group": "page",
+        "label": "Highlighted text",
+        "value": "#f8d05c",
+        "help": "Bold text in a game's write-up, used to pick out the key facts. A game can set its own with `highlight` in its front matter. This default reads at 12.3:1 on the page background."
+      },
+      "raised": {
+        "group": "cards",
+        "label": "Card body",
+        "value": "#1d1d1d",
+        "help": "A portfolio card's body. Slightly lighter than the page so it reads as a panel."
+      },
+      "raisedDark": {
+        "group": "cards",
+        "label": "Card top",
+        "value": "#191919",
+        "help": "The top of a card, the part you click to open the game: art, name, blurb, roles. A shade darker than the card body, so the clickable part reads as one block apart from the buttons and details under it."
+      },
+      "border": {
+        "group": "cards",
+        "label": "Card border",
+        "value": "#333333",
+        "help": "The hairline around a card, and the rules above and below the numbers strip."
+      },
+      "well": {
+        "group": "cards",
+        "label": "Image placeholder",
+        "value": "#101010",
+        "help": "Behind a card's artwork while the image is still loading."
+      },
+      "surface": {
+        "group": "buttons",
+        "label": "Button fill",
+        "value": "#181b1e",
+        "help": "Filled buttons, and the footer bar."
+      },
+      "onSurface": {
+        "group": "buttons",
+        "label": "Button text",
+        "value": "#ffffff",
+        "help": "Text sitting on top of the button fill."
+      },
+      "accent": {
+        "group": "buttons",
+        "label": "Button hover",
+        "value": "#f1f3f4",
+        "help": "The pale fill a button flips to when you point at it."
+      },
+      "rule": {
+        "group": "buttons",
+        "label": "Star rule",
+        "value": "#dddddd",
+        "help": "The decorative star rule under each section heading."
+      },
+      "design": {
+        "group": "disciplines",
+        "label": "Design",
+        "value": "#78a9ff",
+        "help": "Design tags: level design, systems design, narrative design."
+      },
+      "programming": {
+        "group": "disciplines",
+        "label": "Programming",
+        "value": "#42be65",
+        "help": "Programming tags: gameplay, AI, UI, network."
+      },
+      "art": {
+        "group": "disciplines",
+        "label": "Art",
+        "value": "#be95ff",
+        "help": "Art tags: 2D, 3D, art direction."
+      },
+      "audio": {
+        "group": "disciplines",
+        "label": "Audio",
+        "value": "#ff832b",
+        "help": "Audio tags: editing, implementation, sound design."
+      },
+      "production": {
+        "group": "disciplines",
+        "label": "Production",
+        "value": "#08bdba",
+        "help": "Production tags: project management, QA, localization."
+      },
+      "itch": {
+        "group": "stores",
+        "label": "itch.io",
+        "value": "#fa5c5c",
+        "help": "itch.io's red."
+      },
+      "steam": {
+        "group": "stores",
+        "label": "Steam",
+        "value": "#66c0f4",
+        "help": "Steam's light blue, the one from its own dark interface."
+      },
+      "googlePlay": {
+        "group": "stores",
+        "label": "Google Play",
+        "value": "#3ddc84",
+        "help": "Android's green, for the Google Play button."
+      },
+      "error": {
+        "group": "states",
+        "label": "Error",
+        "value": "#e74c3c",
+        "help": "A contact-form field filled in wrongly."
+      },
+      "backdrop": {
+        "group": "overlays",
+        "label": "Dialog backdrop",
+        "value": "rgb(0 0 0 / 0.5)",
+        "help": "Dims the page behind an open dialog."
+      },
+      "backdropDeep": {
+        "group": "overlays",
+        "label": "Question backdrop",
+        "value": "rgb(0 0 0 / 0.6)",
+        "help": "Dims it further behind the \"Close the game?\" question, which sits on top of one."
+      },
+      "inspectBackdrop": {
+        "group": "overlays",
+        "label": "Image viewer backdrop",
+        "value": "rgb(0 0 0 / 0.85)",
+        "help": "Behind an image opened for a closer look. Dark enough that the image is all there is."
+      },
+      "dropShadow": {
+        "group": "overlays",
+        "label": "Dialog shadow",
+        "value": "rgb(0 0 0 / 0.31)",
+        "help": "The drop shadow under a dialog."
+      },
+      "textShadow": {
+        "group": "overlays",
+        "label": "Banner text shadow",
+        "value": "rgb(0 0 0 / 0.6)",
+        "help": "Sits behind the name and titles on the banner, so they stay readable over video."
+      }
+    }
+  }
+}
