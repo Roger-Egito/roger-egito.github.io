@@ -113,6 +113,14 @@ test('a collector-era visitor with no time on any page is a bot', () => {
   assert.equal(after['real-later-unmeasured'].kind, 'real');
 });
 
+test('a visitor who ever came from my admin panel is me, switched or not', () => {
+  const panel = sessionsFrom(collectorEventCsv).find((s) => s.id === 'me-panel')!;
+  assert.equal(panel.kind, 'me');
+  assert.equal(panel.reason, 'Came from my own site: egito-admin.github.io');
+  // Its first visit came in direct, and still counts as mine.
+  assert.equal(panel.visits.length, 2);
+});
+
 test('the Umami era is spared the no-time rule: it never recorded leaving', () => {
   // A one-page Umami visit, never left as far as the export knows, still a person.
   assert.equal(kindOf('real-home'), 'real');

@@ -422,14 +422,21 @@ const describe = (session: Session) =>
 
 /**
  * The rules' verdict on one session. The collector's flag first, since it's what the
- * browser or the collector knew rather than a guess. Then my devices, for Umami's
- * visits only. Then the bot rules: a visitor with no time on any page, and the ones
- * that still catch a bot with an ordinary browser and screen, in either era. Then real
- * visitor.
+ * browser or the collector knew rather than a guess. Then arriving from a site only I
+ * use, like my admin panel. Then my devices, for Umami's visits only. Then the bot
+ * rules: a visitor with no time on any page, and the ones that still catch a bot with
+ * an ordinary browser and screen, in either era. Then real visitor.
  */
 export function classify(session: Session, config: ReportConfig): Verdict {
   const flagged = session.flag ? flags[session.flag] : undefined;
   if (flagged) return flagged;
+
+  // Any event will do, not just the first: a visit's referrer is on its own first page
+  // view, and a person can come back from the panel on a later visit.
+  const panel = session.events
+    .map((event) => event.referrerDomain && host(event.referrerDomain))
+    .find((domain) => domain && config.meReferrers.some((name) => domain === name || domain.endsWith(`.${name}`)));
+  if (panel) return { kind: 'me', reason: `Came from my own site: ${panel}` };
 
   const umamiEra = session.start < new Date(config.collectorSince);
   const mine = umamiEra ? config.me.find((rule) => matchesDevice(session, rule)) : undefined;

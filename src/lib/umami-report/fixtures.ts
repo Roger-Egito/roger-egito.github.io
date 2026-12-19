@@ -140,6 +140,12 @@ export const collectorRows: Row[] = [
   // unknown rather than 0s.
   ...visited('real-later-unmeasured', device.lisbon, '2026-11-25 10:00:00', '2026-11-25 10:03:00', '/'),
   view('real-later-unmeasured', device.lisbon, '2026-11-26 10:00:00', '/about/', { visit_id: 'real-later-unmeasured-visit-2' }),
+  // Me on a browser never switched with ?no-track, opening the site from my admin panel
+  // on the second visit, the first having come in direct. Me for the whole person.
+  ...visited('me-panel', device.recruiter, '2026-11-27 09:00:00', '2026-11-27 09:01:00', '/'),
+  ...visited('me-panel', device.recruiter, '2026-11-28 09:00:00', '2026-11-28 09:05:00', '/games/hotel-77/', {
+    visit_id: 'me-panel-visit-2', referrer_domain: 'egito-admin.github.io',
+  }),
 ];
 
 export const collectorEventCsv = csvOf(collectorRows);

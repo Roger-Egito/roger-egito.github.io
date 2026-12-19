@@ -38,6 +38,12 @@ export interface ReportConfig {
    * before the bot rules, so a match here is never called a bot.
    */
   me: DeviceRule[];
+  /**
+   * Sites only I open the portfolio from, like my admin panel. A visitor who ever
+   * arrived from one is me, in any era, whatever the device or the ?no-track switch
+   * say. Matched as the referrer's host or any host under it.
+   */
+  meReferrers: string[];
   bots: {
     /**
      * A visit from a datacenter is a bot when it also stayed this short and came with
@@ -76,6 +82,9 @@ export const reportConfig: ReportConfig = {
   // The day the collector went live (commit e8e49af). Umami's last visit is Nov 18,
   // the collector's first is Nov 22, so the boundary falls between them.
   collectorSince: '2026-11-22T00:00:00-03:00',
+
+  // My admin panel. It opens the site in whatever browser I'm using, switched or not.
+  meReferrers: ['egito-admin.github.io'],
 
   me: [
     {
