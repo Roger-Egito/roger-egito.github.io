@@ -13,6 +13,8 @@
  * Messages, all { type, ... }:
  *   site -> panel  site:hello    a page loaded in the frame (path)
  *                  site:edit    the pencil on a game (slug) or on site text (field)
+ *                  site:open    a link to a game's post (slug). The panel shows the post with
+ *                               its saved changes, which the site's own dialog can't have
  *                  site:delete  the delete button on a game (slug)
  *                  site:reorder a card dropped somewhere else (order: every slug)
  *   panel -> site  panel:state  what to show (see State)
@@ -38,6 +40,8 @@ interface State {
   order?: string[];
   /** Which controls this person's role may use. */
   can?: { games: boolean; site: boolean };
+  /** What to outline as changed, for the panel's before and after screen, in that side's color. */
+  changed?: { fields?: string[]; games?: string[]; tone: 'gone' | 'new' };
 }
 
 let panel: string | null = null;
@@ -114,6 +118,15 @@ function apply(state: State) {
     }
   }
   applyGames(state);
+  for (const marked of document.querySelectorAll('[data-panel-changed]')) marked.removeAttribute('data-panel-changed');
+  const tone = state.changed?.tone === 'gone' ? 'gone' : 'new';
+  for (const field of state.changed?.fields ?? []) {
+    for (const element of document.querySelectorAll(`[data-edit-site="${CSS.escape(field)}"]`)) element.setAttribute('data-panel-changed', tone);
+  }
+  for (const slug of state.changed?.games ?? []) {
+    const card = cards().find((each) => each.dataset.editGame === slug);
+    if (card) itemOf(card).setAttribute('data-panel-changed', tone);
+  }
   root.toggleAttribute('data-panel-games', Boolean(state.can?.games));
   root.toggleAttribute('data-panel-site', Boolean(state.can?.site));
 }
@@ -169,6 +182,33 @@ function addControls() {
   }
 }
 
+/** The game a link leads to: a card's, or any link to /games/<slug>/. */
+function gameOfLink(link: HTMLAnchorElement): string | null {
+  if (link.dataset.game) return link.dataset.game;
+  const url = new URL(link.href, location.href);
+  return url.origin === location.origin ? (/^\/games\/([a-z0-9-]+)\/?$/.exec(url.pathname)?.[1] ?? null) : null;
+}
+
+/**
+ * A click on a game opens it in the panel instead of the site's dialog or page, which
+ * only have the post as it was built. Listening on the window in the capture phase runs
+ * before the site's own handler on the document (modal.ts), which then never sees it.
+ */
+function wireOpening() {
+  window.addEventListener(
+    'click',
+    (event) => {
+      const link = (event.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>('a[href]');
+      const slug = link && gameOfLink(link);
+      if (!slug || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      send({ type: 'site:open', slug });
+    },
+    true,
+  );
+}
+
 function wireDragging() {
   let dragged: HTMLElement | null = null;
   document.addEventListener('dragstart', (event) => {
@@ -219,6 +259,8 @@ function addStyles() {
     [data-new-game] { outline: 2px dashed #78a9ff; outline-offset: 4px; }
     .panel-pencil { display: none; margin-left: 8px; width: 26px; height: 26px; font-size: 13px; vertical-align: middle; }
     html[data-panel-site] .panel-pencil { display: inline-block; }
+    [data-panel-changed] { outline: 3px solid #42be65; outline-offset: 4px; border-radius: 6px; }
+    [data-panel-changed="gone"] { outline-color: #ff6b6b; }
   `;
   document.head.append(style);
 }
@@ -229,6 +271,7 @@ function activate(origin: string) {
   addStyles();
   addControls();
   wireDragging();
+  wireOpening();
 }
 
 if (window.parent !== window) {
