@@ -1,0 +1,64 @@
+/*
+ * The reset and base typography every page starts from. Its own file, out of
+ * global.css, so src/pages/article.css.ts can hand it to the admin panel's preview,
+ * which draws a game's page from these same rules.
+ *
+ * :host is the panel's part: it draws the top of a game's page in a shadow root, which
+ * has no body, so the host takes the body's place. On the site it matches nothing.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+:host {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-txt);
+  font-family: var(--font-body), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--color-txt);
+  font-family: var(--font-heading), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 10px;
+  font-size: var(--text-body);
+}
+
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: var(--color-txt);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-txt);
+  outline-offset: 3px;
+}
