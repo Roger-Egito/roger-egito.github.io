@@ -3,9 +3,9 @@ import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 import { rolesOf } from '../config/tags';
 import StarRule from './StarRule.astro';
-import { getCollection } from 'astro:content';
 import { site, plainText } from '../config/site';
-import { heroClips, heroTiers } from '../config/hero';
+import { heroTiers } from '../config/hero';
+import { heroGames } from '../lib/games';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 // Same idea as Icon.astro: the file comes from a package and is inlined at build time,
@@ -21,8 +21,9 @@ interface Props {
 
 const { role } = Astro.props;
 
-// The hero's own clips, separate from the card previews: src/config/hero.ts says which
-// games play here, and `npm run hero:encode` writes every clip at every quality tier.
+// The hero's own clips, separate from the card previews: src/content/games/hero.json says
+// which games play here, src/config/hero.ts which part of which video each one plays,
+// and `npm run hero:encode` writes every clip at every quality tier.
 // The page carries all the tiers, and hero-quality.ts picks one per clip in the browser.
 const encoded = import.meta.glob<string>('../assets/hero/*.mp4', {
   eager: true,
@@ -32,15 +33,14 @@ const encoded = import.meta.glob<string>('../assets/hero/*.mp4', {
 
 // Each clip carries what the hero has to say and do while it's up: the line of credit
 // under the name, and which game a click on the footage should open.
-const games = await getCollection('games');
-
-const clips = Object.keys(heroClips).map((slug) => {
+const clips = (await heroGames()).map((game) => {
+  const slug = game.id;
   const sources = heroTiers.map(({ height, kbps }) => {
     const src = encoded[`../assets/hero/${slug}-${height}.mp4`];
     if (!src) {
       throw new Error(
-        `The hero has no ${height}p file for "${slug}". Run \`npm run hero:encode\` after ` +
-          'changing src/config/hero.ts.'
+        `The hero has no ${height}p file for "${slug}". Give it a clip in src/config/hero.ts ` +
+          'and run `npm run hero:encode`, or take it out of src/content/games/hero.json.'
       );
     }
     // The file size lets the browser time the download, which is how it measures the
@@ -49,10 +49,8 @@ const clips = Object.keys(heroClips).map((slug) => {
     return { height, kbps, src, bytes };
   });
 
-  const game = games.find((entry) => entry.id === slug);
   // Always "<roles> for <game>".
-  const roles = rolesOf(game?.data ?? { tags: [] });
-  return { slug, sources, credit: `${roles} for ${plainText(game?.data.title ?? slug)}` };
+  return { slug, sources, credit: `${rolesOf(game.data)} for ${plainText(game.data.title)}` };
 });
 ---
 
@@ -61,7 +59,9 @@ const clips = Object.keys(heroClips).map((slug) => {
   import '../scripts/tips';
 </script>
 
-<header class="hero">
+{/* data-edit-site here and below: the admin panel's pencils (scripts/panel-bridge.ts).
+    data-edit-corner puts the pencil in the corner instead of after the content. */}
+<header class="hero" data-edit-site="banner" data-edit-corner>
   {/* Decorative: the clips are the portfolio's own footage, shown again below with
       names attached, so there's nothing here for a screen reader to announce. */}
   <div
@@ -122,7 +122,9 @@ const clips = Object.keys(heroClips).map((slug) => {
       {/* Replaced with the credit for whichever game is playing, as soon as the reel
           knows which that is. The slogan is what's left if the reel never runs, since no
           clips means no game to credit. */}
-      <p class="profession" data-hero-credit>{site.slogan}</p>
+      {/* The text sits in its own span so the panel's pencil, beside it, survives the
+          reel rewriting the text on every clip. */}
+      <p class="profession" data-hero-credit data-edit-site="hero"><span data-credit-text>{site.slogan}</span></p>
 
       <SocialLinks class="header-social" tips role={role} />
     </div>

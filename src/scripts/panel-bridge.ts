@@ -2,7 +2,7 @@
  * The admin panel's view of the site. The panel shows these real pages in a frame as a
  * mock of the draft, and this script is how it reaches into them: it lays the panel's
  * unpublished changes over the page (colors, site text, game order, cards) and adds the
- * editing controls (drag to reorder, edit, delete).
+ * editing controls (drag to reorder, edit, delete, a card to add a game, pencils).
  *
  * It does nothing on its own. It wakes only inside a frame, and only for messages from
  * the panel's own origins (PANEL_ORIGINS), since anyone can frame a public page. Every
@@ -12,7 +12,9 @@
  *
  * Messages, all { type, ... }:
  *   site -> panel  site:hello    a page loaded in the frame (path)
- *                  site:edit    the pencil on a game (slug) or on site text (field)
+ *                  site:edit    the pencil on a game (slug) or on a part of the site (field,
+ *                               the element's data-edit-site)
+ *                  site:new     the card that adds a game
  *                  site:open    a link to a game's post (slug). The panel shows the post with
  *                               its saved changes, which the site's own dialog can't have
  *                  site:delete  the delete button on a game (slug)
@@ -58,6 +60,30 @@ function setLines(element: Element, text: string) {
 const grid = () => document.querySelector<HTMLElement>('[data-portfolio-grid]');
 const cards = () => [...document.querySelectorAll<HTMLElement>('[data-edit-game]')];
 const itemOf = (card: HTMLElement) => card.closest('li') as HTMLElement;
+/** The list item of a game's card under an element, or null. */
+const gameItemOf = (element: Element | null) => {
+  const item = element?.closest?.('li');
+  return item?.querySelector('[data-edit-game]') ? (item as HTMLElement) : null;
+};
+
+/** The card at the end of the grid that adds a game. */
+function addCard(): HTMLElement {
+  let item = document.querySelector<HTMLElement>('li[data-panel-add]');
+  if (!item) {
+    item = document.createElement('li');
+    item.dataset.panelAdd = '';
+    // The grid's own rules are scoped to its items by Astro's data-astro-cid attribute.
+    const sample = cards()[0] && itemOf(cards()[0]);
+    for (const attribute of sample?.attributes ?? []) if (attribute.name.startsWith('data-astro-cid')) item.setAttribute(attribute.name, attribute.value);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'panel-add';
+    button.textContent = '+ New game';
+    button.addEventListener('click', () => send({ type: 'site:new' }));
+    item.append(button);
+  }
+  return item;
+}
 
 /** A card for a game that has none yet: a copy of the first, stripped to cover, name and line. */
 function newCard(slug: string): HTMLElement | null {
@@ -87,6 +113,8 @@ function applyGames(state: State) {
       if (card && list) list.append(itemOf(card));
     }
     for (const card of cards()) itemOf(card).toggleAttribute('data-deleted', !order.includes(card.dataset.editGame!));
+    if (list && state.can?.games) list.append(addCard());
+    else document.querySelector('li[data-panel-add]')?.remove();
   }
   for (const [slug, game] of Object.entries(state.games ?? {})) {
     const card = cards().find((each) => each.dataset.editGame === slug);
@@ -159,19 +187,19 @@ function addControls() {
     );
     card.append(tools);
 
-    // Hold and drag a card to move it. The links and pictures inside it would otherwise
-    // be dragged on their own, as a link or a file.
-    const item = itemOf(card);
-    item.draggable = true;
-    for (const inner of item.querySelectorAll<HTMLElement>('a, img')) inner.draggable = false;
+    // Dragging is wireDragging's. The links and pictures inside a card would otherwise
+    // be dragged on their own by the browser, as a link or a file.
+    for (const inner of itemOf(card).querySelectorAll<HTMLElement>('a, img')) inner.draggable = false;
   }
   for (const element of document.querySelectorAll<HTMLElement>('[data-edit-site]')) {
-    if (element.querySelector('.panel-pencil')) continue;
+    // Its own pencil only: the social links hold the CV's.
+    if (element.querySelector(':scope > .panel-pencil')) continue;
+    const field = element.dataset.editSite!;
     const pencil = document.createElement('button');
     pencil.type = 'button';
-    pencil.className = 'panel-pencil';
+    pencil.className = field === 'hero' ? 'panel-pencil for-games' : 'panel-pencil';
     pencil.textContent = '✎';
-    pencil.title = 'Edit the site text';
+    pencil.title = PENCIL_TITLES[field] ?? 'Edit the site text';
     pencil.setAttribute('aria-label', pencil.title);
     pencil.addEventListener('click', (event) => {
       event.preventDefault();
@@ -181,6 +209,14 @@ function addControls() {
     element.append(pencil);
   }
 }
+
+/** What a pencil says, for the parts of the site that aren't text. The hero's games are any member's to pick, like the order. */
+const PENCIL_TITLES: Record<string, string> = {
+  banner: 'Change the header background',
+  hero: 'Choose the games in the hero',
+  social: 'Edit the links',
+  cvs: 'Replace the CVs',
+};
 
 /** The game a link leads to: a card's, or any link to /games/<slug>/. */
 function gameOfLink(link: HTMLAnchorElement): string | null {
@@ -209,34 +245,110 @@ function wireOpening() {
   );
 }
 
+/** How far a mouse moves with the button down before it's a drag rather than a click, in pixels. */
+const DRAG_DISTANCE = 6;
+/** How long a finger rests on a card before it picks the card up. Moving sooner scrolls the page, as usual. */
+const TOUCH_HOLD = 350;
+/** How close to the top or bottom of the window a dragged card scrolls the page, in pixels. Touch can't scroll while it drags. */
+const EDGE = 70;
+
+/**
+ * Moving cards, with pointer events, so a mouse, a pen and a finger all work. The card
+ * moves through the grid as it's dragged, and dropping it sends the new order.
+ */
 function wireDragging() {
+  let pressed: { item: HTMLElement; id: number; x: number; y: number; timer: number } | null = null;
   let dragged: HTMLElement | null = null;
-  document.addEventListener('dragstart', (event) => {
-    if (!document.documentElement.hasAttribute('data-panel-games')) return;
-    const item = (event.target as HTMLElement).closest?.('li');
-    if (!item?.querySelector('[data-edit-game]')) return;
-    dragged = item;
-    item.dataset.dragging = '';
-    event.dataTransfer?.setData('text/plain', '');
-  });
-  document.addEventListener('dragover', (event) => {
-    if (!dragged) return;
-    const over = (event.target as HTMLElement).closest?.('li');
-    if (!over || over === dragged || !over.querySelector('[data-edit-game]')) return;
-    event.preventDefault();
+  let pointerY = 0;
+  /** A drag ends with a click on whatever was under it, which mustn't open the game. */
+  let swallowClick = false;
+
+  const stopPress = () => {
+    if (pressed) window.clearTimeout(pressed.timer);
+    pressed = null;
+  };
+
+  const start = () => {
+    if (!pressed) return;
+    dragged = pressed.item;
+    dragged.dataset.dragging = '';
+    document.documentElement.dataset.panelDragging = '';
+    window.clearTimeout(pressed.timer);
+    requestAnimationFrame(edgeScroll);
+  };
+
+  const moveTo = (x: number, y: number) => {
+    const over = gameItemOf(document.elementFromPoint(x, y));
+    if (!dragged || !over || over === dragged) return;
     const box = over.getBoundingClientRect();
-    const after = event.clientY > box.top + box.height / 2 || (Math.abs(event.clientY - (box.top + box.height / 2)) < box.height / 4 && event.clientX > box.left + box.width / 2);
+    const after = y > box.top + box.height / 2 || (Math.abs(y - (box.top + box.height / 2)) < box.height / 4 && x > box.left + box.width / 2);
     over.parentElement?.insertBefore(dragged, after ? over.nextSibling : over);
-  });
-  document.addEventListener('drop', (event) => {
-    if (dragged) event.preventDefault();
-  });
-  document.addEventListener('dragend', () => {
+  };
+
+  const edgeScroll = () => {
+    if (!dragged) return;
+    if (pointerY < EDGE) window.scrollBy(0, -12);
+    else if (pointerY > window.innerHeight - EDGE) window.scrollBy(0, 12);
+    requestAnimationFrame(edgeScroll);
+  };
+
+  const finish = (cancelled: boolean) => {
+    stopPress();
     if (!dragged) return;
     delete dragged.dataset.dragging;
+    delete document.documentElement.dataset.panelDragging;
     dragged = null;
-    send({ type: 'site:reorder', order: shownOrder() });
+    swallowClick = true;
+    window.setTimeout(() => (swallowClick = false), 0);
+    if (!cancelled) send({ type: 'site:reorder', order: shownOrder() });
+  };
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!document.documentElement.hasAttribute('data-panel-games') || !event.isPrimary || event.button !== 0) return;
+    const item = gameItemOf(event.target as Element);
+    if (!item || (event.target as Element).closest('.panel-tools')) return;
+    stopPress();
+    pressed = { item, id: event.pointerId, x: event.clientX, y: event.clientY, timer: event.pointerType === 'touch' ? window.setTimeout(start, TOUCH_HOLD) : 0 };
+    pointerY = event.clientY;
   });
+  document.addEventListener('pointermove', (event) => {
+    if (!pressed || event.pointerId !== pressed.id) return;
+    pointerY = event.clientY;
+    if (dragged) return moveTo(event.clientX, event.clientY);
+    const distance = Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y);
+    // A finger that moves before the hold is up is scrolling, so it lets the card go.
+    if (event.pointerType === 'touch') {
+      if (distance > DRAG_DISTANCE) stopPress();
+    } else if (distance > DRAG_DISTANCE) start();
+  });
+  document.addEventListener('pointerup', (event) => {
+    if (pressed?.id === event.pointerId || dragged) finish(false);
+  });
+  document.addEventListener('pointercancel', () => finish(true));
+  // Once a card is held, the finger moves it instead of scrolling the page.
+  document.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!dragged) return;
+      event.preventDefault();
+      const touch = event.touches[0];
+      if (touch) moveTo(touch.clientX, touch.clientY);
+    },
+    { passive: false },
+  );
+  // A long press would otherwise open the phone's menu for the picture or link.
+  document.addEventListener('contextmenu', (event) => {
+    if (pressed || dragged) event.preventDefault();
+  });
+  window.addEventListener(
+    'click',
+    (event) => {
+      if (!swallowClick) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
 }
 
 /** The look of everything this script adds, and the DRAFT mark behind the page. */
@@ -251,14 +363,20 @@ function addStyles() {
     li[data-deleted] { display: none !important; }
     .panel-tools { display: none; position: absolute; top: 8px; right: 8px; z-index: 5; gap: 6px; }
     html[data-panel-games] .panel-tools { display: flex; }
-    html[data-panel-games] li:has([data-edit-game]) { cursor: grab; }
+    html[data-panel-games] li:has([data-edit-game]) { cursor: grab; -webkit-touch-callout: none; }
+    html[data-panel-dragging], html[data-panel-dragging] * { cursor: grabbing !important; user-select: none; }
+    li[data-dragging] { pointer-events: none; }
+    li[data-panel-add] { display: flex; }
+    .panel-add { flex: 1; min-height: 12rem; border: 2px dashed #78a9ff; border-radius: 12px; background: rgb(120 169 255 / 0.06); color: #cfe0ff; font: 600 1.1rem system-ui, sans-serif; cursor: pointer; }
+    .panel-add:hover { background: rgb(120 169 255 / 0.16); }
     .panel-tools button, .panel-pencil { width: 32px; height: 32px; border: 1px solid #78a9ff; border-radius: 6px; background: rgb(18 18 18 / 0.85); color: #cfe0ff; font: 16px/1 system-ui, sans-serif; cursor: pointer; }
     .panel-tools button:hover, .panel-pencil:hover { background: #78a9ff; color: #0b1a33; }
     li[data-dragging] { opacity: 0.4; }
     [data-edit-game] { position: relative; }
     [data-new-game] { outline: 2px dashed #78a9ff; outline-offset: 4px; }
     .panel-pencil { display: none; margin-left: 8px; width: 26px; height: 26px; font-size: 13px; vertical-align: middle; }
-    html[data-panel-site] .panel-pencil { display: inline-block; }
+    html[data-panel-site] .panel-pencil, html[data-panel-games] .panel-pencil.for-games { display: inline-block; }
+    [data-edit-corner] > .panel-pencil { position: absolute; top: 5rem; right: 1rem; z-index: 5; width: 32px; height: 32px; font-size: 16px; }
     [data-panel-changed] { outline: 3px solid #42be65; outline-offset: 4px; border-radius: 6px; }
     [data-panel-changed="gone"] { outline-color: #ff6b6b; }
   `;

@@ -1,11 +1,13 @@
 /**
- * The clips that play behind the hero, and the quality tiers each one comes in.
+ * The clips the hero can play, and the quality tiers each one comes in. Which games
+ * actually play is src/content/games/hero.json, which the admin panel edits: a game can
+ * go in there once it has a clip here, encoded.
  *
  * Swapping a clip: point its entry at the new file, then run
  *
  *     npm run hero:encode
  *
- * which writes every tier to src/assets/hero/. The build fails if a clip listed here is
+ * which writes every tier to src/assets/hero/. The build fails if a game in hero.json is
  * missing a tier, so a forgotten encode can't ship as a blank hero.
  *
  * This file is also imported by scripts/encode-hero.mjs, which runs it straight
@@ -51,8 +53,7 @@ export const heroSourceFolder = '../videos-to-convert';
  * whose good part ends right before a cut can hold its last frame through the fade
  * instead of fading out over whatever comes after the cut.
  *
- * A game left out of this list simply doesn't appear in the hero. Its card is
- * unaffected.
+ * A game left out of this list can't appear in the hero. Its card is unaffected.
  */
 export const heroClips: Record<
   string,

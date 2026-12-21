@@ -140,7 +140,7 @@ function run(reel: HTMLElement) {
   let generation = 0; // bumped per command, so a superseded one bows out
   let onScreen = false;
 
-  const credit = document.querySelector<HTMLElement>('[data-hero-credit]');
+  const credit = document.querySelector<HTMLElement>('[data-hero-credit] [data-credit-text]');
 
   /** Everything that has to follow the clip on screen. */
   const announce = (clip: Clip) => {
