@@ -1,0 +1,186 @@
+---
+// The privacy notice, /privacy/: what the visit counter records and why, as Brazil's
+// data protection law (LGPD) asks of anyone collecting personal data.
+//
+// Every claim here describes the code as it is. Change one of these and this page has
+// to change with it: the tracker (src/scripts/tracker.ts), the collector
+// (collector/src, collector/schema.sql), or what the game pages embed
+// (GameDetails.astro). Then bump `updated`.
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import StarRule from '../components/StarRule.astro';
+import Footer from '../components/Footer.astro';
+import { site, pageTitle } from '../config/site';
+
+const updated = 'December 21, 2026';
+const counter = new URL(site.analytics.collector).hostname;
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Privacy')}`;
+---
+
+<Base
+  title={pageTitle('Privacy')}
+  description="What this site records about your visit, why, and what you can do about it."
+>
+  <main class="container">
+    <Crumb />
+
+    <article class="panel">
+      <h1 class="section-heading">Privacy</h1>
+      <StarRule />
+
+      <div class="notice">
+        <p>
+          This page explains what this site records about your visit, why, and what you can do
+          about it. It follows Brazil's data protection law, the LGPD (Lei nº 13.709/2018).
+        </p>
+        <p class="updated">Last updated {updated}.</p>
+
+        <h2>Who is responsible</h2>
+        <p>
+          I am. {site.author}, a game developer and designer from Brazil, is the controller of
+          the data described here. For anything about it, write to <a href={mail}>{site.email}</a>.
+        </p>
+
+        <h2>What I record</h2>
+        <p>
+          A small script on this site sends my own visit counter a note each time you open a page,
+          click one of the links I count (a store page or my CV, for example), or leave a page and
+          come back to it. With each note I keep:
+        </p>
+        <ul>
+          <li>
+            The page's address and title, the site that sent you here (only its domain, not the
+            full link), and any campaign tags in the link, like <code>utm_source</code>.
+          </li>
+          <li>
+            Your browser, operating system and type of device. These are read from what your
+            browser says about itself, which isn't kept.
+          </li>
+          <li>Your screen size, your language and the time zone your device is set to.</li>
+          <li>
+            Your approximate location (country, region and city), its time zone, and the company
+            that runs your internet connection, as Cloudflare works them out from your IP address.
+          </li>
+          <li>The time of each note.</li>
+        </ul>
+        <p>
+          To tell visits apart without cookies, the counter combines your IP address and browser
+          with a secret and the current month, and keeps only a one-way code made from them. The
+          code changes every month, and it can't be turned back into your IP address.
+        </p>
+
+        <h2>What I don't record</h2>
+        <ul>
+          <li>Your IP address is never stored.</li>
+          <li>No cookies, and nothing is saved on your device.</li>
+          <li>No name, email or account. There are no forms or logins for visitors.</li>
+          <li>
+            Nothing is sold, shared for advertising, or used to follow you on other sites.
+          </li>
+        </ul>
+
+        <h2>Why, and on what legal basis</h2>
+        <p>
+          I use this to understand which of my work interests people, where visitors come from,
+          and how that changes over the years, so I can improve the portfolio. The legal basis is
+          my legitimate interest (LGPD, art. 7, IX), and I keep it to what answers those questions.
+        </p>
+
+        <h2>How long I keep it</h2>
+        <p>
+          With no set end date, since comparing interest in my portfolio across years is part of
+          the purpose. If you want your data deleted, ask me and I'll remove it.
+        </p>
+
+        <h2>Where it's stored and who can read it</h2>
+        <ul>
+          <li>
+            The visit counter runs on Cloudflare, which stores its data on servers in the United
+            States. That makes it an international transfer of data (LGPD, art. 33).
+          </li>
+          <li>
+            GitHub Pages hosts the site itself. Like any web host, it receives your IP address
+            when your browser loads a page, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's own privacy statement</a>.
+          </li>
+          <li>
+            Only I can read the visit data, through a page that needs a key and a browser I
+            approved by email.
+          </li>
+        </ul>
+
+        <h2>Content from other sites</h2>
+        <p>
+          Some pages show content from other companies: game trailers from YouTube, store widgets
+          from itch.io and Steam, and games that run from itch.io. That content loads from their
+          servers, which see your IP address and may set their own cookies, under their own
+          privacy policies. Trailers and widgets load as the page or game showing them opens, and
+          a game only loads when you press Play.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          Under the LGPD (art. 18), you can ask me to confirm whether I hold data about you, to
+          see it, correct it or delete it, to know who it's shared with, and you can object to
+          this use of it. Write to <a href={mail}>{site.email}</a>. Since I don't know who you
+          are, I may ask for details that help me find your visits, like when you visited and from
+          which browser. You can also file a complaint with Brazil's data protection authority, the <a href="https://www.gov.br/anpd/" target="_blank" rel="noopener">ANPD</a>.
+        </p>
+        <p>
+          If you'd rather not be counted at all, block <code>{counter}</code> in your browser or
+          content blocker. The site works the same without it.
+        </p>
+
+        <h2>Changes</h2>
+        <p>If any of this changes, I'll update this page and the date at the top.</p>
+      </div>
+
+      <a class="btn" href="/#portfolio">Back to Portfolio</a>
+    </article>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  main {
+    padding: 30px 0 60px;
+  }
+
+  /* The same card border as the About page and the game pages. */
+  article {
+    border: 2px groove var(--color-txt);
+    border-radius: 25px;
+  }
+
+  /* .panel centers everything, which suits a heading and a button but not several
+     paragraphs of reading, so the notice itself sits left-aligned. */
+  .notice {
+    max-width: 44em;
+    margin: 0 auto 2em;
+    text-align: left;
+  }
+
+  .notice h2 {
+    margin: 1.6em 0 0.5em;
+    font-size: 1.35em;
+  }
+
+  .notice ul {
+    margin: 0 0 10px;
+    padding-left: 1.3em;
+  }
+
+  .notice li {
+    margin-bottom: 0.4em;
+    font-size: var(--text-body);
+  }
+
+  .updated {
+    color: var(--color-muted);
+  }
+
+  .notice code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+</style>
