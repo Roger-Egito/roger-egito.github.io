@@ -9,7 +9,7 @@
  * least one game would come back when you pick it.
  */
 import type { CollectionEntry } from 'astro:content';
-import { categories, resolve, tagsIn, type CategoryId, type TagId } from './tags';
+import { categories, resolve, stores, tagsIn, type CategoryId, type TagId } from './tags';
 import { roleIds, roleLenses, rolesFor } from './roles';
 
 type GameData = CollectionEntry<'games'>['data'];
@@ -26,7 +26,10 @@ export const derivedFilters: Record<string, { label: string; category: CategoryI
 };
 
 /** The stores. A game on any of them is out in the world. */
-const storeTags = ['steam', 'itch', 'google play'];
+const storeTags: readonly string[] = stores.map((store) => store.tag);
+
+/** The tags the Status menu offers, besides Released. The menu gives Playable its own wording. */
+export const statusTags = ['in development', 'private', 'playable'] as const satisfies readonly TagId[];
 
 /**
  * Every filter id a game answers to: its own tags, plus Released when it's on a store,
@@ -116,9 +119,7 @@ export const buildMenus = (games: CollectionEntry<'games'>[]): FilterMenu[] => {
 
   const status: FilterOption[] = [
     { id: 'released', ...describeFilter('released') },
-    { id: 'in development', label: 'In Development', category: 'platform' as CategoryId },
-    { id: 'private', label: 'Private', category: 'platform' as CategoryId },
-    { id: 'playable', label: 'Playable Here', category: 'feature' as CategoryId },
+    ...statusTags.map((id) => ({ id, ...describeFilter(id), ...(id === 'playable' && { label: 'Playable Here' }) })),
   ]
     .map((option) => ({ ...option, count: counts.get(option.id) ?? 0 }))
     .filter((option) => option.count > 0);

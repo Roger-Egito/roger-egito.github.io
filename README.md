@@ -23,7 +23,7 @@ npm run check      # type-checks only
 | Colors, type, spacing | `src/styles/tokens.css` |
 | Name, slogan, social links, CV link | `src/config/site.ts` |
 | A game's details | `src/content/games/<slug>.mdx` |
-| Which tags exist, and their icons | `src/config/tags.ts` |
+| Which tags exist, and their icons | `src/config/tags.json`, or the admin panel's Tags page |
 | About text | `src/components/AboutCopy.astro` |
 | Shared CSS (reset, buttons, layout) | `src/styles/global.css` |
 
@@ -79,59 +79,38 @@ metrics:
 A game with a `game:` embed also gets a "Playable right here on the portfolio" strip on
 its card. There is no field to set for it.
 
-Every tag must be registered in `src/config/tags.ts`, or the build fails with the file,
+Every tag must be registered in `src/config/tags.json`, or the build fails with the file,
 the tag and the valid alternatives:
 
 ```
 [InvalidContentEntryDataError] games → destrua data does not match collection schema.
-  tags.0: unknown tag "game desiner". Add it to src/config/tags.ts, or use one of: …
+  tags.0: unknown tag "game desiner". Add it to src/config/tags.json, or use one of: …
 ```
 
 This way a typo stops the build instead of shipping a tag that matches no filter.
 
-Tags are written in lowercase because the same words appear in lowercase in the hero
-credit ("game designer and game developer for Cursed Blight"). Displayed labels are
-title cased automatically. For names that title casing gets wrong, a tag sets its own
-`label`, like `qa` → "QA" or `yougo` → "YouGo Games".
+A game lists a tag by its id, in lowercase because the same words appear in lowercase in
+the hero credit ("game designer and game developer for Cursed Blight"). The page shows
+the tag's `label`, so renaming a tag means changing its label, and its id stays.
 
 #### The registry
 
-`src/config/tags.ts` holds three things:
+`src/config/tags.json` holds the tags, one per line. Each has a `category` and a `label`,
+and can have an `icon`, a `soleLabel` (roles only, how it reads after "Sole") and a `note`
+for whoever edits it. The site never shows a note, but this repo is public, so anyone can
+read it.
 
-- **`categories`**: the kinds of tag that exist. Each one sets its label in a game's
-  detail table and where it appears on a card, through two independent settings:
-  - `icons: 'left' | 'right' | 'none'`: whether its tags show as icons beside the date,
-    and on which side. Technologies sit on the right and clients on the left because of
-    this setting, not because of the markup.
-  - `chips: true | false`: whether its tags show in the row under the card's text.
+`src/config/tags.ts` holds what the site's code decides:
 
-  A category can use both, either or neither. Technologies use `icons: 'right'` and
-  `chips: true`, so they appear as an icon by the date and as a chip below. With
-  `chips: false` they would appear as icons only.
-
-  Turning `chips` off only removes a tag from the card's chip row. It still appears in
-  the game's detail table and still counts for filtering.
+- **`categories`**: the kinds of tag that exist, how each is labeled in a game's detail
+  table, and whether its tags show as icons beside a card's date (`icons`).
 - **`categoryOrder`**: the order categories appear in, left to right on a card and top
   to bottom in the detail table. Tags are sorted alphabetically *within* a category.
-- **`tags`**: the tags themselves. Each names its category, and can set a `label` and
-  an `icon`.
+- **`stores`**: the storefronts a game can link to.
 
-A new category is added to `categories`, then its id goes into `categoryOrder` where it
-should appear.
-
-The current categories:
-
-| Category | Icons | Chips | What it's for |
-| --- | --- | --- | --- |
-| `platform` | right | yes | Where it's published (`steam`, `itch`, `google play`), or `private` |
-| `role` | none | no | My role on the project. It has its own line on the card |
-| `genre` | none | yes | Horror, tactics, dungeon crawler |
-| `technology` | right | yes | Unity, Pygame. Shown in both places |
-| `client` | none | no | Spelled out beside the year |
-| `generic` | none | yes | Anything else worth flagging |
-
-`platform` and `technology` share the icon row beside the year, and `categoryOrder`
-puts platforms first.
+Some tags are needed by name, like the stores and the roles behind /designer/.
+`src/config/locked-tags.ts` lists them with the reason, and the build fails if one is
+missing.
 
 #### Icons
 

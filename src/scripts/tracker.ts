@@ -29,10 +29,10 @@
  * Sends nothing at all when the page isn't on the live site, so working on it locally
  * stays out of the data.
  */
-import { site } from '../config/site';
+import { collector, siteUrl } from '../config/addresses';
 
-const endpoint = site.analytics.collector ? `${site.analytics.collector}/e` : '';
-const liveHost = new URL(site.url).hostname;
+const endpoint = collector ? `${collector}/e` : '';
+const liveHost = new URL(siteUrl).hostname;
 
 function switched() {
   try {

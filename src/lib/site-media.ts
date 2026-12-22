@@ -43,12 +43,12 @@ export function siteMedia() {
     for (const [, path] of text.matchAll(/["'`}]\/([\w-]+\.(?:png|ico|svg|jpg|webp))["'`]/g)) media.add(`public/${path}`, name);
     for (const [, icon] of text.matchAll(/<Icon\s+name="([a-z0-9-]+)"/g)) icons.add(icon, name);
     // Lists that carry an icon per item, like the social links. The tags' are named below.
-    if (name === 'tags.ts') continue;
+    if (name === 'tags.json') continue;
     for (const [, icon] of text.matchAll(/["']?\bicon["']?:\s*["']([a-z0-9-]+)["']/g)) icons.add(icon, name);
   }
   // A tag's icon is a file when it has a dot, and a Font Awesome name when it doesn't.
   for (const id of Object.keys(tags) as TagId[]) {
-    const { icon } = tags[id] as { icon?: string };
+    const { icon } = tags[id];
     if (icon?.includes('.')) media.add(`src/assets/tags/${icon}`, `${labelOf(id)} tag`);
     else if (icon) icons.add(icon, `${labelOf(id)} tag`);
   }

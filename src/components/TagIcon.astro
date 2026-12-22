@@ -2,7 +2,7 @@
 /**
  * One tag's icon, wherever it came from.
  *
- * A tag in src/config/tags.ts can point `icon` at either any Font Awesome free name
+ * A tag in src/config/tags.json can point `icon` at either any Font Awesome free name
  * ('unity', 'network-wired'), or a file sitting in src/assets/tags/ ('ludomancer.svg').
  * Anything containing a dot is treated as a filename, which is why Font Awesome names
  * never have one.
@@ -45,7 +45,7 @@ const src = tag.iconIsFile ? files[`../assets/tags/${tag.icon}`] : undefined;
 if (tag.iconIsFile && !src) {
   throw new Error(
     `Tag "${tag.id}" points at src/assets/tags/${tag.icon}, which doesn't exist. ` +
-      `Add the file, or drop the icon from that tag in src/config/tags.ts.`
+      `Add the file, or drop the icon from that tag in src/config/tags.json.`
   );
 }
 ---

@@ -2,8 +2,9 @@
 //
 // The text an editor might change (name, slogan, bio, email, social links and the rest)
 // lives in site.json, so the admin panel can edit it as data. What stays here is what
-// only code changes: the site's address, the analytics collector and the CV link.
+// only code changes, like the CV link. The site's address is in addresses.ts.
 import type { IconName } from '../components/Icon.astro';
+import { siteUrl } from './addresses';
 import { labelOf, rolesOf, type TagId } from './tags';
 import { cvs } from './cvs';
 import info from './site.json';
@@ -42,20 +43,9 @@ export const siteFields: Record<keyof typeof info, { label: string; help: string
 
 export const site = {
   ...info,
-  url: 'https://roger-egito.github.io',
+  url: siteUrl,
   /** Languages I work in, as BCP 47 tags, for StructuredData's knowsLanguage. */
   languages: ['pt-BR', 'en'],
-
-  /**
-   * Visit counter: the site's own collector, a Cloudflare Worker in collector/. No
-   * cookies and nothing personal stored, so there's no consent banner to put up.
-   *
-   * collector: the Worker's address, with no slash at the end. Empty sends nothing.
-   * The numbers are read on the admin panel's Analytics page.
-   */
-  analytics: {
-    collector: 'https://portfolio-data.roger-egito.workers.dev',
-  },
 
   social: info.social satisfies Link[],
 
@@ -104,7 +94,7 @@ export const coverAlt = (data: { title: string; alt?: string }) => data.alt ?? `
  * the label is a short form, since an organization is matched by its name, and a more
  * specific schema.org type where one fits.
  */
-const organizations: Partial<Record<TagId, { name: string; type: string }>> = {
+const organizations: Partial<Record<string, { name: string; type: string }>> = {
   uff: { name: 'Universidade Federal Fluminense', type: 'CollegeOrUniversity' },
 };
 

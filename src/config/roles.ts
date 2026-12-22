@@ -12,7 +12,7 @@
  * checkWork() below makes sure that section is there to open.
  */
 import type { CollectionEntry } from 'astro:content';
-import { isTag, type TagId } from './tags';
+import type { TagId } from './tags';
 
 export interface RoleLens {
   /** The chip's text. Kept apart from the role tags' labels ("Game Designer"), so the two never read the same when both are on. */
@@ -57,14 +57,6 @@ export type RoleId = keyof typeof roleLenses;
 export const roleIds = Object.keys(roleLenses) as RoleId[];
 
 export const isRole = (value: string): value is RoleId => value in roleLenses;
-
-// A role id goes into the address bar as a filter (?f=designer), next to tag ids. One
-// that was also a tag would be two filters answering to the same name.
-for (const id of roleIds) {
-  if (isTag(id)) {
-    throw new Error(`The role "${id}" in src/config/roles.ts has the same name as a tag. Rename one of them.`);
-  }
-}
 
 /** The roles whose page a game appears on. */
 export const rolesFor = (tags: readonly string[]): RoleId[] =>

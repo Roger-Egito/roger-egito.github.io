@@ -1,19 +1,21 @@
 /**
- * Every tag a game is allowed to carry, and how each kind is presented.
+ * Every tag a game is allowed to carry, and how each kind is presented. The tags
+ * themselves are in tags.json, which the admin panel edits. The categories are here,
+ * since the site's code gives each one its own place and look.
  *
- * A game lists tags as plain lowercase strings in its front matter:
+ * A game lists tags by id, as plain lowercase strings in its front matter:
  *
  *     tags: [game designer, unity, ludomancer]
  *
- * Writing a tag that isn't registered here fails the build, naming the file and the
+ * Writing a tag that isn't registered fails the build, naming the file and the
  * offending tag (see the check in src/content.config.ts), so a typo stops the build
  * instead of shipping as a filter that matches nothing.
  *
- * Tags are written in lowercase because the same words appear in lowercase in the hero
- * credit ("game designer and game developer for Cursed Blight"). Everything on display
- * is title cased from here, except for names title casing gets wrong, which set
- * `label` themselves.
+ * Ids are written in lowercase because the same words appear in lowercase in the hero
+ * credit ("game designer and game developer for Cursed Blight"). An id never changes once
+ * a game uses it. What the page shows is the tag's `label`.
  */
+import registry from './tags.json';
 
 /** Where a category's icons sit, relative to the date on a portfolio card. */
 type IconSide = 'left' | 'right' | 'none';
@@ -38,12 +40,8 @@ export interface Category {
 
 export interface Tag {
   category: CategoryId;
-  /**
-   * Overrides the automatic Title Case. Only needed where Title Case gets it wrong:
-   * 'ui programming' would become "Ui Programming", 'rpg maker vx ace' would become
-   * "Rpg Maker Vx Ace".
-   */
-  label?: string;
+  /** What it reads as on the page. */
+  label: string;
   /**
    * Either any Font Awesome free name ('unity', 'network-wired', 'dice'), or a file
    * sitting in src/assets/tags/ ('ludomancer.svg'). Anything containing a dot is
@@ -60,6 +58,8 @@ export interface Tag {
    * Designer". Left off, the prefix goes on the normal label.
    */
   soleLabel?: string;
+  /** Why the tag is the way it is, for whoever edits it. The site never shows it. */
+  note?: string;
 }
 
 /* ---------------------------------------------------------------- categories --- */
@@ -124,189 +124,17 @@ export const categoryOrder: CategoryId[] = [
 
 /* ---------------------------------------------------------------------- tags --- */
 
-export const tags = {
-  // roles: job titles, the way a credits screen would list them. The activity behind
-  // a title lives in the responsibilities below, and a game lists both.
-  'game designer': { category: 'role', soleLabel: 'Designer' },
-  'game developer': { category: 'role' },
-  // Separate from "game developer" because that one reads as "made the game", which
-  // contradicts a team size above 1 once it's marked sole. "Programmer" can't.
-  programmer: { category: 'role' },
-  'level designer': { category: 'role' },
-  'solo developer': { category: 'role' },
-  'art director': { category: 'role' },
-  'english localizer': { category: 'role' },
-  // Not plain "writer": that's the /writer/ role page's id, and role ids share the
-  // ?f= filter with tags (roles.ts).
-  'game writer': { category: 'role', soleLabel: 'Writer' },
-  'project lead': { category: 'role' },
-  'quality assurance': { category: 'role' },
+export type TagId = keyof typeof registry;
 
-  // responsibilities. A database of everything I might have done, so most of these
-  // sit unused until a game needs one. Where two names meant the same thing, only
-  // one is kept: Testing over Quality Assurance, Gameplay Programming over Game
-  // Programming, Network Programming over Multiplayer Programming, Shader
-  // Programming and Technical Art over Shaders, and Creative Direction over Game
-  // Direction.
+export const tags = registry as Record<TagId, Tag>;
 
-  // design
-  'combat design': { category: 'design' },
-  'content design': { category: 'design' },
-  'economy design': { category: 'design' },
-  'encounter design': { category: 'design' },
-  'game design direction': { category: 'design' },
-  'interaction design': { category: 'design' },
-  'level design': { category: 'design' },
-  'mission design': { category: 'design' },
-  'monetization design': { category: 'design' },
-  'multiplayer design': { category: 'design' },
-  'narrative design': { category: 'design' },
-  'progression design': { category: 'design' },
-  'puzzle design': { category: 'design' },
-  'quest design': { category: 'design' },
-  'systems design': { category: 'design' },
-  'ui/ux design': { category: 'design', label: 'UI/UX Design' },
-
-  // design: writing
-  'dialogue writing': { category: 'design' },
-  // Just "Writing" because it sits under the Design heading, where a bare "Narrative"
-  // already means narrative design. The full name would read as a repeat.
-  'narrative writing': { category: 'design', label: 'Writing' },
-  'quest writing': { category: 'design' },
-  'script editing': { category: 'design' },
-  scriptwriting: { category: 'design' },
-  worldbuilding: { category: 'design' },
-
-  // programming
-  'ai programming': { category: 'programming', label: 'AI Programming' },
-  'game engine development': { category: 'programming' },
-  'gameplay programming': { category: 'programming' },
-  'graphics & rendering': { category: 'programming' },
-  'network programming': { category: 'programming' },
-  'physics programming': { category: 'programming' },
-  'porting & platform adaptation': { category: 'programming' },
-  'programming direction': { category: 'programming' },
-  'shader programming': { category: 'programming' },
-  'tools programming': { category: 'programming' },
-  'ui programming': { category: 'programming', label: 'UI Programming' },
-  'vfx programming': { category: 'programming', label: 'VFX Programming' },
-
-  // art
-  '2d art': { category: 'art', label: '2D Art' },
-  '3d art': { category: 'art', label: '3D Art' },
-  '3d modeling': { category: 'art', label: '3D Modeling' },
-  'art direction': { category: 'art' },
-  'character art': { category: 'art' },
-  'concept art': { category: 'art' },
-  'environment art': { category: 'art' },
-  'marketing art': { category: 'art' },
-  'material creation': { category: 'art' },
-  storyboarding: { category: 'art' },
-  'technical art': { category: 'art' },
-  'texture art': { category: 'art' },
-  'ui art': { category: 'art', label: 'UI Art' },
-  'vehicle art': { category: 'art' },
-  'vfx art': { category: 'art', label: 'VFX Art' },
-  'weapon art': { category: 'art' },
-
-  // audio
-  'audio editing': { category: 'audio' },
-  'audio implementation': { category: 'audio' },
-  'music editing': { category: 'audio' },
-  'sound design': { category: 'audio' },
-  'voice direction': { category: 'audio' },
-  'voice editing': { category: 'audio' },
-
-  // production: marketing
-  'trailer production': { category: 'production' },
-
-  // production
-  'creative direction': { category: 'production' },
-  'project management': { category: 'production' },
-  'release management': { category: 'production' },
-
-  // production: quality assurance
-  testing: { category: 'production' },
-
-  // production: localization
-  'english localization': { category: 'production' },
-  'portuguese localization': { category: 'production' },
-
-  // production: content
-  'livestream production': { category: 'production' },
-  'social media content': { category: 'production' },
-  'video content creation': { category: 'production' },
-
-  // programming: software engineering
-  'ai engineering': { category: 'programming', label: 'AI Engineering' },
-  'backend development': { category: 'programming' },
-  'cloud engineering': { category: 'programming' },
-  'data analytics': { category: 'programming' },
-  devops: { category: 'programming', label: 'DevOps' },
-  'frontend development': { category: 'programming' },
-  'full-stack development': { category: 'programming' },
-  'mobile development': { category: 'programming' },
-  'network engineering': { category: 'programming' },
-  'security engineering': { category: 'programming' },
-
-  // Genres, taken from the wording of each game's own description
-  horror: { category: 'genre' },
-  tactics: { category: 'genre' },
-  strategy: { category: 'genre' },
-  'dungeon crawler': { category: 'genre' },
-  stealth: { category: 'genre' },
-  platformer: { category: 'genre' },
-  merge: { category: 'genre' },
-  multiplayer: { category: 'genre' },
-  narrative: { category: 'genre' },
-  educational: { category: 'genre' },
-  vr: { category: 'genre', label: 'VR' },
-  survival: { category: 'genre' },
-  sandbox: { category: 'genre' },
-
-  // Platforms: where it's published, or that it isn't
-  steam: { category: 'platform', icon: 'steam' },
-  itch: { category: 'platform', label: 'itch.io', icon: 'itch-io' },
-  'google play': { category: 'platform', icon: 'google-play' },
-  private: { category: 'platform', icon: 'lock' },
-  // Still being made, so there's nothing to get yet, as opposed to finished but kept
-  // private.
-  'in development': { category: 'platform', icon: 'person-digging' },
-
-  // technologies
-  unity: { category: 'technology', icon: 'unity' },
-  python: { category: 'technology', icon: 'python' },
-  pygame: { category: 'technology' },
-  'rpg maker': { category: 'technology', label: 'RPG Maker VX Ace', icon: 'rpg-maker-vx-ace.png' },
-  netcode: { category: 'technology', label: 'Netcode for GameObjects', icon: 'network-wired' },
-  relay: { category: 'technology', label: 'Unity Relay' },
-  'xr interaction toolkit': { category: 'technology', label: 'XR Interaction Toolkit' },
-  fmod: { category: 'technology', label: 'FMOD' },
-  naninovel: { category: 'technology', icon: 'naninovel.svg' },
-
-  // Features: what this site offers for the game, rather than anything about the game
-  // itself. Only add this to an entry that actually carries a `game:` embed, since it's
-  // promising something the page has to deliver.
-  playable: {
-    category: 'feature',
-    label: 'Playable in the portfolio',
-    icon: 'gamepad',
-  },
-
-  // Clients. Drop a logo in src/assets/tags/ and name it here to get an icon.
-  // ludomancer-full.png is the same logo with its "LUDOMANCER STUDIO" banner still
-  // attached. Swap the name here if you prefer it. Two lines of type do not survive
-  // being 16px tall, which is why the mark is the one wired up.
-  ludomancer: { category: 'client', label: 'Ludomancer Studio', icon: 'ludomancer-mark.png' },
-  yougo: { category: 'client', label: 'YouGo Games', icon: 'yougogames.png' },
-  uff: { category: 'client', label: 'UFF' },
-  // Your own face, since on a personal project you are the client.
-  personal: { category: 'client', label: 'Personal Project', icon: 'profile.webp' },
-  // A client who asked not to be named, so the icon is an anonymous figure.
-  'personal client': { category: 'client', label: 'Personal Client', icon: 'user-secret' },
-} as const satisfies Record<string, Tag>;
-
-export type TagId = keyof typeof tags;
+// JSON has no types to check it, so a mistake in it stops the build here.
+for (const [id, tag] of Object.entries(tags)) {
+  if (!(tag.category in categories)) {
+    throw new Error(`The tag "${id}" in src/config/tags.json has the category "${tag.category}". Use one of: ${Object.keys(categories).join(', ')}.`);
+  }
+  if (!tag.label?.trim()) throw new Error(`The tag "${id}" in src/config/tags.json needs a label.`);
+}
 
 /* -------------------------------------------------------------------- stores --- */
 
@@ -332,12 +160,8 @@ export const isTag = (name: string): name is TagId => name in tags;
 /** Every registered name, for the error message when one doesn't match. */
 export const knownTags = Object.keys(tags).sort();
 
-/** 'game designer' -> 'Game Designer'. Hyphenated words capitalize on both sides. */
-export const titleCase = (value: string) =>
-  value.replace(/(^|[\s(/-])([a-z])/g, (_, before, letter) => before + letter.toUpperCase());
-
 /** What a tag reads as on the page. */
-export const labelOf = (name: TagId) => (tags[name] as Tag).label ?? titleCase(name);
+export const labelOf = (name: TagId) => tags[name].label;
 
 export interface ResolvedTag {
   id: TagId;
@@ -350,7 +174,7 @@ export interface ResolvedTag {
 }
 
 export const resolve = (name: TagId): ResolvedTag => {
-  const tag = tags[name] as Tag;
+  const tag = tags[name];
   return {
     id: name,
     label: labelOf(name),
@@ -386,7 +210,7 @@ export const tagsIn = (names: readonly string[], category: CategoryId) =>
  * one it is instead. The other three read fine as they are, since "Art Direction" and
  * "Trailer Production" aren't the same word twice.
  */
-const dropsGroupWord: CategoryId[] = ['design', 'programming'];
+export const dropsGroupWord: CategoryId[] = ['design', 'programming'];
 
 /**
  * A chip's label with its discipline's own word taken off: "Level Design" under Design
