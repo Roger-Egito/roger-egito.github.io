@@ -17,20 +17,33 @@ export default defineConfig({
   // GitHub Pages can't rewrite URLs, so the folders have to be real.
   build: { format: 'directory' },
 
-  // Fonts get downloaded at build time and served from our own domain, so there's no
-  // request to Google on page load and no flash of unstyled text.
+  // The font files are in the repo, so a build never depends on Google being up, and
+  // they're served from our own domain, so there's no request to Google on page load
+  // and no flash of unstyled text. They're Google Fonts' Latin files, unchanged.
   fonts: [
     {
-      provider: fontProviders.google(),
+      provider: fontProviders.local(),
       name: 'Montserrat',
       cssVariable: '--font-heading',
-      weights: [700],
+      options: {
+        variants: [
+          { weight: 700, style: 'normal', src: ['./src/assets/fonts/Montserrat-Bold.woff2'] },
+          { weight: 700, style: 'italic', src: ['./src/assets/fonts/Montserrat-BoldItalic.woff2'] },
+        ],
+      },
     },
     {
-      provider: fontProviders.google(),
+      provider: fontProviders.local(),
       name: 'Lato',
       cssVariable: '--font-body',
-      weights: [400, 700],
+      options: {
+        variants: [
+          { weight: 400, style: 'normal', src: ['./src/assets/fonts/Lato-Regular.woff2'] },
+          { weight: 400, style: 'italic', src: ['./src/assets/fonts/Lato-Italic.woff2'] },
+          { weight: 700, style: 'normal', src: ['./src/assets/fonts/Lato-Bold.woff2'] },
+          { weight: 700, style: 'italic', src: ['./src/assets/fonts/Lato-BoldItalic.woff2'] },
+        ],
+      },
     },
   ],
 
