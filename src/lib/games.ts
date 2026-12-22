@@ -10,6 +10,7 @@
  * silently vanish from the grid or the list fall out of step with the folder.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import hero from '../content/games/hero.json';
 import order from '../content/games/order.json';
 
 export async function gamesInOrder(): Promise<CollectionEntry<'games'>[]> {
@@ -29,4 +30,22 @@ export async function gamesInOrder(): Promise<CollectionEntry<'games'>[]> {
   }
 
   return order.map((slug) => bySlug.get(slug)!);
+}
+
+/**
+ * The games whose clips play behind the hero, from src/content/games/hero.json, which the
+ * admin panel edits. The reel shuffles them on load, so the list's order means nothing.
+ * A slug written twice or with no game stops the build, the same as order.json, and
+ * Header.astro stops it for a game whose clips were never encoded.
+ */
+export async function heroGames(): Promise<CollectionEntry<'games'>[]> {
+  const games = await getCollection('games');
+  const where = 'src/content/games/hero.json';
+  const seen = new Set<string>();
+  for (const slug of hero) {
+    if (seen.has(slug)) throw new Error(`${where} lists "${slug}" twice.`);
+    if (!games.some((game) => game.id === slug)) throw new Error(`${where} lists "${slug}", but there's no ${slug}.mdx.`);
+    seen.add(slug);
+  }
+  return hero.map((slug) => games.find((game) => game.id === slug)!);
 }

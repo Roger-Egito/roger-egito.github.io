@@ -24,10 +24,11 @@ const links: (Link & { cvVersion?: CvVersion })[] = all.map((link) =>
 );
 ---
 
-<ul class:list={['social-row', className]}>
+{/* data-edit-site: the admin panel's pencils for the links and the CV (scripts/panel-bridge.ts). */}
+<ul class:list={['social-row', className]} data-edit-site="social">
   {
     links.map((link) => (
-      <li>
+      <li data-edit-site={link.cv ? 'cvs' : undefined}>
         <a
           href={link.url}
           target="_blank"

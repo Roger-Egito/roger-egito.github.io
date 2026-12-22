@@ -66,25 +66,3 @@ CREATE TABLE IF NOT EXISTS read_failures (
 );
 
 CREATE INDEX IF NOT EXISTS read_failures_requester ON read_failures (requester, at);
-
--- Browsers allowed to read the data. Each new one is approved by email once (src/index.ts).
--- device and token are hashes of the id the browser keeps and the link the email holds.
-CREATE TABLE IF NOT EXISTS devices (
-  device       TEXT PRIMARY KEY,
-  -- pending, approved or denied
-  status       TEXT NOT NULL,
-  -- "Chrome on Windows 10 (laptop), Niterói, BR", as the email described it
-  label        TEXT,
-  -- only while pending
-  token        TEXT,
-  -- when the last approval email for it went out
-  requested_at TEXT NOT NULL,
-  decided_at   TEXT
-);
-
-CREATE INDEX IF NOT EXISTS devices_token ON devices (token);
-
--- When approval emails went out, for the daily cap.
-CREATE TABLE IF NOT EXISTS device_emails (
-  at TEXT NOT NULL
-);

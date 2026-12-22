@@ -4,15 +4,15 @@
 //
 // Every claim here describes the code as it is. Change one of these and this page has
 // to change with it: the tracker (src/scripts/tracker.ts), the collector
-// (collector/src, collector/schema.sql), or what the game pages embed
-// (GameDetails.astro). Then bump `updated`.
+// (collector/src, collector/schema.sql), who the admin panel lets read the visits, or what
+// the game pages embed (GameDetails.astro). Then bump `updated`.
 import Base from '../layouts/Base.astro';
 import Crumb from '../components/Crumb.astro';
 import StarRule from '../components/StarRule.astro';
 import Footer from '../components/Footer.astro';
 import { site, pageTitle } from '../config/site';
 
-const updated = 'December 21, 2026';
+const updated = 'December 22, 2026';
 const counter = new URL(site.analytics.collector).hostname;
 const mail = `mailto:${site.email}?subject=${encodeURIComponent('Privacy')}`;
 ---
@@ -103,8 +103,9 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Privacy')}`;
             when your browser loads a page, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's own privacy statement</a>.
           </li>
           <li>
-            Only I can read the visit data, through a page that needs a key and a browser I
-            approved by email.
+            Only I, and anyone I make an admin of this site, can read the visit data, after signing
+            in to a private admin panel. The panel reads it through Supabase, which passes it along
+            without storing it.
           </li>
         </ul>
 

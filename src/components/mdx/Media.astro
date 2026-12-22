@@ -11,10 +11,10 @@
 //
 //   <Media video="survival-sandbox/gameplay.mp4" alt="Prototype footage" side="center" />
 //
-// Both take a path inside the game's own folder in src/content/games/, written as plain
-// text so a game's .mdx needs no imports and the admin panel can read and write it as
-// is. GameDetails.astro hands this component to every write-up, so there's nothing to
-// import either. `image` goes through astro:assets, so it gets resized and converted
+// Both take a path inside the game's own folder in src/content/games/, or in shared/
+// beside it for a file more than one page uses. It's written as plain text so a game's
+// .mdx needs no imports and the admin panel can read and write it as is. GameDetails.astro
+// hands this component to every write-up, so there's nothing to import either. `image` goes through astro:assets, so it gets resized and converted
 // like the rest of the site's art. `video` plays muted and on a loop. Exactly one of
 // the two. A path that matches no file stops the build, the same as a broken import did.
 //
@@ -46,7 +46,7 @@ if (!imagePath === !videoPath) {
   throw new Error(`<Media alt="${alt}"> needs exactly one of image or video.`);
 }
 
-// Every picture and clip in a game's folder, keyed by its path from src/content/games/.
+// Every picture and clip in a game's folder or in shared/, keyed by its path from src/content/games/.
 // `*/**` leaves out the files at the top level: covers come in through the front
 // matter, and hover clips through PortfolioGrid.astro.
 const root = "../../content/games/";

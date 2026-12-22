@@ -20,7 +20,8 @@
  *     it's needed, not at the start
  *   - keep running once you've scrolled past, or once the tab is in the background
  *   - run at all for someone who asked for less motion, or who's on a metered
- *     connection. They keep the still, the slogan and no download
+ *     connection. They keep the still, the slogan and no download. The admin panel's
+ *     before and after screen asks for the same (panel-still), to compare two copies
  *
  * Every clip comes in several qualities, and hero-quality.ts picks one per clip. This
  * file only reports to it: how long each download took, and whenever playback stalls.
@@ -60,7 +61,11 @@ const savingData =
 
 wireNav();
 
-if (reel && !wantsLessMotion && !savingData) run(reel);
+// The admin panel's before and after screen frames two copies of the page side by side,
+// and asks for the still so both show the same header rather than two random clips.
+const panelStill = window.parent !== window && new URLSearchParams(location.search).has('panel-still');
+
+if (reel && !wantsLessMotion && !savingData && !panelStill) run(reel);
 
 function run(reel: HTMLElement) {
   const clips: Clip[] = JSON.parse(reel.dataset.clips ?? '[]');
@@ -135,7 +140,7 @@ function run(reel: HTMLElement) {
   let generation = 0; // bumped per command, so a superseded one bows out
   let onScreen = false;
 
-  const credit = document.querySelector<HTMLElement>('[data-hero-credit]');
+  const credit = document.querySelector<HTMLElement>('[data-hero-credit] [data-credit-text]');
 
   /** Everything that has to follow the clip on screen. */
   const announce = (clip: Clip) => {

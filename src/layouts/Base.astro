@@ -10,13 +10,11 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  /** false leaves the analytics off the page entirely, for pages that aren't the site. */
-  track?: boolean;
   /** Asks search engines to leave the page out of their results. */
   noindex?: boolean;
 }
 
-const { title, description, image, track = true, noindex = false } = Astro.props;
+const { title, description, image, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -40,14 +38,10 @@ const { title, description, image, track = true, noindex = false } = Astro.props
     {/* Here rather than in a component so it's on every page, the game pages included.
         tracker counts the visits; analytics adds the About dialog and the CV, which never
         change the address. */}
-    {
-      track && (
-        <script>
-          import '../scripts/tracker';
-          import '../scripts/analytics';
-        </script>
-      )
-    }
+    <script>
+      import '../scripts/tracker';
+      import '../scripts/analytics';
+    </script>
 
     {/* Asleep unless the admin panel frames the page and speaks to it from its own
         origin. On every page, so the mock of the draft follows links. */}

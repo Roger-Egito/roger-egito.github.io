@@ -51,7 +51,7 @@ export const site = {
    * cookies and nothing personal stored, so there's no consent banner to put up.
    *
    * collector: the Worker's address, with no slash at the end. Empty sends nothing.
-   * The numbers are read on the /umami page, with the collector's read key.
+   * The numbers are read on the admin panel's Analytics page.
    */
   analytics: {
     collector: 'https://portfolio-data.roger-egito.workers.dev',
