@@ -96,7 +96,46 @@ test('the collector’s flag decides, whatever the device looks like', () => {
 test('the bot rules still apply to unflagged visits, and an unknown flag counts as none', () => {
   const after = Object.fromEntries(sessionsFrom(collectorEventCsv).map((s) => [s.id, s]));
   assert.equal(after['bot-datacenter'].kind, 'bot');
+  assert.match(after['bot-datacenter'].reason, /datacenter country SG/);
   assert.equal(after['real-odd-flag'].kind, 'real');
+});
+
+test('a collector-era visitor with no time on any page is a bot', () => {
+  const after = Object.fromEntries(sessionsFrom(collectorEventCsv).map((s) => [s.id, s]));
+  assert.equal(after['bot-no-time'].kind, 'bot');
+  assert.match(after['bot-no-time'].reason, /^No time on any page: 1 pageview/);
+  // Half of a page load: a leave and no page at all.
+  assert.equal(after['bot-leave-only'].kind, 'bot');
+  assert.match(after['bot-leave-only'].reason, /^No time on any page: 0 pageviews/);
+  // My flag wins, with no leave too.
+  assert.equal(after['me-flagged'].kind, 'me');
+  // One visit with time is enough to be a person.
+  assert.equal(after['real-later-unmeasured'].kind, 'real');
+});
+
+test('a visitor who ever came from my admin panel is me, switched or not', () => {
+  const panel = sessionsFrom(collectorEventCsv).find((s) => s.id === 'me-panel')!;
+  assert.equal(panel.kind, 'me');
+  assert.equal(panel.reason, 'Came from my own site: egito-admin.github.io');
+  // Its first visit came in direct, and still counts as mine.
+  assert.equal(panel.visits.length, 2);
+});
+
+test('the Umami era is spared the no-time rule: it never recorded leaving', () => {
+  // A one-page Umami visit, never left as far as the export knows, still a person.
+  assert.equal(kindOf('real-home'), 'real');
+});
+
+test('an unmeasured visit has an unknown length, left out of the median, never 0s', () => {
+  const after = visitRows(sessionsFrom(collectorEventCsv), zone).filter((r) => r.session.id === 'real-later-unmeasured');
+  assert.deepEqual(after.map((r) => r.duration), [180_000, null]);
+  const t = totals(after);
+  assert.deepEqual([t.visits, t.measuredVisits, t.medianDuration], [2, 1, 180_000]);
+  // A one-page visit that was left is measured, so it counts toward the median now.
+  const texas = visitRows(sessionsFrom(collectorEventCsv), zone).find((r) => r.session.id === 'real-texas')!;
+  assert.equal(texas.duration, 47_000);
+  const buckets = Object.fromEntries(durations(after).map((b) => [b.label, b.byKind.real]));
+  assert.deepEqual([buckets['Unknown'], buckets['1–3m'], buckets['3–10m']], [1, 0, 1]);
 });
 
 test('a flagged session can still be moved by hand', () => {
@@ -315,8 +354,9 @@ test('totals for real visitors', () => {
   assert.equal(t.visitors, 3);
   assert.equal(t.bounceRate, 0.25);
   assert.equal(t.viewsPerVisit, 2);
-  // Only the three visits past one page: 20s, 120s, 120s.
-  assert.equal(t.longerVisits, 3);
+  // The three visits whose length is known: 20s, 120s, 120s. The bounce is from the
+  // Umami era, which never recorded leaving, so its length is unknown and left out.
+  assert.equal(t.measuredVisits, 3);
   assert.equal(t.medianDuration, 120_000);
   assert.equal(t.averageDuration, 260_000 / 3);
   // Timed views: 40s, 80s, 90s, 20s.
@@ -431,7 +471,7 @@ test('visitors and visit durations', () => {
   const linkedin = visitors(real).find((v) => v.session.id === 'real-linkedin')!;
   assert.deepEqual([linkedin.visits, linkedin.views], [2, 4]);
   const buckets = Object.fromEntries(durations(real).map((b) => [b.label, b.byKind.real]));
-  assert.deepEqual([buckets['One page'], buckets['10–30s'], buckets['1–3m']], [1, 1, 2]);
+  assert.deepEqual([buckets['Unknown'], buckets['10–30s'], buckets['1–3m']], [1, 1, 2]);
 });
 
 test('portfolio filters, searches and click events', () => {

@@ -17,6 +17,8 @@ const { role } = Astro.props;
   <div class="container">
     <p data-edit-site="footerNote">{site.footerNote}</p>
     <SocialLinks tips role={role} />
+    {/* On every page, since every page carries the visit counter it explains. */}
+    <a class="privacy" href="/privacy/">Privacy</a>
   </div>
 </footer>
 
@@ -30,5 +32,17 @@ const { role } = Astro.props;
   p {
     margin: 0 0 1em;
     font-size: var(--text-base);
+  }
+
+  .privacy {
+    display: inline-block;
+    margin-top: 1em;
+    color: var(--color-muted);
+    font-size: var(--text-base);
+  }
+
+  .privacy:hover,
+  .privacy:focus-visible {
+    color: var(--color-txt);
   }
 </style>
