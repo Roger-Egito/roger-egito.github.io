@@ -2,8 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEVICE, EVENT, LIMIT, READ_LIMIT, askedAtOf, deviceIdOf, deviceKeyOf, flagOf, isToken, labelOf, linkLive, tokenKeyOf, VISIT_GAP_MS, clientOf, isBot, networkOf, placeOf, propertiesOf, referrerDomainOf, regionOf,
-  requesterOf, retryAfterOf, sameSecret, timestampOf, validate, visitFor, visitorOf, networkNameOf, zoneOf,
+  EVENT, LIMIT, READ_LIMIT, VISIT_GAP_MS, clientOf, flagOf, isBot, networkNameOf, networkOf, placeOf, propertiesOf, referrerDomainOf,
+  regionOf, requesterOf, retryAfterOf, sameSecret, timestampOf, validate, visitFor, visitorOf, zoneOf,
 } from '../src/core.ts';
 
 const SITE = 'roger-egito.github.io';
@@ -184,40 +184,4 @@ test('a refused network waits until its oldest failure is an hour old', () => {
   const now = new Date('2026-11-22T12:00:00.000Z');
   assert.equal(retryAfterOf('2026-11-22 11:15:00.000', now), 15 * 60);
   assert.equal(retryAfterOf('2026-11-22 10:00:00.000', now), 1); // already free: never less than a second
-});
-
-test('a device id is 64 hex characters, and anything else is no id', () => {
-  const id = 'ab'.repeat(32);
-  assert.equal(deviceIdOf(id), id);
-  assert.equal(deviceIdOf(null), null);
-  assert.equal(deviceIdOf('AB'.repeat(32)), null);
-  assert.equal(deviceIdOf(`${id}0`), null);
-  assert.equal(deviceIdOf("' OR 1=1 --"), null);
-  assert.ok(isToken(id));
-});
-
-test('devices and link tokens are kept as hashes that depend on the secret', async () => {
-  const id = 'cd'.repeat(32);
-  const device = await deviceKeyOf('salt', id);
-  assert.notEqual(device, id);
-  assert.notEqual(device, await deviceKeyOf('other salt', id));
-  assert.notEqual(await tokenKeyOf(id), id);
-});
-
-test('the approval email names the browser, system and place', () => {
-  assert.equal(labelOf(CHROME_WINDOWS, null, { city: 'Niterói', country: 'BR' }), 'chrome on Windows 10 (desktop), Niterói, BR');
-  assert.equal(labelOf(CHROME_ANDROID, null, {}), 'chrome on Android OS (mobile)');
-  assert.equal(labelOf('', null, { country: 'XX' }), 'Unknown browser on an unknown system (desktop)');
-});
-
-test('the approval email gives the time in Brasília, from a Date or a stored timestamp', () => {
-  assert.equal(askedAtOf(new Date('2026-11-22T17:32:00.000Z')), 'Sun, Nov 22, 2026, 14:32 (Brasília time)');
-  assert.equal(askedAtOf('2026-11-23 02:05:00.000'), 'Sun, Nov 22, 2026, 23:05 (Brasília time)'); // still Sunday there
-});
-
-test('an approval link works for an hour, and approval emails are capped per day', () => {
-  const now = new Date('2026-11-22T12:00:00.000Z');
-  assert.equal(linkLive('2026-11-22 11:01:00.000', now), true);
-  assert.equal(linkLive('2026-11-22 11:00:00.000', now), false);
-  assert.equal(DEVICE.emailsPerDay, 10);
 });

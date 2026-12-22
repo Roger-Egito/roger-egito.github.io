@@ -287,51 +287,6 @@ export function retryAfterOf(oldestFailure: string, now: Date) {
   return Math.max(1, Math.ceil((fromTimestamp(oldestFailure).getTime() + READ_LIMIT.windowMs - now.getTime()) / 1000));
 }
 
-/**
- * Every browser that reads the data is approved by email once. An approval link works
- * for an hour, and at most this many approval emails go out a day, so someone with the
- * key can't flood the inbox.
- */
-export const DEVICE = { linkTtlMs: 60 * 60 * 1000, emailsPerDay: 10 } as const;
-
-const HEX_64 = /^[0-9a-f]{64}$/;
-
-/** The dashboard's id for its browser: 64 hex characters, made once and kept there. */
-export const deviceIdOf = (value: string | null) => (value && HEX_64.test(value) ? value : null);
-
-/** An approval link's token, or a device id, checked the same way. */
-export const isToken = (value: string) => HEX_64.test(value);
-
-/** What the collector keeps of a device id and a link token: hashes, never the values. */
-export const deviceKeyOf = (secret: string, id: string) => sha256(['device', secret, id]);
-export const tokenKeyOf = (token: string) => sha256(['token', token]);
-
-/** "Chrome on Windows 10 (laptop), Niterói, BR": who is asking, for the approval email. */
-export function labelOf(userAgent: string, screen: string | null, place: { city?: string; country?: string }) {
-  const client = clientOf(userAgent, screen);
-  const where = [place.city, place.country && place.country !== 'XX' ? place.country : null].filter(Boolean).join(', ');
-  return `${client.browser ?? 'Unknown browser'} on ${client.os ?? 'an unknown system'} (${client.device})${where ? `, ${where}` : ''}`;
-}
-
-/** Times in the approval email and page are Roger's own, not UTC. */
-export const TIME_ZONE = 'America/Sao_Paulo';
-
-/**
- * "Sun, Nov 22, 2026, 14:32 (Brasília time)": when a browser asked, so Roger can check
- * it against when he opened the dashboard himself. Takes a Date or a stored timestamp.
- */
-export function askedAtOf(moment: Date | string) {
-  const date = typeof moment === 'string' ? fromTimestamp(moment) : moment;
-  const text = new Intl.DateTimeFormat('en-US', {
-    timeZone: TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).format(date);
-  return `${text} (Brasília time)`;
-}
-
-/** Whether an approval email sent then still has a working link, so no new one is sent. */
-export const linkLive = (requestedAt: string, now: Date) => now.getTime() - fromTimestamp(requestedAt).getTime() < DEVICE.linkTtlMs;
-
 /** Compares two secrets without leaking, through timing, how much of a guess was right. */
 export async function sameSecret(a: string, b: string) {
   const digest = async (value: string) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
