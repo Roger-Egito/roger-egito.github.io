@@ -10,10 +10,11 @@ import Base from '../layouts/Base.astro';
 import Crumb from '../components/Crumb.astro';
 import StarRule from '../components/StarRule.astro';
 import Footer from '../components/Footer.astro';
+import { collector } from '../config/addresses';
 import { site, pageTitle } from '../config/site';
 
 const updated = 'December 22, 2026';
-const counter = new URL(site.analytics.collector).hostname;
+const counter = new URL(collector).hostname;
 const mail = `mailto:${site.email}?subject=${encodeURIComponent('Privacy')}`;
 ---
 

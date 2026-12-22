@@ -6,7 +6,7 @@
 name = "portfolio-data"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
-# Served at https://portfolio-data.roger-egito.workers.dev, the address in src/config/site.ts.
+# Served at https://portfolio-data.roger-egito.workers.dev, the address in src/config/addresses.ts.
 workers_dev = true
 # No extra per-version addresses: the one above is the only way in.
 preview_urls = false

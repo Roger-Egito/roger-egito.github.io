@@ -32,8 +32,8 @@ npx wrangler secret put SALT_SECRET        # a long random string, never needed 
 npm run deploy                             # prints the Worker's address
 ```
 
-Then put the Worker's address (no slash at the end) in `src/config/site.ts`, under
-`analytics.collector`, and deploy the site. In `egito-backend`, set the same address and
+Then put the Worker's address (no slash at the end) in `src/config/addresses.ts`, as
+`collector`, and deploy the site. In `egito-backend`, set the same address and
 key as the function's `COLLECTOR_URL` and `COLLECTOR_READ_KEY` secrets.
 
 A random string for each secret: `node -e "console.log(crypto.randomUUID() + crypto.randomUUID())"`.

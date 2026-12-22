@@ -213,7 +213,7 @@ const games = defineCollection({
       /**
        * Roles, genres, technologies and clients, lowercase, in any order. The site
        * sorts and capitalizes them. Every one has to be registered in
-       * src/config/tags.ts or the build stops, which is what keeps a typo from
+       * src/config/tags.json or the build stops, which is what keeps a typo from
        * shipping as a tag that silently matches no filter.
        */
       tags: z
@@ -226,7 +226,7 @@ const games = defineCollection({
               code: 'custom',
               path: [index],
               message:
-                `unknown tag "${name}". Add it to src/config/tags.ts, or use one of: ` +
+                `unknown tag "${name}". Add it to src/config/tags.json, or use one of: ` +
                 knownTags.join(', '),
             });
           });
@@ -318,7 +318,7 @@ const games = defineCollection({
           ctx.addIssue({
             code: 'custom',
             path: ['sole', index],
-            message: `"${name}" isn't a role tag. sole only takes roles from src/config/tags.ts.`,
+            message: `"${name}" isn't a role tag. sole only takes roles from src/config/tags.json.`,
           });
         } else if (!data.tags.includes(name)) {
           ctx.addIssue({
