@@ -32,11 +32,9 @@ export interface Env {
 const cors = (env: Env, extra: Record<string, string> = {}) => ({
   'Access-Control-Allow-Origin': env.SITE_ORIGIN,
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  // X-Device: /umami still sends it. The browser would refuse its reads without this.
-  'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Device',
+  // No Authorization: only the portfolio Edge Function reads, and it isn't a browser.
+  'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Max-Age': '86400',
-  // So the dashboard can say how long a refused network has to wait.
-  'Access-Control-Expose-Headers': 'Retry-After',
   Vary: 'Origin',
   ...extra,
 });

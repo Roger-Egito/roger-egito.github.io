@@ -12,7 +12,7 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-# Only the site itself may send events or read them back from a browser.
+# Only the site itself may send events.
 SITE_ORIGIN = "https://roger-egito.github.io"
 
 [[d1_databases]]
