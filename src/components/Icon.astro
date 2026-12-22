@@ -5,7 +5,7 @@
  * Name one the way Font Awesome does and it just works: `network-wired`, `pen-ruler`,
  * `google-play`, `unity`. There is no list to register a name in first.
  *
- * Both free sets are imported whole, which sounds heavy and isn't: this runs at build
+ * Both free sets are imported whole (lib/icons.ts), which sounds heavy and isn't: this runs at build
  * time, so the ~2,600 definitions live in the build process and only the single <svg>
  * each usage needs is written into the HTML. Loading both costs about 40ms once. That
  * is the same reason this replaced ~530 KB of icon fonts.
@@ -13,8 +13,7 @@
  * Solid is searched before brands. A name in neither fails the build and says which
  * names were close, rather than rendering an empty box.
  */
-import * as solid from '@fortawesome/free-solid-svg-icons';
-import * as brands from '@fortawesome/free-brands-svg-icons';
+import { glyph, iconSets } from '../lib/icons';
 
 /** A Font Awesome free name, kebab-cased: 'pen-ruler', 'itch-io', 'unity'. */
 export type IconName = string;
@@ -28,14 +27,7 @@ interface Props {
 
 const { name, label, class: className } = Astro.props;
 
-/** 'network-wired' -> 'faNetworkWired', 'itch-io' -> 'faItchIo'. */
-const toExport = (value: string) =>
-  'fa' + value.replace(/(^|-)([a-z0-9])/g, (_match, _sep, char: string) => char.toUpperCase());
-
-type Glyph = { icon: [number, number, unknown, unknown, string | string[]] };
-const sets = [solid, brands] as unknown as Record<string, Glyph | undefined>[];
-
-const found = sets.map((set) => set[toExport(name)]).find((entry) => Array.isArray(entry?.icon));
+const found = glyph(name);
 
 if (!found) {
   // Only walked when something is already wrong, so the cost never lands on a good build.
@@ -44,7 +36,7 @@ if (!found) {
 
   const every = [
     ...new Set(
-      sets
+      iconSets
         .flatMap((set) => Object.keys(set))
         .filter((key) => key.startsWith('fa'))
         .map(toKebab)
@@ -86,8 +78,7 @@ if (!found) {
   );
 }
 
-const [width, height, , , path] = found.icon;
-const d = Array.isArray(path) ? path.join(' ') : path;
+const { viewBox, d } = found;
 ---
 
 {/* overflow="visible" because some glyphs draw a little past their viewBox, like the
@@ -96,7 +87,7 @@ const d = Array.isArray(path) ? path.join(' ') : path;
     icons. This component skips that stylesheet, so it has to say it here. */}
 <svg
   class={className}
-  viewBox={`0 0 ${width} ${height}`}
+  viewBox={viewBox}
   overflow="visible"
   xmlns="http://www.w3.org/2000/svg"
   fill="currentColor"
