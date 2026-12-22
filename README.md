@@ -204,8 +204,8 @@ opened, so the YouTube player isn't fetched for every game on the homepage.
 
 ## Notes
 
-- Fonts are downloaded at build time and served from this domain, so loading the page
-  makes no request to Google.
+- The fonts, with their licenses, are in `src/assets/fonts` and served from this domain,
+  so neither a build nor loading the page makes a request to Google.
 - Icons are inline SVG (`src/components/Icon.astro`), not an icon font.
 - Visits are counted by a small collector of my own on Cloudflare Workers (`collector/`),
   with no cookies and nothing personal stored.
