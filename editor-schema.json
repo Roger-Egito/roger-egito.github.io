@@ -1,0 +1,1636 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "client",
+      "label": "Client",
+      "plural": "Clients",
+      "icons": true,
+      "dropsWord": false
+    },
+    {
+      "id": "platform",
+      "label": "Platform",
+      "plural": "Platforms",
+      "icons": true,
+      "dropsWord": false
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "plural": "Roles",
+      "icons": false,
+      "dropsWord": false
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "plural": "Design",
+      "icons": false,
+      "dropsWord": true
+    },
+    {
+      "id": "programming",
+      "label": "Programming",
+      "plural": "Programming",
+      "icons": false,
+      "dropsWord": true
+    },
+    {
+      "id": "art",
+      "label": "Art",
+      "plural": "Art",
+      "icons": false,
+      "dropsWord": false
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "plural": "Audio",
+      "icons": false,
+      "dropsWord": false
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "plural": "Production",
+      "icons": false,
+      "dropsWord": false
+    },
+    {
+      "id": "genre",
+      "label": "Genre",
+      "plural": "Genres",
+      "icons": false,
+      "dropsWord": false
+    },
+    {
+      "id": "technology",
+      "label": "Built with",
+      "plural": "Built with",
+      "icons": true,
+      "dropsWord": false
+    },
+    {
+      "id": "feature",
+      "label": "Feature",
+      "plural": "Features",
+      "icons": true,
+      "dropsWord": false
+    },
+    {
+      "id": "generic",
+      "label": "Tag",
+      "plural": "Tags",
+      "icons": false,
+      "dropsWord": false
+    }
+  ],
+  "tags": [
+    {
+      "id": "2d art",
+      "label": "2D Art",
+      "category": "art"
+    },
+    {
+      "id": "3d art",
+      "label": "3D Art",
+      "category": "art"
+    },
+    {
+      "id": "3d modeling",
+      "label": "3D Modeling",
+      "category": "art"
+    },
+    {
+      "id": "ai engineering",
+      "label": "AI Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "ai programming",
+      "label": "AI Programming",
+      "category": "programming"
+    },
+    {
+      "id": "art direction",
+      "label": "Art Direction",
+      "category": "art"
+    },
+    {
+      "id": "art director",
+      "label": "Art Director",
+      "category": "role"
+    },
+    {
+      "id": "audio editing",
+      "label": "Audio Editing",
+      "category": "audio"
+    },
+    {
+      "id": "audio implementation",
+      "label": "Audio Implementation",
+      "category": "audio"
+    },
+    {
+      "id": "backend development",
+      "label": "Backend Development",
+      "category": "programming"
+    },
+    {
+      "id": "character art",
+      "label": "Character Art",
+      "category": "art"
+    },
+    {
+      "id": "cloud engineering",
+      "label": "Cloud Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "combat design",
+      "label": "Combat Design",
+      "category": "design"
+    },
+    {
+      "id": "concept art",
+      "label": "Concept Art",
+      "category": "art"
+    },
+    {
+      "id": "content design",
+      "label": "Content Design",
+      "category": "design"
+    },
+    {
+      "id": "creative direction",
+      "label": "Creative Direction",
+      "category": "production"
+    },
+    {
+      "id": "data analytics",
+      "label": "Data Analytics",
+      "category": "programming"
+    },
+    {
+      "id": "devops",
+      "label": "DevOps",
+      "category": "programming"
+    },
+    {
+      "id": "dialogue writing",
+      "label": "Dialogue Writing",
+      "category": "design",
+      "locked": [
+        "It puts games on the /writer/ page."
+      ]
+    },
+    {
+      "id": "dungeon crawler",
+      "label": "Dungeon Crawler",
+      "category": "genre"
+    },
+    {
+      "id": "economy design",
+      "label": "Economy Design",
+      "category": "design"
+    },
+    {
+      "id": "educational",
+      "label": "Educational",
+      "category": "genre"
+    },
+    {
+      "id": "encounter design",
+      "label": "Encounter Design",
+      "category": "design"
+    },
+    {
+      "id": "english localization",
+      "label": "English Localization",
+      "category": "production",
+      "locked": [
+        "It puts games on the /writer/ page."
+      ]
+    },
+    {
+      "id": "english localizer",
+      "label": "English Localizer",
+      "category": "role"
+    },
+    {
+      "id": "environment art",
+      "label": "Environment Art",
+      "category": "art"
+    },
+    {
+      "id": "fmod",
+      "label": "FMOD",
+      "category": "technology"
+    },
+    {
+      "id": "frontend development",
+      "label": "Frontend Development",
+      "category": "programming"
+    },
+    {
+      "id": "full-stack development",
+      "label": "Full-Stack Development",
+      "category": "programming"
+    },
+    {
+      "id": "game design direction",
+      "label": "Game Design Direction",
+      "category": "design"
+    },
+    {
+      "id": "game designer",
+      "label": "Game Designer",
+      "category": "role",
+      "locked": [
+        "It puts games on the /designer/ page."
+      ]
+    },
+    {
+      "id": "game developer",
+      "label": "Game Developer",
+      "category": "role",
+      "locked": [
+        "It puts games on the /developer/ page."
+      ]
+    },
+    {
+      "id": "game engine development",
+      "label": "Game Engine Development",
+      "category": "programming"
+    },
+    {
+      "id": "game writer",
+      "label": "Game Writer",
+      "category": "role",
+      "locked": [
+        "It puts games on the /writer/ page."
+      ]
+    },
+    {
+      "id": "gameplay programming",
+      "label": "Gameplay Programming",
+      "category": "programming"
+    },
+    {
+      "id": "google play",
+      "label": "Google Play",
+      "category": "platform",
+      "locked": [
+        "The store links and the Released filter use it."
+      ]
+    },
+    {
+      "id": "graphics & rendering",
+      "label": "Graphics & Rendering",
+      "category": "programming"
+    },
+    {
+      "id": "horror",
+      "label": "Horror",
+      "category": "genre"
+    },
+    {
+      "id": "in development",
+      "label": "In Development",
+      "category": "platform",
+      "locked": [
+        "The Status filter uses it."
+      ]
+    },
+    {
+      "id": "interaction design",
+      "label": "Interaction Design",
+      "category": "design"
+    },
+    {
+      "id": "itch",
+      "label": "itch.io",
+      "category": "platform",
+      "locked": [
+        "The store links and the Released filter use it."
+      ]
+    },
+    {
+      "id": "level design",
+      "label": "Level Design",
+      "category": "design"
+    },
+    {
+      "id": "level designer",
+      "label": "Level Designer",
+      "category": "role",
+      "locked": [
+        "It puts games on the /designer/ page."
+      ]
+    },
+    {
+      "id": "livestream production",
+      "label": "Livestream Production",
+      "category": "production"
+    },
+    {
+      "id": "ludomancer",
+      "label": "Ludomancer Studio",
+      "category": "client",
+      "locked": [
+        "Search engines read it as the studio I work for."
+      ]
+    },
+    {
+      "id": "marketing art",
+      "label": "Marketing Art",
+      "category": "art"
+    },
+    {
+      "id": "material creation",
+      "label": "Material Creation",
+      "category": "art"
+    },
+    {
+      "id": "merge",
+      "label": "Merge",
+      "category": "genre"
+    },
+    {
+      "id": "mission design",
+      "label": "Mission Design",
+      "category": "design"
+    },
+    {
+      "id": "mobile development",
+      "label": "Mobile Development",
+      "category": "programming"
+    },
+    {
+      "id": "monetization design",
+      "label": "Monetization Design",
+      "category": "design"
+    },
+    {
+      "id": "multiplayer",
+      "label": "Multiplayer",
+      "category": "genre"
+    },
+    {
+      "id": "multiplayer design",
+      "label": "Multiplayer Design",
+      "category": "design"
+    },
+    {
+      "id": "music editing",
+      "label": "Music Editing",
+      "category": "audio"
+    },
+    {
+      "id": "naninovel",
+      "label": "Naninovel",
+      "category": "technology"
+    },
+    {
+      "id": "narrative",
+      "label": "Narrative",
+      "category": "genre"
+    },
+    {
+      "id": "narrative design",
+      "label": "Narrative Design",
+      "category": "design",
+      "locked": [
+        "It puts games on the /designer/ page.",
+        "It puts games on the /writer/ page."
+      ]
+    },
+    {
+      "id": "narrative writing",
+      "label": "Writing",
+      "category": "design",
+      "locked": [
+        "It puts games on the /writer/ page."
+      ]
+    },
+    {
+      "id": "netcode",
+      "label": "Netcode for GameObjects",
+      "category": "technology"
+    },
+    {
+      "id": "network engineering",
+      "label": "Network Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "network programming",
+      "label": "Network Programming",
+      "category": "programming"
+    },
+    {
+      "id": "personal",
+      "label": "Personal Project",
+      "category": "client",
+      "locked": [
+        "Search engines read its games as made by me."
+      ]
+    },
+    {
+      "id": "personal client",
+      "label": "Personal Client",
+      "category": "client",
+      "locked": [
+        "Search engines read its games as made for a client who isn't named."
+      ]
+    },
+    {
+      "id": "physics programming",
+      "label": "Physics Programming",
+      "category": "programming"
+    },
+    {
+      "id": "platformer",
+      "label": "Platformer",
+      "category": "genre"
+    },
+    {
+      "id": "playable",
+      "label": "Playable in the portfolio",
+      "category": "feature",
+      "locked": [
+        "The Status filter uses it."
+      ]
+    },
+    {
+      "id": "porting & platform adaptation",
+      "label": "Porting & Platform Adaptation",
+      "category": "programming"
+    },
+    {
+      "id": "portuguese localization",
+      "label": "Portuguese Localization",
+      "category": "production"
+    },
+    {
+      "id": "private",
+      "label": "Private",
+      "category": "platform",
+      "locked": [
+        "The Status filter uses it."
+      ]
+    },
+    {
+      "id": "programmer",
+      "label": "Programmer",
+      "category": "role",
+      "locked": [
+        "It puts games on the /developer/ page."
+      ]
+    },
+    {
+      "id": "programming direction",
+      "label": "Programming Direction",
+      "category": "programming"
+    },
+    {
+      "id": "progression design",
+      "label": "Progression Design",
+      "category": "design"
+    },
+    {
+      "id": "project lead",
+      "label": "Project Lead",
+      "category": "role"
+    },
+    {
+      "id": "project management",
+      "label": "Project Management",
+      "category": "production"
+    },
+    {
+      "id": "puzzle design",
+      "label": "Puzzle Design",
+      "category": "design"
+    },
+    {
+      "id": "pygame",
+      "label": "Pygame",
+      "category": "technology"
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "category": "technology"
+    },
+    {
+      "id": "quality assurance",
+      "label": "Quality Assurance",
+      "category": "role"
+    },
+    {
+      "id": "quest design",
+      "label": "Quest Design",
+      "category": "design"
+    },
+    {
+      "id": "quest writing",
+      "label": "Quest Writing",
+      "category": "design"
+    },
+    {
+      "id": "relay",
+      "label": "Unity Relay",
+      "category": "technology"
+    },
+    {
+      "id": "release management",
+      "label": "Release Management",
+      "category": "production"
+    },
+    {
+      "id": "rpg maker",
+      "label": "RPG Maker VX Ace",
+      "category": "technology"
+    },
+    {
+      "id": "sandbox",
+      "label": "Sandbox",
+      "category": "genre"
+    },
+    {
+      "id": "script editing",
+      "label": "Script Editing",
+      "category": "design"
+    },
+    {
+      "id": "scriptwriting",
+      "label": "Scriptwriting",
+      "category": "design"
+    },
+    {
+      "id": "security engineering",
+      "label": "Security Engineering",
+      "category": "programming"
+    },
+    {
+      "id": "shader programming",
+      "label": "Shader Programming",
+      "category": "programming"
+    },
+    {
+      "id": "social media content",
+      "label": "Social Media Content",
+      "category": "production"
+    },
+    {
+      "id": "solo developer",
+      "label": "Solo Developer",
+      "category": "role",
+      "locked": [
+        "It puts games on the /developer/ page."
+      ]
+    },
+    {
+      "id": "sound design",
+      "label": "Sound Design",
+      "category": "audio"
+    },
+    {
+      "id": "stealth",
+      "label": "Stealth",
+      "category": "genre"
+    },
+    {
+      "id": "steam",
+      "label": "Steam",
+      "category": "platform",
+      "locked": [
+        "The store links and the Released filter use it."
+      ]
+    },
+    {
+      "id": "storyboarding",
+      "label": "Storyboarding",
+      "category": "art"
+    },
+    {
+      "id": "strategy",
+      "label": "Strategy",
+      "category": "genre"
+    },
+    {
+      "id": "survival",
+      "label": "Survival",
+      "category": "genre"
+    },
+    {
+      "id": "systems design",
+      "label": "Systems Design",
+      "category": "design"
+    },
+    {
+      "id": "tactics",
+      "label": "Tactics",
+      "category": "genre"
+    },
+    {
+      "id": "technical art",
+      "label": "Technical Art",
+      "category": "art"
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "category": "production"
+    },
+    {
+      "id": "texture art",
+      "label": "Texture Art",
+      "category": "art"
+    },
+    {
+      "id": "tools programming",
+      "label": "Tools Programming",
+      "category": "programming"
+    },
+    {
+      "id": "trailer production",
+      "label": "Trailer Production",
+      "category": "production"
+    },
+    {
+      "id": "uff",
+      "label": "UFF",
+      "category": "client"
+    },
+    {
+      "id": "ui art",
+      "label": "UI Art",
+      "category": "art"
+    },
+    {
+      "id": "ui programming",
+      "label": "UI Programming",
+      "category": "programming"
+    },
+    {
+      "id": "ui/ux design",
+      "label": "UI/UX Design",
+      "category": "design"
+    },
+    {
+      "id": "unity",
+      "label": "Unity",
+      "category": "technology"
+    },
+    {
+      "id": "vehicle art",
+      "label": "Vehicle Art",
+      "category": "art"
+    },
+    {
+      "id": "vfx art",
+      "label": "VFX Art",
+      "category": "art"
+    },
+    {
+      "id": "vfx programming",
+      "label": "VFX Programming",
+      "category": "programming"
+    },
+    {
+      "id": "video content creation",
+      "label": "Video Content Creation",
+      "category": "production"
+    },
+    {
+      "id": "voice direction",
+      "label": "Voice Direction",
+      "category": "audio"
+    },
+    {
+      "id": "voice editing",
+      "label": "Voice Editing",
+      "category": "audio"
+    },
+    {
+      "id": "vr",
+      "label": "VR",
+      "category": "genre"
+    },
+    {
+      "id": "weapon art",
+      "label": "Weapon Art",
+      "category": "art"
+    },
+    {
+      "id": "worldbuilding",
+      "label": "Worldbuilding",
+      "category": "design"
+    },
+    {
+      "id": "xr interaction toolkit",
+      "label": "XR Interaction Toolkit",
+      "category": "technology"
+    },
+    {
+      "id": "yougo",
+      "label": "YouGo Games",
+      "category": "client"
+    }
+  ],
+  "reservedTagIds": [
+    "released",
+    "designer",
+    "developer",
+    "writer"
+  ],
+  "stores": [
+    {
+      "field": "urlSteam",
+      "tag": "steam",
+      "label": "Steam"
+    },
+    {
+      "field": "urlItchIo",
+      "tag": "itch",
+      "label": "itch.io"
+    },
+    {
+      "field": "urlGooglePlay",
+      "tag": "google play",
+      "label": "Google Play"
+    }
+  ],
+  "workSections": [
+    {
+      "id": "designer",
+      "label": "Game Design Work"
+    },
+    {
+      "id": "developer",
+      "label": "Game Development Work"
+    },
+    {
+      "id": "writer",
+      "label": "Writing & Localization Work"
+    },
+    {
+      "id": "other",
+      "label": "Other Work"
+    }
+  ],
+  "roles": [
+    {
+      "id": "designer",
+      "label": "Designer",
+      "tags": [
+        "game designer",
+        "level designer",
+        "narrative design"
+      ]
+    },
+    {
+      "id": "developer",
+      "label": "Developer",
+      "tags": [
+        "game developer",
+        "programmer",
+        "solo developer"
+      ]
+    },
+    {
+      "id": "writer",
+      "label": "Writer",
+      "tags": [
+        "game writer",
+        "narrative design",
+        "narrative writing",
+        "dialogue writing",
+        "english localization"
+      ]
+    }
+  ],
+  "cvVersions": [
+    "general",
+    "designer",
+    "developer",
+    "writer"
+  ],
+  "limits": {
+    "summary": 170
+  },
+  "site": {
+    "title": {
+      "label": "Site name",
+      "help": "The start of every browser tab and search result title, as in \"Roger Egito - Hotel 77\"."
+    },
+    "author": {
+      "label": "Author",
+      "help": "The name credited as the author of the site and its feed."
+    },
+    "skills": {
+      "label": "Job title",
+      "help": "The line under my name in the hero, the homepage title, and my job title for search engines."
+    },
+    "slogan": {
+      "label": "Slogan",
+      "help": "The line under my name in the banner when the hero reel isn't showing a game's credit."
+    },
+    "description": {
+      "label": "Site description",
+      "help": "The homepage's search result line and the feed's subtitle. About the site."
+    },
+    "bio": {
+      "label": "Bio",
+      "help": "About me rather than the site: the About page's search result line, and the description search engines read. Only claim what the case studies show."
+    },
+    "specialties": {
+      "label": "Specialties",
+      "help": "What I know, for search engines. Picked by hand rather than gathered from every game's tags, which would hand them a list of seventy terms."
+    },
+    "location": {
+      "label": "Location",
+      "help": "Shown as \"RJ, Brazil\" in the banner, and read by search engines. No city on purpose: the page doesn't show one, so the data doesn't either."
+    },
+    "timezone": {
+      "label": "Time zone",
+      "help": "Shown in the banner after the location, as an offset like UTC-03:00."
+    },
+    "email": {
+      "label": "Email",
+      "help": "The contact address on the page."
+    },
+    "footerNote": {
+      "label": "Footer note",
+      "help": "The line in the footer."
+    },
+    "social": {
+      "label": "Social links",
+      "help": "The icons linking to my profiles. Each icon is a Font Awesome free icon name, like itch-io, linkedin or github."
+    }
+  },
+  "theme": {
+    "groups": {
+      "page": {
+        "label": "The page"
+      },
+      "cards": {
+        "label": "Cards and panels"
+      },
+      "buttons": {
+        "label": "Buttons and rules"
+      },
+      "disciplines": {
+        "label": "Responsibility tags",
+        "help": "One per discipline, on the tag line at the bottom of a card. The color is what separates the disciplines now that the labels are gone. These come from IBM Carbon's dark theme, a set built for near-black backgrounds. Measured against the chip's own tinted fill, each one reads at 6.1:1 to 6.5:1, well past the 4.5:1 the accessibility guidelines ask for at this text size, and short of the 10:1 and up a fully bright color would hit, which glares against this much black."
+      },
+      "stores": {
+        "label": "Storefronts",
+        "help": "Each store's button, in that store's own color, so the button is recognizable before the label is read. These are the brands' own values, or the lighter end of their palette where the brand color is too dark to carry black text on a dark card. The label sits on top in near-black, which reads at 5.9:1 on the itch red and around 9:1 on the other two."
+      },
+      "states": {
+        "label": "States"
+      },
+      "overlays": {
+        "label": "Shadows and overlays",
+        "help": "The rgb(0 0 0 / 0.5) ones are see-through blacks. The last number is how solid it is, from 0 (invisible) to 1 (fully opaque)."
+      }
+    },
+    "colors": {
+      "bg": {
+        "group": "page",
+        "label": "Page background",
+        "value": "#151515",
+        "help": "Behind everything. Also the color of the browser's own bar on a phone."
+      },
+      "txt": {
+        "group": "page",
+        "label": "Text",
+        "value": "#dddddd",
+        "help": "Body text, headings, and most icons."
+      },
+      "muted": {
+        "group": "page",
+        "label": "Quiet text",
+        "value": "#969696",
+        "help": "Quieter text: dates, captions, labels above the tags."
+      },
+      "highlight": {
+        "group": "page",
+        "label": "Highlighted text",
+        "value": "#f8d05c",
+        "help": "Bold text in a game's write-up, used to pick out the key facts. A game can set its own with `highlight` in its front matter. This default reads at 12.3:1 on the page background."
+      },
+      "raised": {
+        "group": "cards",
+        "label": "Card body",
+        "value": "#1d1d1d",
+        "help": "A portfolio card's body. Slightly lighter than the page so it reads as a panel."
+      },
+      "raisedDark": {
+        "group": "cards",
+        "label": "Card top",
+        "value": "#191919",
+        "help": "The top of a card, the part you click to open the game: art, name, blurb, roles. A shade darker than the card body, so the clickable part reads as one block apart from the buttons and details under it."
+      },
+      "border": {
+        "group": "cards",
+        "label": "Card border",
+        "value": "#333333",
+        "help": "The hairline around a card, and the rules above and below the numbers strip."
+      },
+      "well": {
+        "group": "cards",
+        "label": "Image placeholder",
+        "value": "#101010",
+        "help": "Behind a card's artwork while the image is still loading."
+      },
+      "surface": {
+        "group": "buttons",
+        "label": "Button fill",
+        "value": "#181b1e",
+        "help": "Filled buttons, and the footer bar."
+      },
+      "onSurface": {
+        "group": "buttons",
+        "label": "Button text",
+        "value": "#ffffff",
+        "help": "Text sitting on top of the button fill."
+      },
+      "accent": {
+        "group": "buttons",
+        "label": "Button hover",
+        "value": "#f1f3f4",
+        "help": "The pale fill a button flips to when you point at it."
+      },
+      "rule": {
+        "group": "buttons",
+        "label": "Star rule",
+        "value": "#dddddd",
+        "help": "The decorative star rule under each section heading."
+      },
+      "design": {
+        "group": "disciplines",
+        "label": "Design",
+        "value": "#78a9ff",
+        "help": "Design tags: level design, systems design, narrative design."
+      },
+      "programming": {
+        "group": "disciplines",
+        "label": "Programming",
+        "value": "#42be65",
+        "help": "Programming tags: gameplay, AI, UI, network."
+      },
+      "art": {
+        "group": "disciplines",
+        "label": "Art",
+        "value": "#be95ff",
+        "help": "Art tags: 2D, 3D, art direction."
+      },
+      "audio": {
+        "group": "disciplines",
+        "label": "Audio",
+        "value": "#ff832b",
+        "help": "Audio tags: editing, implementation, sound design."
+      },
+      "production": {
+        "group": "disciplines",
+        "label": "Production",
+        "value": "#08bdba",
+        "help": "Production tags: project management, QA, localization."
+      },
+      "itch": {
+        "group": "stores",
+        "label": "itch.io",
+        "value": "#fa5c5c",
+        "help": "itch.io's red."
+      },
+      "steam": {
+        "group": "stores",
+        "label": "Steam",
+        "value": "#66c0f4",
+        "help": "Steam's light blue, the one from its own dark interface."
+      },
+      "googlePlay": {
+        "group": "stores",
+        "label": "Google Play",
+        "value": "#3ddc84",
+        "help": "Android's green, for the Google Play button."
+      },
+      "error": {
+        "group": "states",
+        "label": "Error",
+        "value": "#e74c3c",
+        "help": "A contact-form field filled in wrongly."
+      },
+      "backdrop": {
+        "group": "overlays",
+        "label": "Dialog backdrop",
+        "value": "rgb(0 0 0 / 0.5)",
+        "help": "Dims the page behind an open dialog."
+      },
+      "backdropDeep": {
+        "group": "overlays",
+        "label": "Question backdrop",
+        "value": "rgb(0 0 0 / 0.6)",
+        "help": "Dims it further behind the \"Close the game?\" question, which sits on top of one."
+      },
+      "inspectBackdrop": {
+        "group": "overlays",
+        "label": "Image viewer backdrop",
+        "value": "rgb(0 0 0 / 0.85)",
+        "help": "Behind an image opened for a closer look. Dark enough that the image is all there is."
+      },
+      "dropShadow": {
+        "group": "overlays",
+        "label": "Dialog shadow",
+        "value": "rgb(0 0 0 / 0.31)",
+        "help": "The drop shadow under a dialog."
+      },
+      "textShadow": {
+        "group": "overlays",
+        "label": "Banner text shadow",
+        "value": "rgb(0 0 0 / 0.6)",
+        "help": "Sits behind the name and titles on the banner, so they stay readable over video."
+      }
+    }
+  },
+  "media": [
+    {
+      "path": "public/android-chrome-192x192.png",
+      "size": 27126,
+      "usedBy": [
+        "site.webmanifest"
+      ]
+    },
+    {
+      "path": "public/android-chrome-512x512.png",
+      "size": 120514,
+      "usedBy": [
+        "StructuredData.astro",
+        "site.webmanifest"
+      ]
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "size": 24593,
+      "usedBy": [
+        "Head.astro"
+      ]
+    },
+    {
+      "path": "public/favicon-16x16.png",
+      "size": 708,
+      "usedBy": [
+        "Head.astro"
+      ]
+    },
+    {
+      "path": "public/favicon-32x32.png",
+      "size": 1827,
+      "usedBy": [
+        "Head.astro"
+      ]
+    },
+    {
+      "path": "public/favicon.ico",
+      "size": 6240,
+      "usedBy": [
+        "Head.astro"
+      ]
+    },
+    {
+      "path": "src/assets/banner.webp",
+      "size": 218306,
+      "usedBy": [
+        "Header.astro"
+      ]
+    },
+    {
+      "path": "src/assets/hand_point.png",
+      "size": 317,
+      "usedBy": [
+        "tokens.css"
+      ]
+    },
+    {
+      "path": "src/assets/hero/all-stars-merge-1080.mp4",
+      "size": 888438,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/all-stars-merge-480.mp4",
+      "size": 324311,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/all-stars-merge-720.mp4",
+      "size": 488848,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/blinc-requiem-1080.mp4",
+      "size": 2939874,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/blinc-requiem-480.mp4",
+      "size": 660932,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/blinc-requiem-720.mp4",
+      "size": 1525789,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/cursed-blight-1080.mp4",
+      "size": 4668565,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/cursed-blight-480.mp4",
+      "size": 944483,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/cursed-blight-720.mp4",
+      "size": 2263868,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/hotel-77-1080.mp4",
+      "size": 4577430,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/hotel-77-480.mp4",
+      "size": 1057436,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/hotel-77-720.mp4",
+      "size": 2373969,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/memories-of-war-1080.mp4",
+      "size": 1468139,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/memories-of-war-480.mp4",
+      "size": 435781,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/memories-of-war-720.mp4",
+      "size": 785222,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/prison-break-1080.mp4",
+      "size": 2886943,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/prison-break-480.mp4",
+      "size": 942071,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/hero/prison-break-720.mp4",
+      "size": 1637169,
+      "usedBy": [
+        "Hero"
+      ]
+    },
+    {
+      "path": "src/assets/look_b.png",
+      "size": 329,
+      "usedBy": [
+        "tokens.css"
+      ]
+    },
+    {
+      "path": "src/assets/ludomancer.png",
+      "size": 1009548,
+      "usedBy": []
+    },
+    {
+      "path": "src/assets/og-preview.jpg",
+      "size": 95222,
+      "usedBy": [
+        "Portfolio.astro"
+      ]
+    },
+    {
+      "path": "src/assets/profile.webp",
+      "size": 4550,
+      "usedBy": []
+    },
+    {
+      "path": "src/assets/rpg-maker-vx-ace.ico",
+      "size": 9662,
+      "usedBy": []
+    },
+    {
+      "path": "src/assets/rpg-maker-vx-ace.png",
+      "size": 70858,
+      "usedBy": []
+    },
+    {
+      "path": "src/assets/tags/ludomancer-full.png",
+      "size": 6168,
+      "usedBy": []
+    },
+    {
+      "path": "src/assets/tags/ludomancer-mark.png",
+      "size": 6543,
+      "usedBy": [
+        "Ludomancer Studio tag"
+      ]
+    },
+    {
+      "path": "src/assets/tags/naninovel.svg",
+      "size": 19514,
+      "usedBy": [
+        "Naninovel tag"
+      ]
+    },
+    {
+      "path": "src/assets/tags/profile.webp",
+      "size": 4550,
+      "usedBy": [
+        "Personal Project tag"
+      ]
+    },
+    {
+      "path": "src/assets/tags/rpg-maker-vx-ace.png",
+      "size": 8117,
+      "usedBy": [
+        "RPG Maker VX Ace tag"
+      ]
+    },
+    {
+      "path": "src/assets/tags/yougogames.png",
+      "size": 5012,
+      "usedBy": [
+        "YouGo Games tag"
+      ]
+    },
+    {
+      "path": "src/assets/yougogames.png",
+      "size": 11269,
+      "usedBy": []
+    }
+  ],
+  "icons": [
+    {
+      "name": "angle-left",
+      "viewBox": "0 0 256 512",
+      "d": "M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z",
+      "usedBy": [
+        "Crumb.astro"
+      ]
+    },
+    {
+      "name": "burst",
+      "viewBox": "0 0 512 512",
+      "d": "M37.6 4.2C28-2.3 15.2-1.1 7 7S-2.3 28 4.2 37.6l112 163.3-99.6 32.3C6.7 236.4 0 245.6 0 256s6.7 19.6 16.6 22.8l103.1 33.4-52.9 100.6c-4.9 9.3-3.2 20.7 4.3 28.1s18.8 9.2 28.1 4.3l100.6-52.9 33.4 103.1c3.2 9.9 12.4 16.6 22.8 16.6s19.6-6.7 22.8-16.6l33.4-103.1 100.6 52.9c9.3 4.9 20.7 3.2 28.1-4.3s9.2-18.8 4.3-28.1l-52.9-100.6 103.1-33.4c9.9-3.2 16.6-12.4 16.6-22.8s-6.7-19.6-16.6-22.8l-106.5-34.5 25.7-70.4c3.2-8.8 1-18.6-5.6-25.2s-16.4-8.8-25.2-5.6l-70.4 25.7-34.5-106.5C275.6 6.7 266.4 0 256 0s-19.6 6.7-22.8 16.6L200.9 116.2 37.6 4.2z",
+      "usedBy": [
+        "BeyondGames.astro"
+      ]
+    },
+    {
+      "name": "caret-down",
+      "viewBox": "0 0 320 512",
+      "d": "M140.3 376.8c12.6 10.2 31.1 9.5 42.8-2.2l128-128c9.2-9.2 11.9-22.9 6.9-34.9S301.4 192 288.5 192l-256 0c-12.9 0-24.6 7.8-29.6 19.8S.7 237.5 9.9 246.6l128 128 2.4 2.2z",
+      "usedBy": [
+        "Header.astro"
+      ]
+    },
+    {
+      "name": "caret-left",
+      "viewBox": "0 0 256 512",
+      "d": "M7.7 235.8c-10.3 12.6-9.5 31.1 2.2 42.8l128 128c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-256c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-128 128-2.2 2.4z",
+      "usedBy": [
+        "Header.astro"
+      ]
+    },
+    {
+      "name": "caret-right",
+      "viewBox": "0 0 256 512",
+      "d": "M249.3 235.8c10.2 12.6 9.5 31.1-2.2 42.8l-128 128c-9.2 9.2-22.9 11.9-34.9 6.9S64.5 396.9 64.5 384l0-256c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l128 128 2.2 2.4z",
+      "usedBy": [
+        "Header.astro"
+      ]
+    },
+    {
+      "name": "caret-up",
+      "viewBox": "0 0 320 512",
+      "d": "M140.3 135.2c12.6-10.3 31.1-9.5 42.8 2.2l128 128c9.2 9.2 11.9 22.9 6.9 34.9S301.4 320 288.5 320l-256 0c-12.9 0-24.6-7.8-29.6-19.8S.7 274.5 9.9 265.4l128-128 2.4-2.2z",
+      "usedBy": [
+        "Header.astro"
+      ]
+    },
+    {
+      "name": "check",
+      "viewBox": "0 0 448 512",
+      "d": "M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z",
+      "usedBy": [
+        "ContactCard.astro"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "viewBox": "0 0 448 512",
+      "d": "M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z",
+      "usedBy": [
+        "FilterBar.astro",
+        "Header.astro",
+        "Work.astro"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "viewBox": "0 0 320 512",
+      "d": "M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z",
+      "usedBy": [
+        "FilterBar.astro"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "viewBox": "0 0 448 512",
+      "d": "M201.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 173.3 54.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z",
+      "usedBy": [
+        "ScrollTop.astro"
+      ]
+    },
+    {
+      "name": "clipboard-list",
+      "viewBox": "0 0 384 512",
+      "d": "M311.4 32l8.6 0c35.3 0 64 28.7 64 64l0 352c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l8.6 0C83.6 12.9 104.3 0 128 0L256 0c23.7 0 44.4 12.9 55.4 32zM248 112c13.3 0 24-10.7 24-24s-10.7-24-24-24L136 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0zM128 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm32 0c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zm0 128c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zM96 416a32 32 0 1 0 0-64 32 32 0 1 0 0 64z",
+      "usedBy": [
+        "Production tags"
+      ]
+    },
+    {
+      "name": "code",
+      "viewBox": "0 0 576 512",
+      "d": "M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z",
+      "usedBy": [
+        "Programming tags"
+      ]
+    },
+    {
+      "name": "comments",
+      "viewBox": "0 0 576 512",
+      "d": "M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z",
+      "usedBy": [
+        "BeyondGames.astro"
+      ]
+    },
+    {
+      "name": "compass-drafting",
+      "viewBox": "0 0 512 512",
+      "d": "M99.3 256.1l69.4-119.9c-5.6-12.2-8.8-25.8-8.8-40.2 0-53 43-96 96-96s96 43 96 96c0 14.3-3.1 27.9-8.8 40.2l44.4 76.7c-23.1 26-53.7 45.1-88.4 53.8L256 191.9 187.9 309.5c21.5 6.8 44.3 10.5 68.1 10.5 70.7 0 133.8-32.7 174.9-84 11.1-13.8 31.2-16 45-5s16 31.2 5 45c-52.7 65.8-133.9 108-224.8 108-35.4 0-69.4-6.4-100.7-18.1L98.7 463.7C94 471.8 87 478.4 78.6 482.6L23.2 510.3c-5 2.5-10.9 2.2-15.6-.7S0 501.5 0 496l0-55.4c0-8.4 2.2-16.7 6.5-24.1l60-103.7c-12.8-11.2-24.6-23.5-35.3-36.8-11.1-13.8-8.8-33.9 5-45s33.9-8.8 45 5c5.7 7.1 11.8 13.8 18.2 20.1zM381.1 407.9c32.5-13 62.4-31 88.9-52.9l35.6 61.5c4.2 7.3 6.5 15.6 6.5 24.1l0 55.4c0 5.5-2.9 10.7-7.6 13.6s-10.6 3.2-15.6 .7l-55.4-27.7c-8.4-4.2-15.4-10.8-20.1-18.9l-32.3-55.8zM256 128a32 32 0 1 0 0-64 32 32 0 1 0 0 64z",
+      "usedBy": [
+        "Design tags"
+      ]
+    },
+    {
+      "name": "copy",
+      "viewBox": "0 0 448 512",
+      "d": "M192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-200.6c0-17.4-7.1-34.1-19.7-46.2L370.6 17.8C358.7 6.4 342.8 0 326.3 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-64 0 0 16-192 0 0-256 16 0 0-64-16 0z",
+      "usedBy": [
+        "ContactCard.astro"
+      ]
+    },
+    {
+      "name": "dice",
+      "viewBox": "0 0 512 512",
+      "d": "M141.4 2.3C103-8 63.5 14.8 53.3 53.2L2.5 242.7C-7.8 281.1 15 320.6 53.4 330.9l189.5 50.8c38.4 10.3 77.9-12.5 88.2-50.9l50.8-189.5c10.3-38.4-12.5-77.9-50.9-88.2L141.4 2.3zm23 205.7a32 32 0 1 1 55.4-32 32 32 0 1 1 -55.4 32zM79.2 220.3a32 32 0 1 1 32 55.4 32 32 0 1 1 -32-55.4zm185 96.4a32 32 0 1 1 -32-55.4 32 32 0 1 1 32 55.4zm9-208.4a32 32 0 1 1 32 55.4 32 32 0 1 1 -32-55.4zm-121 14.4a32 32 0 1 1 -32-55.4 32 32 0 1 1 32 55.4zM418 192L377.4 343.2c-17.2 64-83 102-147 84.9l-38.3-10.3 0 30.2c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64L418 192z",
+      "usedBy": [
+        "BeyondGames.astro"
+      ]
+    },
+    {
+      "name": "envelope",
+      "viewBox": "0 0 512 512",
+      "d": "M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z",
+      "usedBy": [
+        "ContactCard.astro"
+      ]
+    },
+    {
+      "name": "file-arrow-down",
+      "viewBox": "0 0 384 512",
+      "d": "M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM175 441c9.4 9.4 24.6 9.4 33.9 0l64-64c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-23 23 0-86.1c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 86.1-23-23c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64z",
+      "usedBy": [
+        "ContactCard.astro"
+      ]
+    },
+    {
+      "name": "file-lines",
+      "viewBox": "0 0 384 512",
+      "d": "M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM120 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z",
+      "usedBy": [
+        "site.ts"
+      ]
+    },
+    {
+      "name": "gamepad",
+      "viewBox": "0 0 640 512",
+      "d": "M448 64c106 0 192 86 192 192S554 448 448 448l-256 0C86 448 0 362 0 256S86 64 192 64l256 0zM192 176c-13.3 0-24 10.7-24 24l0 32-32 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l32 0 0 32c0 13.3 10.7 24 24 24s24-10.7 24-24l0-32 32 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-32 0 0-32c0-13.3-10.7-24-24-24zm240 96a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm64-96a32 32 0 1 0 0 64 32 32 0 1 0 0-64z",
+      "usedBy": [
+        "Playable in the portfolio tag",
+        "StarRule.astro"
+      ]
+    },
+    {
+      "name": "github",
+      "viewBox": "0 0 512 512",
+      "d": "M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z",
+      "usedBy": [
+        "site.json"
+      ]
+    },
+    {
+      "name": "google-play",
+      "viewBox": "0 0 448 512",
+      "d": "M293.6 234.3L72.9 13 353.7 174.2 293.6 234.3zM15.3 0C2.3 6.8-6.4 19.2-6.4 35.3l0 441.3c0 16.1 8.7 28.5 21.7 35.3L271.9 255.9 15.3 0zM440.5 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM72.9 499L353.7 337.8 293.6 277.7 72.9 499z",
+      "usedBy": [
+        "Google Play tag"
+      ]
+    },
+    {
+      "name": "itch-io",
+      "viewBox": "0 0 512 512",
+      "d": "M71.9 34.8C50.2 47.7 7.4 96.8 7 109.7l0 21.3c0 27.1 25.3 50.8 48.2 50.8 27.6 0 50.5-22.8 50.5-50 0 27.1 22.2 50 49.8 50s49-22.8 49-50c0 27.1 23.6 50 51.2 50l.5 0c27.6 0 51.2-22.8 51.2-50 0 27.1 21.5 50 49 50s49.8-22.8 49.8-50c0 27.1 23 50 50.5 50 23 0 48.3-23.8 48.3-50.8l0-21.3c-.4-12.9-43.2-62.1-64.9-75-67.4-2.3-114.2-2.7-184-2.7S91.1 33.1 71.9 34.8zM204.2 169.2c-22 38.4-77.9 38.7-99.8 .2-13.2 23.1-43.2 32.1-56 27.7-3.9 40.2-13.7 237.1 17.7 269.2 80 18.7 302.1 18.1 379.8 0 31.6-32.3 21.3-232 17.7-269.2-12.9 4.4-42.9-4.6-56-27.7-22 38.5-77.8 38.1-99.8-.2-7.1 12.5-23 28.9-51.8 28.9-10.4 .3-20.8-2.2-29.9-7.3s-16.7-12.6-21.9-21.6l0 0zm-41.6 53.8c16.5 0 31.1 0 49.2 19.8 29.3-3 58.9-3 88.2 0 18.2-19.7 32.8-19.7 49.2-19.7 52.3 0 65.2 77.5 83.9 144.4 17.3 62.2-5.5 63.7-34 63.7-42.1-1.6-65.5-32.2-65.5-62.8-39.3 6.4-101.9 8.8-155.6 0 0 30.6-23.3 61.2-65.5 62.8-28.4-.1-51.2-1.6-33.9-63.7 18.7-67 31.6-144.4 83.9-144.4l0-.1zM256 270.8s-44.4 40.8-52.4 55.2l29-1.2 0 25.3c0 1.5 21.3 .2 23.3 .2 11.6 .5 23.3 1 23.3-.2l0-25.3 29 1.2c-8-14.5-52.4-55.2-52.4-55.2l.1 0z",
+      "usedBy": [
+        "itch.io tag",
+        "site.json"
+      ]
+    },
+    {
+      "name": "linkedin",
+      "viewBox": "0 0 448 512",
+      "d": "M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z",
+      "usedBy": [
+        "ContactCard.astro",
+        "site.json"
+      ]
+    },
+    {
+      "name": "lock",
+      "viewBox": "0 0 384 512",
+      "d": "M128 96l0 64 128 0 0-64c0-35.3-28.7-64-64-64s-64 28.7-64 64zM64 160l0-64C64 25.3 121.3-32 192-32S320 25.3 320 96l0 64c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64z",
+      "usedBy": [
+        "Private tag"
+      ]
+    },
+    {
+      "name": "magnifying-glass",
+      "viewBox": "0 0 512 512",
+      "d": "M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z",
+      "usedBy": [
+        "FilterBar.astro"
+      ]
+    },
+    {
+      "name": "network-wired",
+      "viewBox": "0 0 576 512",
+      "d": "M248 88l80 0 0 48-80 0 0-48zm-8-56c-26.5 0-48 21.5-48 48l0 64c0 26.5 21.5 48 48 48l16 0 0 32-224 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0 0 32-16 0c-26.5 0-48 21.5-48 48l0 64c0 26.5 21.5 48 48 48l96 0c26.5 0 48-21.5 48-48l0-64c0-26.5-21.5-48-48-48l-16 0 0-32 192 0 0 32-16 0c-26.5 0-48 21.5-48 48l0 64c0 26.5 21.5 48 48 48l96 0c26.5 0 48-21.5 48-48l0-64c0-26.5-21.5-48-48-48l-16 0 0-32 96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0 0-32 16 0c26.5 0 48-21.5 48-48l0-64c0-26.5-21.5-48-48-48l-96 0zM448 376l8 0 0 48-80 0 0-48 72 0zm-256 0l8 0 0 48-80 0 0-48 72 0z",
+      "usedBy": [
+        "Netcode for GameObjects tag"
+      ]
+    },
+    {
+      "name": "palette",
+      "viewBox": "0 0 512 512",
+      "d": "M512 256c0 .9 0 1.8 0 2.7-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48 0 3.4 .4 6.7 1 9.9 2.1 10.2 6.5 20 10.8 29.9 6.1 13.8 12.1 27.5 12.1 42 0 31.8-21.6 60.7-53.4 62-3.5 .1-7 .2-10.6 .2-141.4 0-256-114.6-256-256S114.6 0 256 0 512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z",
+      "usedBy": [
+        "Art tags"
+      ]
+    },
+    {
+      "name": "person-digging",
+      "viewBox": "0 0 576 512",
+      "d": "M208 40a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zM10.5 181.3c5.9-11.9 20.3-16.7 32.2-10.7l24.6 12.3 12.2-20.4c18.9-31.5 53.2-50.5 89.6-50.5 46.2 0 87.7 30.5 100.5 75.4l32.2 112.7 92.9 46.4 25.8-43c5.8-9.6 16.2-15.5 27.4-15.5s21.7 5.9 27.4 15.5l96 160c5.9 9.9 6.1 22.2 .4 32.2S555.5 512 544 512l-192 0c-11.5 0-22.2-6.2-27.8-16.2s-5.5-22.3 .4-32.2L370 387.8 21.3 213.5c-11.9-5.9-16.7-20.3-10.7-32.2zM94.3 307.4l112 56c10.8 5.4 17.7 16.5 17.7 28.6l0 88c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-68.2-61.3-30.7-36.3 109c-5.6 16.8-23.7 25.8-40.5 20.2S-3.9 486.6 1.7 469.9l48-144c2.9-8.8 9.5-15.9 18.1-19.4s18.3-3.2 26.6 .9z",
+      "usedBy": [
+        "In Development tag"
+      ]
+    },
+    {
+      "name": "play",
+      "viewBox": "0 0 448 512",
+      "d": "M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z",
+      "usedBy": [
+        "GameDetails.astro"
+      ]
+    },
+    {
+      "name": "python",
+      "viewBox": "0 0 448 512",
+      "d": "M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2l-40.1 0 0 47.4c0 36.8-31.2 67.8-66.8 67.8l-106.8 0c-29.2 0-53.4 25-53.4 54.3l0 101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3l0-40.7-106.7 0 0-13.6 160.2 0c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7zM167.8 248.1l106.8 0c29.7 0 53.4-24.5 53.4-54.3l0-101.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8 .1-45.2 8-53.4 24.7-53.4 55.6l0 40.7 106.9 0 0 13.6-147 0c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2l36.7 0 0-48.8c0-35.3 30.5-66.4 66.8-66.4zM161.2 64.7a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8z",
+      "usedBy": [
+        "Python tag"
+      ]
+    },
+    {
+      "name": "route",
+      "viewBox": "0 0 512 512",
+      "d": "M512 96c0 50.2-59.1 125.1-84.6 155-3.8 4.4-9.4 6.1-14.5 5L320 256c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c53 0 96 43 96 96s-43 96-96 96l-276.4 0c8.7-9.9 19.3-22.6 30-36.8 6.3-8.4 12.8-17.6 19-27.2L416 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-53 0-96-43-96-96s43-96 96-96l39.8 0c-21-31.5-39.8-67.7-39.8-96 0-53 43-96 96-96s96 43 96 96zM117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8-25.2-27.4-85-97.9-85-148.4 0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9-10.7 14.7-21.7 28-30.8 38.5l-.6 .7zM128 352a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM416 128a32 32 0 1 0 0-64 32 32 0 1 0 0 64z",
+      "usedBy": [
+        "BeyondGames.astro"
+      ]
+    },
+    {
+      "name": "scale-unbalanced",
+      "viewBox": "0 0 640 512",
+      "d": "M519.8 62.4c16.8-5.6 25.8-23.7 20.2-40.5S516.3-3.9 499.6 1.6l-113 37.7c-13.9-23.5-39.6-39.3-68.9-39.3-44.2 0-80 35.8-80 80 0 3 .2 5.9 .5 8.8L115.6 129.6c-16.8 5.6-25.8 23.7-20.2 40.5s23.7 25.8 40.5 20.2l135.5-45.2c4.5 3.2 9.3 5.9 14.4 8.2l0 326.7c0 17.7 14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-294.7c21-9.2 37.2-27 44.2-49l125.9-42zM437.3 288l72.4-124.2 72.4 124.2-144.9 0zm72.4 96c62.9 0 115.2-34 126-78.9 2.6-11-1-22.3-6.7-32.1L533.8 109.8c-5-8.6-14.2-13.8-24.1-13.8s-19.1 5.3-24.1 13.8L390.4 273.1c-5.7 9.8-9.3 21.1-6.7 32.1 10.8 44.8 63.1 78.9 126 78.9zM126.8 291.8l72.4 124.2-144.9 0 72.4-124.2zM.9 433.1C11.7 478 64 512 126.8 512s115.2-34 126-78.9c2.6-11-1-22.3-6.7-32.1L150.9 237.8c-5-8.6-14.2-13.8-24.1-13.8s-19.1 5.3-24.1 13.8L7.6 401.1c-5.7 9.8-9.3 21.1-6.7 32.1z",
+      "usedBy": [
+        "BeyondGames.astro"
+      ]
+    },
+    {
+      "name": "steam",
+      "viewBox": "0 0 512 512",
+      "d": "M504 256c0 137-111.2 248-248.4 248-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5l0 1.2-59.2 85.7c-15.5-.9-30.7 3.4-43.5 12.1L8 236.1C18.2 108.4 125.1 8 255.6 8 392.8 8 504 119 504 256zM163.7 384.3l-30.5-12.6c5.6 11.6 15.3 20.8 27.2 25.8 26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3 .1-40.3S214 305.6 201 300.2c-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zM337.5 129.8a62.3 62.3 0 1 1 0 124.6 62.3 62.3 0 1 1 0-124.6zm.1 109a46.8 46.8 0 1 0 0-93.6 46.8 46.8 0 1 0 0 93.6z",
+      "usedBy": [
+        "Steam tag"
+      ]
+    },
+    {
+      "name": "table-list",
+      "viewBox": "0 0 448 512",
+      "d": "M0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zm64 0l0 64 64 0 0-64-64 0zm320 0l-192 0 0 64 192 0 0-64zM64 224l0 64 64 0 0-64-64 0zm320 0l-192 0 0 64 192 0 0-64zM64 352l0 64 64 0 0-64-64 0zm320 0l-192 0 0 64 192 0 0-64z",
+      "usedBy": [
+        "BeyondGames.astro"
+      ]
+    },
+    {
+      "name": "unity",
+      "viewBox": "0 0 448 512",
+      "d": "M243.6 91.6l80.1 46.8c2.9 1.6 3 6.2 0 7.8l-95.2 55.6c-2.9 1.7-6.3 1.6-9 0l-95.2-55.6c-2.9-1.6-3-6.3 0-7.8l80.1-46.8 0-91.6-204.4 119.4 0 238.8 78.4-45.8 0-93.6c-.1-3.3 3.8-5.7 6.7-3.9l95.2 55.6c2.9 1.7 4.5 4.7 4.5 7.8l0 111.2c.1 3.3-3.8 5.7-6.7 3.9L98 346.8 19.6 392.6 224 512 428.4 392.6 350 346.8 269.9 393.6c-2.8 1.7-6.8-.5-6.7-3.9l0-111.2c0-3.3 1.8-6.3 4.5-7.8L362.9 215c2.8-1.7 6.8 .5 6.7 3.9l0 93.6 78.4 45.8 0-238.8-204.4-119.4 0 91.6z",
+      "usedBy": [
+        "Unity tag"
+      ]
+    },
+    {
+      "name": "user-secret",
+      "viewBox": "0 0 448 512",
+      "d": "M171-16c-36.4 0-57.8 58.3-68.3 112L72 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l24 0 0 32c0 17 3.3 33.2 9.3 48l-9.3 0 0 0-20.5 0c-15.2 0-27.5 12.3-27.5 27.5 0 3 .5 5.9 1.4 8.7l28.9 86.6C40.2 379.6 16 428.1 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-54.2-24.2-102.7-62.3-135.4l28.9-86.6c.9-2.8 1.4-5.7 1.4-8.7 0-15.2-12.3-27.5-27.5-27.5l-20.5 0 0 0-9.3 0c6-14.8 9.3-31 9.3-48l0-32 24 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-30.7 0c-10.4-53.7-31.9-112-68.3-112-9.6 0-19 3.9-27.5 8.2-8.2 4.1-18.4 7.8-25.5 7.8s-17.3-3.7-25.5-7.8C190-12.1 180.6-16 171-16zm93.7 484.4l-24.8-70.9 27.9-32.5c2.7-3.2 4.2-7.2 4.2-11.4 0-9.7-7.8-17.5-17.5-17.5l-61 0c-9.7 0-17.5 7.8-17.5 17.5 0 4.2 1.5 8.2 4.2 11.4l27.9 32.5-24.8 70.9-57-180.4 35.7 0c18.4 10.2 39.5 16 62 16s43.6-5.8 62-16l35.7 0-57 180.4zM224 256c-34.7 0-64.2-22.1-75.3-53 5.7 3.2 12.3 5 19.3 5l12.4 0c16.5 0 31.1-10.6 36.3-26.2 2.3-7 12.2-7 14.5 0 5.2 15.6 19.9 26.2 36.3 26.2l12.4 0c7 0 13.6-1.8 19.3-5-11.1 30.9-40.6 53-75.3 53z",
+      "usedBy": [
+        "Personal Client tag"
+      ]
+    },
+    {
+      "name": "volume-high",
+      "viewBox": "0 0 640 512",
+      "d": "M533.6 32.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C557.5 113.8 592 180.8 592 256s-34.5 142.2-88.7 186.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C598.5 426.7 640 346.2 640 256S598.5 85.2 533.6 32.5zM473.1 107c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C475.3 170.7 496 210.9 496 256s-20.7 85.3-53.2 111.8c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5c43.2-35.2 70.9-88.9 70.9-149s-27.7-113.8-70.9-149zm-60.5 74.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C393.1 227.6 400 241 400 256s-6.9 28.4-17.7 37.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C434.1 312.9 448 286.1 448 256s-13.9-56.9-35.4-74.5zM80 352l48 0 134.1 119.2c6.4 5.7 14.6 8.8 23.1 8.8 19.2 0 34.8-15.6 34.8-34.8l0-378.4c0-19.2-15.6-34.8-34.8-34.8-8.5 0-16.7 3.1-23.1 8.8L128 160 80 160c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48z",
+      "usedBy": [
+        "Audio tags"
+      ]
+    }
+  ]
+}
